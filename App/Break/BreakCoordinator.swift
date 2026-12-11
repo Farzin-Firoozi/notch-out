@@ -69,6 +69,11 @@ final class BreakCoordinator {
     @ObservationIgnored private let notch: NotchController
     @ObservationIgnored private let system: System
     @ObservationIgnored private var timer: Timer?
+    /// Keeps App Nap from stretching the timer, which would look like sleep. The Mac may still sleep.
+    @ObservationIgnored private var noAppNap: NSObjectProtocol?
+    @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
+    /// Set while the right-click menu of the Snooze button is up.
+    @ObservationIgnored private var isContextMenuOpen = false
     /// The line as it should be, and as it is on screen.
     @ObservationIgnored private var current: NotchContent?
     @ObservationIgnored private var shown: NotchContent?
@@ -112,6 +117,14 @@ final class BreakCoordinator {
         // Common modes keep it running while the menu is open.
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
+        noAppNap = ProcessInfo.processInfo.beginActivity(
+            options: .userInitiatedAllowingIdleSystemSleep, reason: "Counting screen time"
+        )
+        for (name, isOpen) in [(NSMenu.didBeginTrackingNotification, true), (NSMenu.didEndTrackingNotification, false)] {
+            menuObservers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.isContextMenuOpen = isOpen }
+            })
+        }
         tick()
     }
 
@@ -144,10 +157,7 @@ final class BreakCoordinator {
     }
 
     func pauseUntilTomorrow() {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: .now)
-        guard let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) else { return }
-        pause(for: tomorrow.timeIntervalSinceNow)
+        pause(for: Calendar.current.nextMorning(after: .now).timeIntervalSinceNow)
     }
 
     func resume() {
@@ -162,7 +172,7 @@ final class BreakCoordinator {
         let values = settings.values
         var activity = system.activity()
         if !values.countsPassiveTime { activity.isDisplayKeptAwake = false }
-        let events = scheduler.tick(now: system.now(), activity: activity) {
+        let events = scheduler.tick(now: system.now(), activity: activity, isHeld: isMenuOpen || isContextMenuOpen) {
             let found = system.interruptions(values.holding, values.meetingApps)
             reasons = found
             return found

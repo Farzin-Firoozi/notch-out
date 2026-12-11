@@ -32,7 +32,7 @@ public struct StatsStore {
     private var lastSave: Date?
     private var isDirty = false
 
-    public init(file: URL, calendar: Calendar = .current) {
+    public init(file: URL, calendar: Calendar = .autoupdatingCurrent) {
         self.file = file
         self.calendar = calendar
         guard let data = try? Data(contentsOf: file) else { return }

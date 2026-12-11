@@ -16,7 +16,6 @@ final class StatusItemController: NSObject {
         item.button?.action = #selector(click)
         item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
         item.button?.imagePosition = .imageLeading
-        menu.iconFrame = { [weak item] in item?.button?.window?.frame }
         breaks.onIconChange = { [weak self] in self?.update($0) }
         update(breaks.icon)
     }

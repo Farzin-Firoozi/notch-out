@@ -114,13 +114,17 @@ public struct BreakScheduler {
 
     // MARK: Ticking
 
-    /// - Parameter interruptions: everything that speaks against a nudge right now. Only called
-    ///   when one is due, as finding out can be costly.
+    /// - Parameters:
+    ///   - isHeld: the user has a menu open over the line. Nothing new is offered, and what is
+    ///     already there does not run out.
+    ///   - interruptions: everything that speaks against a nudge right now. Only called when one
+    ///     is due, as finding out can be costly.
     public mutating func tick(
-        now: TimeInterval, activity: Activity, interruptions: () -> Set<Interruption> = { [] }
+        now: TimeInterval, activity: Activity, isHeld: Bool = false, interruptions: () -> Set<Interruption> = { [] }
     ) -> [Event] {
         let elapsed = max(0, now - (lastTick ?? now))
         lastTick = now
+        if isHeld { extendOffer(by: elapsed) }
 
         if let pausedUntil {
             guard now >= pausedUntil else {
@@ -155,8 +159,16 @@ public struct BreakScheduler {
         movementRemaining -= elapsed
         if elapsed > 0 { events.append(.active(elapsed)) }
 
-        if phase == .working { offer(now: now, interruptions: interruptions) }
+        if phase == .working, !isHeld { offer(now: now, interruptions: interruptions) }
         return events
+    }
+
+    private mutating func extendOffer(by time: TimeInterval) {
+        switch phase {
+        case .nudge(let kind, let tip, let until): phase = .nudge(kind, tip, until: until + time)
+        case .tip(let tip, let until): phase = .tip(tip, until: until + time)
+        case .working, .onBreak, .done: break
+        }
     }
 
     private mutating func finishPhase(now: TimeInterval) -> [Event] {
@@ -286,11 +298,16 @@ public struct BreakScheduler {
 
     /// Keeps the time already worked when an interval changes.
     public mutating func apply(_ new: SchedulerSettings) {
-        eyeRemaining = min(new.eyeInterval, eyeRemaining + new.eyeInterval - settings.eyeInterval)
-        movementRemaining = min(new.movementInterval, movementRemaining + new.movementInterval - settings.movementInterval)
-        let replan = new.eyeInterval != settings.eyeInterval
+        let old = settings
         settings = new
-        if replan { planTip() }
+        // Only then: a snooze can be longer than the interval and must survive other changes.
+        if new.eyeInterval != old.eyeInterval {
+            eyeRemaining = min(new.eyeInterval, eyeRemaining + new.eyeInterval - old.eyeInterval)
+            planTip()
+        }
+        if new.movementInterval != old.movementInterval {
+            movementRemaining = min(new.movementInterval, movementRemaining + new.movementInterval - old.movementInterval)
+        }
     }
 
     // MARK: Timers

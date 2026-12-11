@@ -8,6 +8,7 @@ final class ActivityMonitor {
     private enum AwayReason { case locked, asleep, displaysAsleep, screenSaver, otherSession }
 
     private var awayReasons: Set<AwayReason> = []
+    private var lastLeft: TimeInterval = 0
     private var observers: [(NotificationCenter, NSObjectProtocol)] = []
 
     private static let anyInput = CGEventType(rawValue: ~0)!
@@ -36,19 +37,29 @@ final class ActivityMonitor {
 
     func current() -> Activity {
         let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: Self.anyInput)
-        // If a "back again" notification ever goes missing, fresh input clears it up.
-        if !awayReasons.isEmpty, idle < 2, Self.isSessionInUse() { awayReasons.removeAll() }
+        // If a "back again" notification ever goes missing, fresh input clears it up. The input has
+        // to be newer than the leaving, such as the pointer moving into a hot corner.
+        if !awayReasons.isEmpty, idle < 2, monotonicNow() - idle > lastLeft + 1, Self.isSessionInUse() {
+            awayReasons.removeAll()
+        }
+        let isAway = !awayReasons.isEmpty
         return Activity(
             idle: idle,
-            isAway: !awayReasons.isEmpty,
-            isDisplayKeptAwake: idle > Self.passiveAfter && Self.isDisplayKeptAwake()
+            isAway: isAway,
+            isDisplayKeptAwake: !isAway && idle > Self.passiveAfter && Self.isDisplayKeptAwake()
         )
     }
 
     private func observe(_ center: NotificationCenter, _ name: String, _ reason: AwayReason, _ isAway: Bool) {
         let token = center.addObserver(forName: Notification.Name(name), object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
-                if isAway { self?.awayReasons.insert(reason) } else { self?.awayReasons.remove(reason) }
+                guard let self else { return }
+                if isAway {
+                    self.awayReasons.insert(reason)
+                    self.lastLeft = monotonicNow()
+                } else {
+                    self.awayReasons.remove(reason)
+                }
             }
         }
         observers.append((center, token))

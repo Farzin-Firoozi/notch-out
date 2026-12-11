@@ -17,6 +17,7 @@ It needs no Accessibility, Screen Recording or microphone permission.
 
 - Focus modes are not detected.
 - Any app that keeps the display awake, such as Caffeine, counts as screen time until the screen locks. Turn this off under Settings → Smart Pause.
+- With both the menu bar and the Dock set to hide, a maximised window looks like full screen.
 - "In a call" means the default microphone is in use or a listed meeting app is in front.
 
 Tips and messages live in [`Tips.json`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Tips.json). Sounds live in [`App/Resources/Sounds`](App/Resources/Sounds).

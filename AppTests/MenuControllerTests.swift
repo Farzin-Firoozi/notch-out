@@ -43,6 +43,20 @@ import Testing
         try await waitForClose(menu)
     }
 
+    @Test func losingTheKeyboardClosesItAndTheSameClickDoesNotReopenIt() async throws {
+        let (_, _, menu) = try make()
+        menu.open(on: Self.laptop)
+        NotificationCenter.default.post(name: NSWindow.didResignKeyNotification, object: menu.panel)
+        #expect(!menu.model.isOpen)
+        menu.toggle(on: Self.laptop)
+        #expect(!menu.model.isOpen)
+        try await waitForClose(menu)
+        menu.toggle(on: Self.laptop)
+        #expect(menu.model.isOpen)
+        menu.close()
+        try await waitForClose(menu)
+    }
+
     @Test func reopeningWhileClosingKeepsItOpen() async throws {
         let (_, _, menu) = try make()
         menu.open(on: Self.laptop)

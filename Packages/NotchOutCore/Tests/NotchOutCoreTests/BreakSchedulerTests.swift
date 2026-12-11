@@ -22,11 +22,13 @@ private final class Simulation {
         for _ in 0..<seconds { step(1, activity) }
     }
 
+    var isHeld = false
+
     func step(_ seconds: TimeInterval, _ activity: Activity = Activity()) {
         now += seconds
         var asked = 0
         let reasons = interruptions
-        events += scheduler.tick(now: now, activity: activity) { asked += 1; return reasons }.filter {
+        events += scheduler.tick(now: now, activity: activity, isHeld: isHeld) { asked += 1; return reasons }.filter {
             if case .active = $0 { false } else { true }
         }
         checks += asked
@@ -353,6 +355,34 @@ private let minute = 60
         sim.run(20)
         #expect(sim.events == [.completed(.eye)])
         #expect(sim.scheduler.pausedUntil == nil)
+    }
+
+    @Test func nothingIsOfferedOrRunsOutWhileAMenuIsOpen() throws {
+        let sim = try Simulation()
+        sim.isHeld = true
+        sim.run(25 * minute)
+        #expect(sim.isWorking)
+        sim.isHeld = false
+        sim.run(1)
+        #expect(sim.nudge == .eye)
+
+        sim.run(5)
+        sim.isHeld = true
+        sim.run(60)
+        #expect(sim.nudge == .eye)
+        sim.isHeld = false
+        sim.run(3)
+        #expect(sim.events == [.ignored(.eye)])
+    }
+
+    @Test func otherSettingsDoNotShortenASnooze() throws {
+        let sim = try Simulation { $0.eyeInterval = 300 }
+        _ = sim.runToNudge()
+        _ = sim.scheduler.snooze(for: 900)
+        var settings = sim.scheduler.settings
+        settings.eyeDuration = 30
+        sim.scheduler.apply(settings)
+        #expect(sim.scheduler.eyeRemaining == 900)
     }
 
     @Test func theTwoTimersRunSeparately() throws {

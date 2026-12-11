@@ -26,21 +26,27 @@ final class MenuController {
     private let breaks: BreakCoordinator
     private var closeTask: Task<Void, Never>?
     private var clickMonitor: Any?
-    private var screenObserver: NSObjectProtocol?
-    /// The menu bar icon. Its clicks toggle the menu, so they must not also count as clicks outside.
-    var iconFrame: @MainActor () -> NSRect? = { nil }
+    private var observers: [NSObjectProtocol] = []
+    private var lastOutsideClose: ContinuousClock.Instant?
 
     init(breaks: BreakCoordinator) {
         self.breaks = breaks
     }
 
     func toggle(on display: Display) {
-        if model.isOpen { close() } else { open(on: display) }
+        if model.isOpen {
+            close()
+        } else if let lastOutsideClose, ContinuousClock.now - lastOutsideClose < .milliseconds(300) {
+            // This very click on the icon already closed the menu as a click outside it.
+        } else {
+            open(on: display)
+        }
     }
 
     func open(on display: Display, page: MenuPage = .home) {
         closeTask?.cancel()
         closeTask = nil
+        stopWatching()
         panel?.close()
         model.page = page
         // The menu takes the place of the line.
@@ -59,7 +65,7 @@ final class MenuController {
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.15)) {
             model.isOpen = true
         }
-        startWatching()
+        startWatching(panel)
     }
 
     func close() {
@@ -81,32 +87,41 @@ final class MenuController {
 
     private var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
-    private func startWatching() {
-        stopWatching()
+    private func closeFromOutside() {
+        guard model.isOpen else { return }
+        lastOutsideClose = .now
+        close()
+    }
+
+    private func startWatching(_ panel: MenuPanel) {
         // Sees only clicks in other apps. Needs no permission, unlike watching the keyboard.
         clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
             MainActor.assumeIsolated {
-                guard let self, self.iconFrame()?.contains(NSEvent.mouseLocation) != true else { return }
-                self.close()
+                self?.closeFromOutside()
             }
         }
-        screenObserver = NotificationCenter.default.addObserver(
-            forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
-        ) { [weak self] _ in
-            MainActor.assumeIsolated { self?.close() }
+        // Losing the keyboard means another app took over, as with Cmd-Tab.
+        let names: [(Notification.Name, AnyObject?)] = [
+            (NSWindow.didResignKeyNotification, panel), (NSApplication.didChangeScreenParametersNotification, nil),
+        ]
+        observers = names.map { name, object in
+            NotificationCenter.default.addObserver(forName: name, object: object, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.closeFromOutside() }
+            }
         }
     }
 
     private func stopWatching() {
         if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
-        if let screenObserver { NotificationCenter.default.removeObserver(screenObserver) }
+        observers.forEach(NotificationCenter.default.removeObserver)
         clickMonitor = nil
-        screenObserver = nil
+        observers = []
     }
 
     /// The menu floats above normal windows, so it makes room for the file dialog.
     private func chooseApp(returningTo display: Display) {
         close()
+        let previousApp = NSWorkspace.shared.frontmostApplication
         NSApp.activate()
         let dialog = NSOpenPanel()
         dialog.allowedContentTypes = [.application]
@@ -116,6 +131,8 @@ final class MenuController {
            !breaks.settings.values.meetingApps.contains(id) {
             breaks.settings.values.meetingApps.append(id)
         }
+        // Otherwise typing would go nowhere once the menu closes.
+        if let previousApp, previousApp != .current { previousApp.activate() }
         open(on: display, page: .settings)
     }
 }
