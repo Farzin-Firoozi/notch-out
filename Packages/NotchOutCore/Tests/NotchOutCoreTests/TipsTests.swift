@@ -13,7 +13,9 @@ import Testing
         for tip in tips {
             // The notch is one line, so messages have to stay short.
             #expect(tip.message(duration: 90).count <= 60, "\(tip.id)")
-            #expect((tip.short == nil) == (tip.type == .micro), "\(tip.id)")
+            #expect((tip.short == nil) == (tip.type == .micro || tip.type == .done), "\(tip.id)")
+            #expect((tip.short ?? "").count <= 28, "\(tip.id)")
+            if tip.type == .done { #expect(tip.text.count <= 24, "\(tip.id)") }
             #expect(!tip.emoji.isEmpty)
         }
     }

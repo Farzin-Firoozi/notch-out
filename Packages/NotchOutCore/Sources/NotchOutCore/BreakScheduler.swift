@@ -56,7 +56,7 @@ public struct BreakScheduler {
         case tip(Tip, until: TimeInterval)
         case nudge(BreakKind, Tip, until: TimeInterval)
         case onBreak(BreakKind, Tip, endsAt: TimeInterval, duration: TimeInterval)
-        case done(until: TimeInterval)
+        case done(Tip?, until: TimeInterval)
     }
 
     public enum Event: Equatable, Sendable {
@@ -69,7 +69,7 @@ public struct BreakScheduler {
 
     static let nudgeTimeout: TimeInterval = 8
     static let tipTimeout: TimeInterval = 6
-    static let doneTimeout: TimeInterval = 1.5
+    static let doneTimeout: TimeInterval = 2
     static let retryAfterIgnore: TimeInterval = 5 * 60
     static let recheckDelay: TimeInterval = 30
     static let maxDelay: TimeInterval = 10 * 60
@@ -120,7 +120,10 @@ public struct BreakScheduler {
         lastTick = now
 
         if let pausedUntil {
-            guard now >= pausedUntil else { return [] }
+            guard now >= pausedUntil else {
+                // A tip or break asked for during the pause still has to end.
+                return finishPhase(now: now)
+            }
             resume()
         }
 
@@ -159,12 +162,12 @@ public struct BreakScheduler {
             postpone(kind, by: Self.retryAfterIgnore)
             return [.ignored(kind)]
         case .onBreak(let kind, _, _, _) where remaining(now: now) == 0:
-            phase = .done(until: now + Self.doneTimeout)
+            phase = .done(tips.next(.done), until: now + Self.doneTimeout)
             restart(kind)
             // A walk rests the eyes too.
             if kind == .movement { restart(.eye) }
             return [.completed(kind)]
-        case .tip(_, let until) where now >= until, .done(let until) where now >= until:
+        case .tip(_, let until) where now >= until, .done(_, let until) where now >= until:
             phase = .working
             return []
         default:
@@ -232,6 +235,17 @@ public struct BreakScheduler {
         dueSince = nil
         let duration = settings.duration(kind)
         phase = .onBreak(kind, tip, endsAt: now + duration, duration: duration)
+    }
+
+    /// Shows a tip on request, or swaps the one on screen. Ignored during a nudge or break.
+    public mutating func showTip(now: TimeInterval) {
+        switch phase {
+        case .working, .tip, .done: break
+        case .nudge, .onBreak: return
+        }
+        guard let tip = tips.next(.micro) else { return }
+        lastTipTime = now
+        phase = .tip(tip, until: now + Self.tipTimeout)
     }
 
     public mutating func snooze(for delay: TimeInterval) -> [Event] {

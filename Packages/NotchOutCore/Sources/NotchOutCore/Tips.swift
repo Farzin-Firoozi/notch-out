@@ -2,6 +2,8 @@ import Foundation
 
 public enum TipType: String, Codable, CaseIterable, Sendable {
     case eye, micro, movement
+    /// Praise at the end of a break.
+    case done
 }
 
 public struct Tip: Codable, Equatable, Identifiable, Sendable {
@@ -10,7 +12,7 @@ public struct Tip: Codable, Equatable, Identifiable, Sendable {
     public var emoji: String
     /// `{duration}` stands for the length of the break, which the user can change.
     public var text: String
-    /// Shown next to the countdown. Micro tips have no countdown.
+    /// Shown next to the countdown. Only eye and movement tips have one.
     public var short: String?
 
     public init(id: String, type: TipType, emoji: String, text: String, short: String? = nil) {

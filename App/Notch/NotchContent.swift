@@ -3,7 +3,7 @@ enum NotchContent: Equatable {
     case tip(emoji: String, message: String)
     case nudge(emoji: String, message: String)
     case countdown(emoji: String, message: String, remaining: Int, total: Int)
-    case done
+    case done(emoji: String, message: String)
 
     /// Content of the same kind updates in place; a different kind cross-fades.
     var kind: Int {

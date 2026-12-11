@@ -8,7 +8,7 @@ struct NotchLineView: View {
     var body: some View {
         HStack(spacing: 8) {
             switch content {
-            case .tip(let emoji, let message):
+            case .tip(let emoji, let message), .done(let emoji, let message):
                 label(emoji, message)
             case .nudge(let emoji, let message):
                 label(emoji, message)
@@ -31,8 +31,6 @@ struct NotchLineView: View {
                     .monospacedDigit()
                     .foregroundStyle(.white.opacity(0.7))
                     .frame(minWidth: 28, alignment: .trailing)
-            case .done:
-                Text("Nice ✓")
             }
         }
         .font(.system(size: 12.5, weight: .medium))

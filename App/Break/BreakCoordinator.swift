@@ -12,11 +12,16 @@ final class BreakCoordinator {
     }
 
     private(set) var status = Status()
+    var isSoundOn: Bool {
+        didSet { UserDefaults.standard.set(isSoundOn, forKey: Self.soundKey) }
+    }
     #if DEBUG
     /// Why a due nudge is being held back, to check the smart pause rules by hand.
     private(set) var heldBackBy: Interruption?
     #endif
 
+    private static let soundKey = "soundEnabled"
+    @ObservationIgnored private let sounds = SoundPlayer()
     @ObservationIgnored private var scheduler: BreakScheduler
     @ObservationIgnored private let notch: NotchController
     @ObservationIgnored private let monitor = ActivityMonitor()
@@ -27,6 +32,7 @@ final class BreakCoordinator {
     init(scheduler: BreakScheduler, notch: NotchController) {
         self.scheduler = scheduler
         self.notch = notch
+        isSoundOn = UserDefaults.standard.object(forKey: Self.soundKey) as? Bool ?? true
         notch.model.actions = NotchActions(
             start: { [weak self] in self?.startBreak() },
             snooze: { [weak self] minutes in self?.snooze(minutes: minutes) },
@@ -52,6 +58,11 @@ final class BreakCoordinator {
 
     func startBreak() {
         scheduler.startBreak(now: monotonicNow())
+        render()
+    }
+
+    func showTip() {
+        scheduler.showTip(now: monotonicNow())
         render()
     }
 
@@ -98,9 +109,22 @@ final class BreakCoordinator {
         render()
     }
 
+    private func playChime(for content: NotchContent?) {
+        guard isSoundOn else { return }
+        switch content {
+        case .nudge:
+            // Overdue nudges can show during a call or film. Those stay silent.
+            if interruptions.current() == nil { sounds.play(.nudge) }
+        case .countdown: sounds.play(.start)
+        case .done: sounds.play(.done)
+        case .tip, nil: break
+        }
+    }
+
     private func render() {
         let content = NotchContent(scheduler, now: monotonicNow())
         if content != shown {
+            if content?.kind != shown?.kind { playChime(for: content) }
             shown = content
             if let content { notch.show(content) } else { notch.hide() }
         }
@@ -125,8 +149,8 @@ extension NotchContent {
                 emoji: tip.emoji, message: tip.short ?? tip.text,
                 remaining: scheduler.remaining(now: now), total: Int(duration)
             )
-        case .done:
-            self = .done
+        case .done(let tip, _):
+            self = .done(emoji: tip?.emoji ?? "✓", message: tip?.text ?? "Nice")
         }
     }
 }

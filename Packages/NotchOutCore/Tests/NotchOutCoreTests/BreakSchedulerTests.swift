@@ -258,6 +258,33 @@ private let minute = 60
         #expect(sim.isWorking)
     }
 
+    @Test func aTipCanBeAskedForAtAnyTimeAndSwapped() throws {
+        let sim = try Simulation()
+        sim.scheduler.showTip(now: sim.now)
+        guard case .tip(let first, _) = sim.scheduler.phase else { Issue.record("expected a tip"); return }
+        sim.scheduler.showTip(now: sim.now)
+        guard case .tip(let second, _) = sim.scheduler.phase else { Issue.record("expected a tip"); return }
+        #expect(first.id != second.id)
+        sim.run(6)
+        #expect(sim.isWorking)
+    }
+
+    @Test func aTipDuringAPauseEndsAndThePauseGoesOn() throws {
+        let sim = try Simulation()
+        sim.scheduler.pause(until: sim.now + 1800)
+        sim.scheduler.showTip(now: sim.now)
+        sim.run(6)
+        #expect(sim.isWorking)
+        #expect(sim.scheduler.pausedUntil != nil)
+    }
+
+    @Test func askingForATipDoesNotReplaceANudge() throws {
+        let sim = try Simulation()
+        _ = sim.runToNudge()
+        sim.scheduler.showTip(now: sim.now)
+        #expect(sim.nudge == .eye)
+    }
+
     // MARK: Pause and manual breaks
 
     @Test func pauseStopsEverythingThenStartsOver() throws {

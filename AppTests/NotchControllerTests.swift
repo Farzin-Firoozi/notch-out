@@ -19,6 +19,8 @@ import Testing
     )
     private static let nudge = NotchContent.nudge(emoji: "👀", message: "Look far away")
 
+    private static let done = NotchContent.done(emoji: "✨", message: "Nice")
+
     private let displays = Displays([laptop, external])
 
     private func makeController(_ preference: DisplayPreference = .builtIn) -> NotchController {
@@ -44,7 +46,7 @@ import Testing
         let controller = makeController()
         controller.show(Self.nudge)
         let panel = try #require(controller.panels[1])
-        controller.show(.done)
+        controller.show(Self.done)
         #expect(controller.panels.count == 1)
         #expect(controller.panels[1] === panel)
         #expect(panel.isVisible)
@@ -56,10 +58,10 @@ import Testing
         let controller = makeController()
         controller.show(Self.nudge)
         controller.hide()
-        controller.show(.done)
+        controller.show(Self.done)
         try await waitForClose()
         #expect(controller.model.isOpen)
-        #expect(controller.model.content == .done)
+        #expect(controller.model.content == Self.done)
         #expect(controller.panels[1]?.isVisible == true)
         try await closeNow(controller)
     }

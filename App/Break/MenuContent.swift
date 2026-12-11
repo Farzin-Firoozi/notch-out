@@ -2,7 +2,7 @@ import NotchOutCore
 import SwiftUI
 
 struct MenuContent: View {
-    let breaks: BreakCoordinator
+    @Bindable var breaks: BreakCoordinator
     #if DEBUG
     @Bindable var debug: DebugOptions
     #endif
@@ -12,6 +12,7 @@ struct MenuContent: View {
         switch breaks.status.mode {
         case .working:
             Button("Take a Break Now") { breaks.startBreak() }
+            tipButton
             pauseMenu
         case .nudge:
             Button("Start Break") { breaks.startBreak() }
@@ -23,7 +24,10 @@ struct MenuContent: View {
         case .paused:
             Button("Resume") { breaks.resume() }
             Button("Take a Break Now") { breaks.startBreak() }
+            tipButton
         }
+        Divider()
+        Toggle("Sounds", isOn: $breaks.isSoundOn)
         Divider()
         #if DEBUG
         Section("Debug") {
@@ -36,6 +40,10 @@ struct MenuContent: View {
         #endif
         Button("Quit Notch Out") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
+    }
+
+    private var tipButton: some View {
+        Button("Show a Tip") { breaks.showTip() }
     }
 
     private var pauseMenu: some View {
