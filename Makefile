@@ -1,0 +1,19 @@
+.PHONY: generate test build run hooks
+
+XCODEBUILD = xcodebuild -project NotchOut.xcodeproj -scheme NotchOut -configuration Debug -derivedDataPath build
+
+generate:
+	xcodegen generate
+
+test: generate
+	cd Packages/NotchOutCore && swift test
+	$(XCODEBUILD) test
+
+build: generate
+	$(XCODEBUILD) build
+
+run: build
+	open build/Build/Products/Debug/NotchOut.app
+
+hooks:
+	git config core.hooksPath .githooks

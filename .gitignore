@@ -1,0 +1,14 @@
+.DS_Store
+.omc
+NotchOut.xcodeproj/
+App/Info.plist
+DerivedData/
+.build/
+build/
+dist/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+
+# Local build plan (not part of the app)
+/PLAN.md

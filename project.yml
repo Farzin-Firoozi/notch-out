@@ -1,0 +1,73 @@
+name: NotchOut
+
+options:
+  bundleIdPrefix: io.github.farzin-firoozi
+  deploymentTarget:
+    macOS: "14.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    # Ad-hoc ("Sign to Run Locally"), no team.
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+
+packages:
+  NotchOutCore:
+    path: Packages/NotchOutCore
+
+targets:
+  NotchOut:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+    dependencies:
+      - package: NotchOutCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: Notch Out
+        CFBundleDisplayName: Notch Out
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSUIElement: true
+        LSMinimumSystemVersion: "14.0"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.farzin-firoozi.NotchOut
+        PRODUCT_NAME: NotchOut
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: YES
+
+  # Unhosted: compiles the notch sources directly, so tests never launch the menu bar app.
+  NotchOutTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: AppTests
+      - path: App/Notch
+    dependencies:
+      - package: NotchOutCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.farzin-firoozi.NotchOutTests
+
+schemes:
+  NotchOut:
+    build:
+      targets:
+        NotchOut: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - NotchOutTests
+    archive:
+      config: Release

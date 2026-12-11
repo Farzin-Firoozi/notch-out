@@ -1,0 +1,11 @@
+#!/bin/sh
+# Run the test suite before every push. Skip with: git push --no-verify
+echo "pre-push: running make test..." >&2
+LOG="$(mktemp -t notchout-pre-push)"
+if ! make test >"$LOG" 2>&1; then
+  tail -30 "$LOG" >&2
+  echo "pre-push: tests failed, push aborted (full log: $LOG)." >&2
+  exit 1
+fi
+rm -f "$LOG"
+echo "pre-push: tests passed." >&2
