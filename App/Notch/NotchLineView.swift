@@ -8,13 +8,20 @@ struct NotchLineView: View {
     var body: some View {
         HStack(spacing: 8) {
             switch content {
+            case .tip(let emoji, let message):
+                label(emoji, message)
             case .nudge(let emoji, let message):
                 label(emoji, message)
                 HStack(spacing: 6) {
                     Button("Start", action: actions.start)
                         .buttonStyle(NotchButtonStyle(isProminent: true))
-                    Button("Snooze", action: actions.snooze)
+                    Button("Snooze") { actions.snooze(5) }
                         .buttonStyle(NotchButtonStyle(isProminent: false))
+                        .help("Snooze 5 minutes. Right-click for more.")
+                        .contextMenu {
+                            Button("Snooze 15 Minutes") { actions.snooze(15) }
+                            Button("Skip This One") { actions.skip() }
+                        }
                 }
                 .padding(.leading, 6)
             case .countdown(let emoji, let message, let remaining, let total):

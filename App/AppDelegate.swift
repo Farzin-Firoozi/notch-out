@@ -3,33 +3,34 @@ import NotchOutCore
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    let notch: NotchController
+    let breaks: BreakCoordinator
     #if DEBUG
-    let preview: NotchPreview
+    let debug: DebugOptions
     #endif
 
     override init() {
+        var settings = SchedulerSettings()
         #if DEBUG
-        // `--pill` shows the no-notch look on a notched Mac.
-        let forcePill = CommandLine.arguments.contains("--pill")
-        notch = NotchController(displays: {
-            NSScreen.screens.map { screen in
-                var display = Display(screen)
-                if forcePill { display.notchSize = nil }
-                return display
-            }
-        })
-        preview = NotchPreview(controller: notch)
+        DebugOptions.adjust(&settings)
+        let notch = NotchController(displays: DebugOptions.displays)
+        debug = DebugOptions(notch: notch)
         #else
-        notch = NotchController()
+        let notch = NotchController()
         #endif
+
+        let tips: [Tip]
+        do {
+            tips = try TipsProvider.bundledTips()
+        } catch {
+            fatalError("The bundled tips are missing or broken: \(error)")
+        }
+        breaks = BreakCoordinator(
+            scheduler: BreakScheduler(settings: settings, tips: TipsProvider(tips: tips)), notch: notch
+        )
         super.init()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        notch.start()
-        #if DEBUG
-        if CommandLine.arguments.contains("--preview") { preview.nudge() }
-        #endif
+        breaks.start()
     }
 }

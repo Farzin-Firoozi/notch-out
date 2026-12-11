@@ -129,7 +129,7 @@ import Testing
         let controller = makeController()
         var started = 0
         var snoozed = 0
-        controller.model.actions = NotchActions(start: { started += 1 }, snooze: { snoozed += 1 })
+        controller.model.actions = NotchActions(start: { started += 1 }, snooze: { _ in snoozed += 1 })
         controller.show(Self.nudge)
         try await Task.sleep(for: .seconds(1))
 

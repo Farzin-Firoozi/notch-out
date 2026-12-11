@@ -7,11 +7,10 @@ struct NotchOutApp: App {
     var body: some Scene {
         MenuBarExtra("Notch Out", systemImage: "eye") {
             #if DEBUG
-            NotchPreviewMenu(preview: appDelegate.preview)
-            Divider()
+            MenuContent(breaks: appDelegate.breaks, debug: appDelegate.debug)
+            #else
+            MenuContent(breaks: appDelegate.breaks)
             #endif
-            Button("Quit Notch Out") { NSApp.terminate(nil) }
-                .keyboardShortcut("q")
         }
     }
 }

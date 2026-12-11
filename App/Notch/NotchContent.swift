@@ -1,5 +1,6 @@
 /// The one line the notch can show.
 enum NotchContent: Equatable {
+    case tip(emoji: String, message: String)
     case nudge(emoji: String, message: String)
     case countdown(emoji: String, message: String, remaining: Int, total: Int)
     case done
@@ -10,11 +11,13 @@ enum NotchContent: Equatable {
         case .nudge: 0
         case .countdown: 1
         case .done: 2
+        case .tip: 3
         }
     }
 }
 
 struct NotchActions {
     var start: @MainActor () -> Void = {}
-    var snooze: @MainActor () -> Void = {}
+    var snooze: @MainActor (_ minutes: Int) -> Void = { _ in }
+    var skip: @MainActor () -> Void = {}
 }
