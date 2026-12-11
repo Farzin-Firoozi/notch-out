@@ -43,6 +43,10 @@ targets:
         PRODUCT_NAME: NotchOut
         GENERATE_INFOPLIST_FILE: NO
         ENABLE_HARDENED_RUNTIME: YES
+      configs:
+        Release:
+          # Leaves out get-task-allow, so other processes cannot attach to the shipped app.
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
 
   # Unhosted: compiles the notch sources directly, so tests never launch the menu bar app.
   NotchOutTests:

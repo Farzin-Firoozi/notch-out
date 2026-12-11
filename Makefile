@@ -13,6 +13,7 @@ build: generate
 	$(XCODEBUILD) build
 
 run: build
+	@pkill -x NotchOut && sleep 1 || true
 	open build/Build/Products/Debug/NotchOut.app
 
 hooks:
