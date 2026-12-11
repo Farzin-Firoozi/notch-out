@@ -1,7 +1,7 @@
 import AppKit
 
 enum Chime: String, CaseIterable {
-    case nudge, start, done
+    case tip, nudge, success
 }
 
 /// Plays the app's soft chimes.
@@ -12,7 +12,8 @@ final class SoundPlayer {
 
     func play(_ chime: Chime) {
         guard let sound = sounds[chime] ?? load(chime) else { return }
-        sound.stop()
+        // One at a time: a new chime cuts the tail of the last.
+        sounds.values.forEach { $0.stop() }
         sound.play()
     }
 

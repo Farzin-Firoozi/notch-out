@@ -45,7 +45,7 @@ import Testing
         coordinator.startBreak()
         #expect(coordinator.status.mode == .onBreak)
         run(coordinator, 15)
-        #expect(chimes == [.nudge, .start, .done])
+        #expect(chimes == [.nudge, .success])
         #expect(coordinator.status.mode == .working)
     }
 
@@ -59,11 +59,14 @@ import Testing
         #expect(chimes.isEmpty)
     }
 
-    @Test func tipsAreSilent() throws {
+    @Test func everyTipChimesOnce() throws {
         let coordinator = try makeCoordinator()
         coordinator.showTip()
+        run(coordinator, 2)
+        #expect(chimes == [.tip])
+        coordinator.showTip()
         run(coordinator, 10)
-        #expect(chimes.isEmpty)
+        #expect(chimes == [.tip, .tip])
     }
 
     @Test func wakingUpAfterABreakIsSilent() throws {
@@ -71,7 +74,7 @@ import Testing
         coordinator.startBreak()
         now += 3600
         coordinator.tick()
-        #expect(chimes == [.start])
+        #expect(chimes.isEmpty)
     }
 
     @Test func soundSwitchWorksAndIsRemembered() throws {

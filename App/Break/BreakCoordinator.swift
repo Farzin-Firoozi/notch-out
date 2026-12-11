@@ -131,9 +131,9 @@ final class BreakCoordinator {
     private func playChime(for content: NotchContent?) {
         let chime: Chime? = switch content {
         case .nudge: .nudge
-        case .countdown: .start
-        case .done: .done
-        case .tip, nil: nil
+        case .done: .success
+        case .tip: .tip
+        case .countdown, nil: nil
         }
         guard isSoundOn, let chime else { return }
         // Overdue nudges can show during a call or film, and a break can be taken in one. Stay silent.
@@ -143,7 +143,9 @@ final class BreakCoordinator {
     private func render() {
         let content = NotchContent(scheduler, now: system.now())
         if content != shown {
-            if content?.kind != shown?.kind { playChime(for: content) }
+            // A countdown changes every second, so compare kinds. Every new tip gets its chime.
+            let isNewTip = if case .tip = content { true } else { false }
+            if isNewTip || content?.kind != shown?.kind { playChime(for: content) }
             shown = content
             if let content { notch.show(content) } else { notch.hide() }
         }
