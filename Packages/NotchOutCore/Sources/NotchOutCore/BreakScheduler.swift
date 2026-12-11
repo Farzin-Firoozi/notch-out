@@ -1,0 +1,307 @@
+import Foundation
+
+public enum BreakKind: String, Codable, Sendable {
+    case eye, movement
+}
+
+/// A reason to hold a nudge back for now.
+public enum Interruption: String, CaseIterable, Codable, Sendable {
+    case typing, fullscreen, microphone, meetingApp
+}
+
+/// What the user is doing at one tick.
+public struct Activity: Equatable, Sendable {
+    /// Seconds since the last keyboard or mouse input.
+    public var idle: TimeInterval
+    /// Locked, asleep, screen saver running, or another user's session in front.
+    public var isAway: Bool
+    /// An app keeps the display awake, as during a video or call, so no input does not mean no one is watching.
+    public var isDisplayKeptAwake: Bool
+
+    public init(idle: TimeInterval = 0, isAway: Bool = false, isDisplayKeptAwake: Bool = false) {
+        self.idle = idle
+        self.isAway = isAway
+        self.isDisplayKeptAwake = isDisplayKeptAwake
+    }
+}
+
+public struct SchedulerSettings: Equatable, Sendable {
+    public var eyeInterval: TimeInterval = 20 * 60
+    public var eyeDuration: TimeInterval = 20
+    public var movementInterval: TimeInterval = 60 * 60
+    public var movementDuration: TimeInterval = 2 * 60
+    public var microTips = true
+    /// Without input for this long, time stops counting.
+    public var idleThreshold: TimeInterval = 60
+    /// Resting this long restarts the eye timer.
+    public var eyeRest: TimeInterval = 5 * 60
+    /// Resting this long restarts the movement timer too.
+    public var movementRest: TimeInterval = 10 * 60
+    /// Interruptions that hold a nudge back for as long as they last, without the usual limit.
+    public var neverDuring: Set<Interruption> = []
+
+    public init() {}
+
+    func interval(_ kind: BreakKind) -> TimeInterval { kind == .eye ? eyeInterval : movementInterval }
+    func duration(_ kind: BreakKind) -> TimeInterval { kind == .eye ? eyeDuration : movementDuration }
+}
+
+/// Decides when to nudge. A pure state machine: it only knows the times and activity passed in,
+/// so tests can run hours of use in an instant.
+///
+/// Times are seconds on a clock that keeps running during sleep.
+public struct BreakScheduler {
+    public enum Phase: Equatable, Sendable {
+        case working
+        case tip(Tip, until: TimeInterval)
+        case nudge(BreakKind, Tip, until: TimeInterval)
+        case onBreak(BreakKind, Tip, endsAt: TimeInterval, duration: TimeInterval)
+        case done(until: TimeInterval)
+    }
+
+    public enum Event: Equatable, Sendable {
+        case active(TimeInterval)
+        case completed(BreakKind)
+        case snoozed(BreakKind)
+        case skipped(BreakKind)
+        case ignored(BreakKind)
+    }
+
+    static let nudgeTimeout: TimeInterval = 8
+    static let tipTimeout: TimeInterval = 6
+    static let doneTimeout: TimeInterval = 1.5
+    static let retryAfterIgnore: TimeInterval = 5 * 60
+    static let recheckDelay: TimeInterval = 30
+    static let maxDelay: TimeInterval = 10 * 60
+    static let minTimeBetweenTips: TimeInterval = 20 * 60
+    /// Ticks come every second. A longer gap means the Mac slept, so it counts as rest.
+    static let maxTickGap: TimeInterval = 5
+
+    public private(set) var phase: Phase = .working
+    public private(set) var pausedUntil: TimeInterval?
+    /// Active seconds left until each break is due.
+    public private(set) var eyeRemaining: TimeInterval
+    public private(set) var movementRemaining: TimeInterval
+    public private(set) var settings: SchedulerSettings
+
+    private var tips: TipsProvider
+    private var rng: any RandomNumberGenerator
+    private var lastTick: TimeInterval?
+    private var awayFor: TimeInterval = 0
+    /// Show the micro tip when this much of the eye interval is left.
+    private var tipAt: TimeInterval?
+    private var lastTipTime: TimeInterval?
+    private var dueSince: TimeInterval?
+    private var nextCheck: TimeInterval = 0
+
+    public init(
+        settings: SchedulerSettings = SchedulerSettings(),
+        tips: TipsProvider,
+        rng: any RandomNumberGenerator = SystemRandomNumberGenerator()
+    ) {
+        self.settings = settings
+        self.tips = tips
+        self.rng = rng
+        eyeRemaining = settings.eyeInterval
+        movementRemaining = settings.movementInterval
+        planTip()
+    }
+
+    /// Active seconds until the next break.
+    public var nextBreakIn: TimeInterval { max(0, min(eyeRemaining, movementRemaining)) }
+
+    // MARK: Ticking
+
+    /// - Parameter interruption: only called when a nudge is due, as finding out can be costly.
+    public mutating func tick(
+        now: TimeInterval, activity: Activity, interruption: () -> Interruption? = { nil }
+    ) -> [Event] {
+        let elapsed = max(0, now - (lastTick ?? now))
+        lastTick = now
+
+        if let pausedUntil {
+            guard now >= pausedUntil else { return [] }
+            resume()
+        }
+
+        let wasOnBreak = if case .onBreak = phase { true } else { false }
+        var events = finishPhase(now: now)
+
+        let slept = elapsed > Self.maxTickGap
+        let isAway = activity.isAway || slept
+        awayFor = isAway ? awayFor + elapsed : 0
+        let idle = activity.isDisplayKeptAwake ? 0 : activity.idle
+        let rest = max(awayFor, idle)
+        if rest >= settings.eyeRest { restart(.eye) }
+        if rest >= settings.movementRest { restart(.movement) }
+
+        // Time spent on a break is not work.
+        if wasOnBreak { return events }
+        if isAway {
+            // Nobody saw it. A break that is still due is offered again on return.
+            phase = .working
+            return events
+        }
+        guard idle < settings.idleThreshold else { return events }
+
+        eyeRemaining -= elapsed
+        movementRemaining -= elapsed
+        if elapsed > 0 { events.append(.active(elapsed)) }
+
+        if phase == .working { offer(now: now, interruption: interruption) }
+        return events
+    }
+
+    private mutating func finishPhase(now: TimeInterval) -> [Event] {
+        switch phase {
+        case .nudge(let kind, _, let until) where now >= until:
+            phase = .working
+            postpone(kind, by: Self.retryAfterIgnore)
+            return [.ignored(kind)]
+        case .onBreak(let kind, _, _, _) where remaining(now: now) == 0:
+            phase = .done(until: now + Self.doneTimeout)
+            restart(kind)
+            // A walk rests the eyes too.
+            if kind == .movement { restart(.eye) }
+            return [.completed(kind)]
+        case .tip(_, let until) where now >= until, .done(let until) where now >= until:
+            phase = .working
+            return []
+        default:
+            return []
+        }
+    }
+
+    private mutating func offer(now: TimeInterval, interruption: () -> Interruption?) {
+        let due: BreakKind? = movementRemaining <= 0 ? .movement : eyeRemaining <= 0 ? .eye : nil
+        guard let due else {
+            dueSince = nil
+            offerTip(now: now, interruption: interruption)
+            return
+        }
+
+        let since = dueSince ?? now
+        if dueSince == nil {
+            dueSince = now
+            nextCheck = now
+        }
+        guard now >= nextCheck else { return }
+        if let reason = interruption() {
+            let waitedLongEnough = now - since >= Self.maxDelay && !settings.neverDuring.contains(reason)
+            if !waitedLongEnough {
+                // A pause in typing is short, so look for it every tick.
+                nextCheck = reason == .typing ? now : now + Self.recheckDelay
+                return
+            }
+        }
+        guard let tip = tips.next(due == .eye ? .eye : .movement) else { return }
+        dueSince = nil
+        phase = .nudge(due, tip, until: now + Self.nudgeTimeout)
+    }
+
+    /// Tips are extras: one that would interrupt is dropped, not delayed.
+    private mutating func offerTip(now: TimeInterval, interruption: () -> Interruption?) {
+        guard let tipAt, eyeRemaining <= tipAt else { return }
+        self.tipAt = nil
+        if let lastTipTime, now - lastTipTime < Self.minTimeBetweenTips { return }
+        guard settings.microTips, interruption() == nil, let tip = tips.next(.micro) else { return }
+        lastTipTime = now
+        phase = .tip(tip, until: now + Self.tipTimeout)
+    }
+
+    /// Whole seconds left in the current break.
+    public func remaining(now: TimeInterval) -> Int {
+        guard case .onBreak(_, _, let endsAt, _) = phase else { return 0 }
+        return max(0, Int((endsAt - now).rounded()))
+    }
+
+    // MARK: User actions
+
+    /// Starts the offered break, or an eye break when none is offered.
+    public mutating func startBreak(now: TimeInterval) {
+        let kind: BreakKind
+        let tip: Tip
+        switch phase {
+        case .onBreak: return
+        case .nudge(let offered, let offeredTip, _): (kind, tip) = (offered, offeredTip)
+        default:
+            guard let next = tips.next(.eye) else { return }
+            (kind, tip) = (.eye, next)
+        }
+        pausedUntil = nil
+        dueSince = nil
+        let duration = settings.duration(kind)
+        phase = .onBreak(kind, tip, endsAt: now + duration, duration: duration)
+    }
+
+    public mutating func snooze(for delay: TimeInterval) -> [Event] {
+        guard case .nudge(let kind, _, _) = phase else { return [] }
+        phase = .working
+        postpone(kind, by: delay)
+        return [.snoozed(kind)]
+    }
+
+    /// Skips the offered break, or ends the running one early.
+    public mutating func skip() -> [Event] {
+        let kind: BreakKind
+        switch phase {
+        case .nudge(let offered, _, _): kind = offered
+        case .onBreak(let running, _, _, _): kind = running
+        default: return []
+        }
+        phase = .working
+        postpone(kind, by: settings.interval(kind))
+        return [.skipped(kind)]
+    }
+
+    public mutating func pause(until time: TimeInterval) {
+        phase = .working
+        pausedUntil = time
+    }
+
+    /// Starts over with full intervals.
+    public mutating func resume() {
+        pausedUntil = nil
+        restart(.eye)
+        restart(.movement)
+    }
+
+    /// Keeps the time already worked when an interval changes.
+    public mutating func apply(_ new: SchedulerSettings) {
+        eyeRemaining = min(new.eyeInterval, eyeRemaining + new.eyeInterval - settings.eyeInterval)
+        movementRemaining = min(new.movementInterval, movementRemaining + new.movementInterval - settings.movementInterval)
+        let replan = new.eyeInterval != settings.eyeInterval
+        settings = new
+        if replan { planTip() }
+    }
+
+    // MARK: Timers
+
+    private mutating func restart(_ kind: BreakKind) {
+        dueSince = nil
+        switch kind {
+        case .eye:
+            eyeRemaining = settings.eyeInterval
+            planTip()
+        case .movement:
+            movementRemaining = settings.movementInterval
+        }
+    }
+
+    private mutating func postpone(_ kind: BreakKind, by delay: TimeInterval) {
+        dueSince = nil
+        switch kind {
+        case .eye:
+            eyeRemaining = delay
+            if delay >= settings.eyeInterval { planTip() }
+        case .movement:
+            movementRemaining = delay
+            // Otherwise an eye break that was due as well would pop up right after "not now".
+            eyeRemaining = max(eyeRemaining, min(delay, Self.retryAfterIgnore))
+        }
+    }
+
+    private mutating func planTip() {
+        tipAt = settings.eyeInterval * Double.random(in: 0.3...0.7, using: &rng)
+    }
+}

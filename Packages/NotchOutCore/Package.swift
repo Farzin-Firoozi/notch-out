@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [.library(name: "NotchOutCore", targets: ["NotchOutCore"])],
     targets: [
-        .target(name: "NotchOutCore"),
+        .target(name: "NotchOutCore", resources: [.process("Resources")]),
         .testTarget(name: "NotchOutCoreTests", dependencies: ["NotchOutCore"]),
     ]
 )

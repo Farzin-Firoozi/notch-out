@@ -1,0 +1,29 @@
+[
+  { "id": "look-far", "type": "eye", "emoji": "👀", "text": "Look at something ~6 m away for {duration}", "short": "Look far away…" },
+  { "id": "look-window", "type": "eye", "emoji": "🪟", "text": "Look out the window for {duration}", "short": "Look out the window…" },
+  { "id": "close-eyes", "type": "eye", "emoji": "😌", "text": "Close your eyes for {duration}", "short": "Eyes closed…" },
+  { "id": "palm-eyes", "type": "eye", "emoji": "🙈", "text": "Cover your eyes with your palms for {duration}", "short": "Palms over your eyes…" },
+  { "id": "look-around", "type": "eye", "emoji": "🧭", "text": "Slowly look around the room for {duration}", "short": "Look around slowly…" },
+  { "id": "look-corner", "type": "eye", "emoji": "📐", "text": "Find the farthest corner and rest there for {duration}", "short": "Rest on the far corner…" },
+
+  { "id": "blink", "type": "micro", "emoji": "😌", "text": "Blink slowly 10 times" },
+  { "id": "water", "type": "micro", "emoji": "💧", "text": "Drink some water" },
+  { "id": "shoulders", "type": "micro", "emoji": "🧘", "text": "Relax your shoulders" },
+  { "id": "jaw", "type": "micro", "emoji": "😬", "text": "Unclench your jaw" },
+  { "id": "sit-back", "type": "micro", "emoji": "🪑", "text": "Sit back in your chair" },
+  { "id": "arms-length", "type": "micro", "emoji": "📏", "text": "Is your screen at arm's length?" },
+  { "id": "eye-level", "type": "micro", "emoji": "🖥️", "text": "Is the top of your screen at eye level?" },
+  { "id": "brightness", "type": "micro", "emoji": "💡", "text": "Is your screen brighter than the room?" },
+  { "id": "breaths", "type": "micro", "emoji": "🌬️", "text": "Take 3 deep breaths" },
+  { "id": "feet", "type": "micro", "emoji": "👣", "text": "Put both feet flat on the floor" },
+  { "id": "wrists", "type": "micro", "emoji": "⌨️", "text": "Let your wrists rest for a moment" },
+  { "id": "text-size", "type": "micro", "emoji": "🔎", "text": "Squinting? Make the text bigger" },
+
+  { "id": "walk", "type": "movement", "emoji": "🚶", "text": "Stand up and walk for {duration}", "short": "Walk around…" },
+  { "id": "neck", "type": "movement", "emoji": "🦒", "text": "Stand up and stretch your neck gently", "short": "Stretch gently…" },
+  { "id": "roll-shoulders", "type": "movement", "emoji": "🔄", "text": "Stand up and roll your shoulders", "short": "Roll your shoulders…" },
+  { "id": "refill", "type": "movement", "emoji": "🚰", "text": "Go and refill your water", "short": "Refill your water…" },
+  { "id": "arms-up", "type": "movement", "emoji": "🙆", "text": "Stand up and stretch your arms over your head", "short": "Reach up high…" },
+  { "id": "fresh-air", "type": "movement", "emoji": "🌤️", "text": "Get some fresh air for {duration}", "short": "Enjoy the air…" },
+  { "id": "legs", "type": "movement", "emoji": "🦵", "text": "Stand up and shake out your legs", "short": "Shake out your legs…" }
+]
