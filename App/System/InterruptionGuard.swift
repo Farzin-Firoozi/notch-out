@@ -5,19 +5,14 @@ import NotchOutCore
 /// Finds out whether this is a bad moment for a nudge. Needs no permissions.
 @MainActor
 struct InterruptionGuard {
-    var enabled: Set<Interruption> = Set(Interruption.allCases)
-    var meetingApps: Set<String> = defaultMeetingApps
-
-    static let defaultMeetingApps: Set<String> = [
-        "us.zoom.xos", "com.microsoft.teams2", "com.microsoft.teams", "com.apple.FaceTime",
-    ]
     private static let typingPause: TimeInterval = 3
 
-    func current() -> Set<Interruption> {
-        enabled.filter(isActive)
+    /// Which of the given interruptions are happening now.
+    func current(_ candidates: Set<Interruption>, meetingApps: [String]) -> Set<Interruption> {
+        candidates.filter { isActive($0, meetingApps) }
     }
 
-    private func isActive(_ interruption: Interruption) -> Bool {
+    private func isActive(_ interruption: Interruption, _ meetingApps: [String]) -> Bool {
         switch interruption {
         case .typing:
             CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown) < Self.typingPause

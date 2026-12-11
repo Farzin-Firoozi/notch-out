@@ -4,7 +4,19 @@
 
 A tiny native macOS menu bar app that nudges you to rest your eyes, right from the MacBook notch. One line, no full-screen takeovers, no accounts, no network calls.
 
-> Early development. Breaks, tips, sounds and smart pause work; the settings window and stats are not built yet.
+> Early development. Everything below works; there is no packaged release yet.
+
+- **Small breaks** for your eyes every 20 minutes and **long breaks** to move every hour, each with its own timer. Only active screen time counts.
+- **Smart pause:** waits while you type, are in full screen, or are in a call.
+- **Settings** for intervals, rules, displays and sounds, and a 7-day history that stays on your Mac.
+
+It needs no Accessibility, Screen Recording or microphone permission.
+
+## Known limits
+
+- Focus modes are not detected.
+- Any app that keeps the display awake, such as Caffeine, counts as screen time until the screen locks. Turn this off under Settings → Smart Pause.
+- "In a call" means the default microphone is in use or a listed meeting app is in front.
 
 Tips and messages live in [`Tips.json`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Tips.json). Sounds live in [`App/Resources/Sounds`](App/Resources/Sounds).
 

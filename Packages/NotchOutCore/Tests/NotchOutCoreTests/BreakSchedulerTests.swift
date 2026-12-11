@@ -355,6 +355,23 @@ private let minute = 60
         #expect(sim.scheduler.pausedUntil == nil)
     }
 
+    @Test func theTwoTimersRunSeparately() throws {
+        let sim = try Simulation()
+        sim.run(10 * minute)
+        sim.scheduler.startBreak(now: sim.now, kind: .eye)
+        sim.run(20)
+        #expect(sim.scheduler.eyeRemaining == 20 * 60)
+        #expect(sim.scheduler.movementRemaining == 50 * 60)
+    }
+
+    @Test func eitherKindCanBeTakenOnRequest() throws {
+        let sim = try Simulation()
+        sim.scheduler.startBreak(now: sim.now, kind: .movement)
+        #expect(sim.scheduler.remaining(now: sim.now) == 120)
+        sim.run(120)
+        #expect(sim.events == [.completed(.movement)])
+    }
+
     @Test func endingABreakEarlyCountsAsSkipped() throws {
         let sim = try Simulation()
         sim.scheduler.startBreak(now: sim.now)

@@ -58,6 +58,8 @@ targets:
       - path: App/Break/BreakCoordinator.swift
       - path: App/Sound
       - path: App/System
+      - path: App/Settings
+      - path: App/Stats
     dependencies:
       - package: NotchOutCore
     settings:

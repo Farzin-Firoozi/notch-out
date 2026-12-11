@@ -4,33 +4,32 @@ import NotchOutCore
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let breaks: BreakCoordinator
-    #if DEBUG
-    let debug: DebugOptions
-    #endif
 
     override init() {
-        var settings = SchedulerSettings()
-        #if DEBUG
-        DebugOptions.adjust(&settings)
-        let notch = NotchController(displays: DebugOptions.displays)
-        debug = DebugOptions(notch: notch)
-        #else
-        let notch = NotchController()
-        #endif
-
-        let tips: [Tip]
+        let tips: TipsProvider
         do {
-            tips = try TipsProvider.bundledTips()
+            tips = TipsProvider(tips: try TipsProvider.bundledTips())
         } catch {
             fatalError("The bundled tips are missing or broken: \(error)")
         }
+        #if DEBUG
         breaks = BreakCoordinator(
-            scheduler: BreakScheduler(settings: settings, tips: TipsProvider(tips: tips)), notch: notch, system: .live()
+            settings: AppSettings(), stats: StatsRecorder(), tips: tips,
+            notch: NotchController(displays: DebugOptions.displays), system: .live(), adjust: DebugOptions.adjust
         )
+        #else
+        breaks = BreakCoordinator(
+            settings: AppSettings(), stats: StatsRecorder(), tips: tips, notch: NotchController(), system: .live()
+        )
+        #endif
         super.init()
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         breaks.start()
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        breaks.stats.save()
     }
 }

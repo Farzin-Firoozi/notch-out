@@ -8,14 +8,26 @@ final class BreakCoordinator {
     struct Status: Equatable {
         enum Mode: Equatable { case working, nudge, onBreak, paused }
         var mode: Mode = .working
-        var title = ""
+        /// Shown instead of the two countdowns.
+        var title: String?
+        var smallBreak = ""
+        var longBreak = ""
+    }
+
+    /// What the menu bar icon shows. Apart from `Status`, which changes every second, so the icon
+    /// is only redrawn when it looks different.
+    struct Icon: Equatable {
+        var isPaused = false
+        /// `nil` when hidden in the settings or not counting down.
+        var minutesLeft: Int?
     }
 
     /// Everything the coordinator learns from or does to the Mac, so tests can stand in for it.
     struct System {
         var now: @MainActor () -> TimeInterval
         var activity: @MainActor () -> Activity
-        var interruptions: @MainActor () -> Set<Interruption>
+        /// Which of the given interruptions are happening now, given the meeting apps.
+        var interruptions: @MainActor (Set<Interruption>, [String]) -> Set<Interruption>
         var play: @MainActor (Chime) -> Void
 
         @MainActor static func live() -> System {
@@ -25,39 +37,53 @@ final class BreakCoordinator {
             let interruptionGuard = InterruptionGuard()
             return System(
                 now: monotonicNow, activity: { monitor.current() },
-                interruptions: { interruptionGuard.current() }, play: { sounds.play($0) }
+                interruptions: { interruptionGuard.current($0, meetingApps: $1) }, play: { sounds.play($0) }
             )
         }
     }
 
     private(set) var status = Status()
-    var isSoundOn: Bool {
-        didSet { defaults.set(isSoundOn, forKey: Self.soundKey) }
-    }
+    private(set) var icon = Icon()
+    let settings: AppSettings
+    let stats: StatsRecorder
     #if DEBUG
     /// Why a due nudge is being held back, to check the smart pause rules by hand.
     private(set) var heldBackBy: Set<Interruption> = []
     #endif
 
-    private static let soundKey = "soundEnabled"
     @ObservationIgnored private var scheduler: BreakScheduler
     @ObservationIgnored private let notch: NotchController
     @ObservationIgnored private let system: System
-    @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var shown: NotchContent?
 
-    init(scheduler: BreakScheduler, notch: NotchController, system: System, defaults: UserDefaults = .standard) {
-        self.scheduler = scheduler
+    /// - Parameter adjust: lets debug builds shorten the intervals.
+    init(
+        settings: AppSettings, stats: StatsRecorder, tips: TipsProvider, notch: NotchController, system: System,
+        adjust: @escaping @MainActor (inout SchedulerSettings) -> Void = { _ in }
+    ) {
+        func schedulerSettings(_ values: Preferences) -> SchedulerSettings {
+            var result = values.scheduler
+            adjust(&result)
+            return result
+        }
+        self.settings = settings
+        self.stats = stats
+        scheduler = BreakScheduler(settings: schedulerSettings(settings.values), tips: tips)
         self.notch = notch
         self.system = system
-        self.defaults = defaults
-        isSoundOn = defaults.object(forKey: Self.soundKey) as? Bool ?? true
+        notch.preference = settings.values.display
         notch.model.actions = NotchActions(
             start: { [weak self] in self?.startBreak() },
             snooze: { [weak self] minutes in self?.snooze(minutes: minutes) },
             skip: { [weak self] in self?.skip() }
         )
+        settings.onChange = { [weak self] values in
+            guard let self else { return }
+            scheduler.apply(schedulerSettings(values))
+            if self.notch.preference != values.display { self.notch.preference = values.display }
+            render()
+        }
     }
 
     func start() {
@@ -75,8 +101,9 @@ final class BreakCoordinator {
 
     // MARK: Actions
 
-    func startBreak() {
-        scheduler.startBreak(now: system.now())
+    /// Starts the offered break, or the given kind when none is offered.
+    func startBreak(_ kind: BreakKind? = nil) {
+        scheduler.startBreak(now: system.now(), kind: kind)
         render()
     }
 
@@ -86,12 +113,12 @@ final class BreakCoordinator {
     }
 
     func snooze(minutes: Int) {
-        _ = scheduler.snooze(for: TimeInterval(minutes * 60))
+        stats.record(scheduler.snooze(for: TimeInterval(minutes * 60)))
         render()
     }
 
     func skip() {
-        _ = scheduler.skip()
+        stats.record(scheduler.skip())
         render()
     }
 
@@ -116,11 +143,15 @@ final class BreakCoordinator {
 
     func tick() {
         var reasons: Set<Interruption>?
-        _ = scheduler.tick(now: system.now(), activity: system.activity()) {
-            let found = system.interruptions()
+        let values = settings.values
+        var activity = system.activity()
+        if !values.countsPassiveTime { activity.isDisplayKeptAwake = false }
+        let events = scheduler.tick(now: system.now(), activity: activity) {
+            let found = system.interruptions(values.holding, values.meetingApps)
             reasons = found
             return found
         }
+        stats.record(events)
         #if DEBUG
         let held = reasons ?? (scheduler.nextBreakIn > 0 ? [] : heldBackBy)
         if held != heldBackBy { heldBackBy = held }
@@ -135,9 +166,12 @@ final class BreakCoordinator {
         case .tip: .tip
         case .countdown, nil: nil
         }
-        guard isSoundOn, let chime else { return }
-        // Overdue nudges can show during a call or film, and a break can be taken in one. Stay silent.
-        if system.interruptions().subtracting([.typing]).isEmpty { system.play(chime) }
+        guard settings.values.sound, let chime else { return }
+        // Nudges can show during a call or film, and a break can be taken in one. Stay silent,
+        // even when the user chose not to hold nudges back.
+        if system.interruptions([.fullscreen, .microphone, .meetingApp], settings.values.meetingApps).isEmpty {
+            system.play(chime)
+        }
     }
 
     private func render() {
@@ -151,6 +185,12 @@ final class BreakCoordinator {
         }
         let newStatus = Status(scheduler, now: system.now())
         if newStatus != status { status = newStatus }
+        let showsTime = settings.values.showsTimeInMenuBar && newStatus.mode == .working
+        let newIcon = Icon(
+            isPaused: newStatus.mode == .paused,
+            minutesLeft: showsTime ? Int((scheduler.nextBreakIn / 60).rounded(.up)) : nil
+        )
+        if newIcon != icon { icon = newIcon }
     }
 }
 
@@ -188,9 +228,16 @@ extension BreakCoordinator.Status {
         case .onBreak:
             self.init(mode: .onBreak, title: "On a break")
         case .working, .tip, .done:
-            let left = scheduler.nextBreakIn
-            self.init(mode: .working, title: left > 0 ? "Next break in \(Self.clock(left))" : "Break due, waiting for a good moment")
+            self.init(
+                mode: .working,
+                smallBreak: "Small break \(Self.due(scheduler.eyeRemaining))",
+                longBreak: "Long break \(Self.due(scheduler.movementRemaining))"
+            )
         }
+    }
+
+    private static func due(_ left: TimeInterval) -> String {
+        left > 0 ? "in \(clock(left))" : "due, waiting for a good moment"
     }
 
     static func clock(_ time: TimeInterval) -> String {

@@ -223,15 +223,15 @@ public struct BreakScheduler {
 
     // MARK: User actions
 
-    /// Starts the offered break. Without one, starts a movement break if that is due, else an eye break.
-    public mutating func startBreak(now: TimeInterval) {
+    /// Starts the offered break. Without one, starts the wanted kind, or whichever is due, else an eye break.
+    public mutating func startBreak(now: TimeInterval, kind wanted: BreakKind? = nil) {
         let kind: BreakKind
         let tip: Tip
         switch phase {
         case .onBreak: return
         case .nudge(let offered, let offeredTip, _): (kind, tip) = (offered, offeredTip)
         default:
-            let due: BreakKind = movementRemaining <= 0 ? .movement : .eye
+            let due = wanted ?? (movementRemaining <= 0 ? .movement : .eye)
             guard let next = tips.next(due == .movement ? .movement : .eye) else { return }
             (kind, tip) = (due, next)
         }

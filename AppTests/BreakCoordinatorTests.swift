@@ -9,23 +9,29 @@ import Testing
     private var interruptions: Set<Interruption> = []
     private var chimes: [Chime] = []
     private let defaults = UserDefaults(suiteName: "NotchOutTests")!
+    private let statsFile = FileManager.default.temporaryDirectory.appending(path: "NotchOutTests-\(UUID()).json")
 
     init() { defaults.removePersistentDomain(forName: "NotchOutTests") }
 
-    private func makeCoordinator() throws -> BreakCoordinator {
-        var settings = SchedulerSettings()
-        settings.eyeInterval = 60
-        settings.eyeDuration = 10
-        settings.microTips = false
+    deinit {
+        try? FileManager.default.removeItem(at: statsFile)
+    }
+
+    private func makeCoordinator(_ change: (inout Preferences) -> Void = { _ in }) throws -> BreakCoordinator {
+        let settings = AppSettings(defaults: defaults)
+        settings.values.microTips = false
+        change(&settings.values)
         let coordinator = BreakCoordinator(
-            scheduler: BreakScheduler(settings: settings, tips: TipsProvider(tips: try TipsProvider.bundledTips())),
+            settings: settings, stats: StatsRecorder(file: statsFile),
+            tips: TipsProvider(tips: try TipsProvider.bundledTips()),
             // No displays, so the tests put nothing on the screen.
             notch: NotchController(displays: { [] }, reduceMotion: { true }),
             system: .init(
                 now: { [unowned self] in now }, activity: { [unowned self] in activity },
-                interruptions: { [unowned self] in interruptions }, play: { [unowned self] in chimes.append($0) }
+                interruptions: { [unowned self] candidates, _ in interruptions.intersection(candidates) },
+                play: { [unowned self] in chimes.append($0) }
             ),
-            defaults: defaults
+            adjust: { $0.eyeInterval = 60; $0.eyeDuration = 10 }
         )
         coordinator.tick()
         return coordinator
@@ -79,11 +85,55 @@ import Testing
 
     @Test func soundSwitchWorksAndIsRemembered() throws {
         let coordinator = try makeCoordinator()
-        #expect(coordinator.isSoundOn)
-        coordinator.isSoundOn = false
+        coordinator.settings.values.sound = false
         coordinator.startBreak()
         run(coordinator, 15)
         #expect(chimes.isEmpty)
-        #expect(try !makeCoordinator().isSoundOn)
+        #expect(try !makeCoordinator().settings.values.sound)
+    }
+
+    @Test func rulesTurnedOffDoNotHoldNudgesBackButStaySilent() throws {
+        let coordinator = try makeCoordinator { $0.microphone = .off }
+        interruptions = [.microphone]
+        run(coordinator, 60)
+        #expect(coordinator.status.mode == .nudge)
+        #expect(chimes.isEmpty)
+    }
+
+    @Test func passiveTimeCountsOnlyWhenWanted() throws {
+        let coordinator = try makeCoordinator()
+        activity = Activity(idle: 200, isDisplayKeptAwake: true)
+        coordinator.settings.values.countsPassiveTime = false
+        run(coordinator, 90)
+        #expect(coordinator.status.mode == .working)
+        coordinator.settings.values.countsPassiveTime = true
+        run(coordinator, 60)
+        #expect(coordinator.status.mode == .nudge)
+    }
+
+    @Test func bothTimersAreShown() throws {
+        let coordinator = try makeCoordinator()
+        run(coordinator, 15)
+        #expect(coordinator.status.title == nil)
+        #expect(coordinator.status.smallBreak == "Small break in 00:45")
+        #expect(coordinator.status.longBreak == "Long break in 59:45")
+        #expect(coordinator.icon.minutesLeft == nil)
+        coordinator.settings.values.showsTimeInMenuBar = true
+        #expect(coordinator.icon.minutesLeft == 1)
+    }
+
+    @Test func breaksAreCountedAndSurviveARestart() throws {
+        let coordinator = try makeCoordinator()
+        coordinator.startBreak()
+        run(coordinator, 15)
+        coordinator.startBreak()
+        coordinator.skip()
+        run(coordinator, 60)
+        coordinator.snooze(minutes: 5)
+        for today in [coordinator.stats.today, StatsRecorder(file: statsFile).today] {
+            #expect(today.completed == 1)
+            #expect(today.skipped == 1)
+            #expect(today.snoozed == 1)
+        }
     }
 }
