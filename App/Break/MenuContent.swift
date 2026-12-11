@@ -31,7 +31,7 @@ struct MenuContent: View {
         Divider()
         #if DEBUG
         Section("Debug") {
-            Text("Held back by: \(breaks.heldBackBy?.rawValue ?? "nothing")")
+            Text("Held back by: \(breaks.heldBackBy.isEmpty ? "nothing" : breaks.heldBackBy.map(\.rawValue).sorted().joined(separator: ", "))")
             Picker("Display", selection: $debug.preference) {
                 ForEach(DisplayPreference.allCases, id: \.self) { Text($0.rawValue).tag($0) }
             }

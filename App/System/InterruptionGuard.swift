@@ -13,9 +13,8 @@ struct InterruptionGuard {
     ]
     private static let typingPause: TimeInterval = 3
 
-    func current() -> Interruption? {
-        // Cheapest first.
-        Interruption.allCases.first { enabled.contains($0) && isActive($0) }
+    func current() -> Set<Interruption> {
+        enabled.filter(isActive)
     }
 
     private func isActive(_ interruption: Interruption) -> Bool {

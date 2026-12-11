@@ -7,7 +7,7 @@ private final class Simulation {
     var scheduler: BreakScheduler
     var now: TimeInterval = 1000
     var events: [BreakScheduler.Event] = []
-    var interruption: Interruption?
+    var interruptions: Set<Interruption> = []
     var checks = 0
 
     init(_ configure: (inout SchedulerSettings) -> Void = { _ in }) throws {
@@ -25,8 +25,8 @@ private final class Simulation {
     func step(_ seconds: TimeInterval, _ activity: Activity = Activity()) {
         now += seconds
         var asked = 0
-        let reason = interruption
-        events += scheduler.tick(now: now, activity: activity) { asked += 1; return reason }.filter {
+        let reasons = interruptions
+        events += scheduler.tick(now: now, activity: activity) { asked += 1; return reasons }.filter {
             if case .active = $0 { false } else { true }
         }
         checks += asked
@@ -157,6 +157,39 @@ private let minute = 60
         #expect(sim.nudge == .eye)
     }
 
+    @Test func theEndOfAVideoIsNotRest() throws {
+        let sim = try Simulation()
+        sim.run(5 * minute)
+        for second in 1...(12 * minute) {
+            sim.run(1, Activity(idle: TimeInterval(second), isDisplayKeptAwake: second > 30))
+        }
+        // The video ends by itself, with no input for 12 minutes.
+        sim.run(1, Activity(idle: TimeInterval(12 * minute + 1)))
+        #expect(sim.scheduler.eyeRemaining < 3 * 60)
+        #expect(sim.scheduler.movementRemaining < 43 * 60)
+        // Staying away from then on is rest as usual.
+        for second in 2...(5 * minute) { sim.run(1, Activity(idle: TimeInterval(12 * minute + second))) }
+        #expect(sim.scheduler.eyeRemaining == 20 * 60)
+    }
+
+    @Test func sleepingDuringANudgeIsNotIgnoringIt() throws {
+        let sim = try Simulation()
+        _ = sim.runToNudge()
+        sim.step(120)
+        #expect(sim.isWorking)
+        #expect(sim.events.isEmpty)
+        sim.run(1)
+        #expect(sim.nudge == .eye)
+    }
+
+    @Test func sleepingDuringABreakCompletesItQuietly() throws {
+        let sim = try Simulation()
+        sim.scheduler.startBreak(now: sim.now)
+        sim.step(3600)
+        #expect(sim.events == [.completed(.eye)])
+        #expect(sim.isWorking)
+    }
+
     @Test func lockingCountsAsRestEvenWithTheDisplayKeptAwake() throws {
         let sim = try Simulation()
         sim.run(15 * minute)
@@ -200,17 +233,17 @@ private let minute = 60
 
     @Test func waitsForAPauseInTyping() throws {
         let sim = try Simulation()
-        sim.interruption = .typing
+        sim.interruptions = [.typing]
         sim.run(21 * minute)
         #expect(sim.isWorking)
-        sim.interruption = nil
+        sim.interruptions = []
         sim.run(1)
         #expect(sim.nudge == .eye)
     }
 
     @Test func costlyChecksRunEveryThirtySecondsAndOnlyWhenDue() throws {
         let sim = try Simulation()
-        sim.interruption = .fullscreen
+        sim.interruptions = [.fullscreen]
         sim.run(20 * minute - 1)
         #expect(sim.checks == 0)
         sim.run(5 * minute)
@@ -219,16 +252,31 @@ private let minute = 60
 
     @Test func givesUpWaitingAfterTenMinutes() throws {
         let sim = try Simulation()
-        sim.interruption = .microphone
+        sim.interruptions = [.microphone]
         #expect(sim.runToNudge() == 30 * minute)
     }
 
     @Test func neverDuringHasNoLimit() throws {
         let sim = try Simulation { $0.neverDuring = [.microphone] }
-        sim.interruption = .microphone
+        sim.interruptions = [.microphone]
         #expect(sim.runToNudge(limit: 3 * 3600) == nil)
-        sim.interruption = nil
+        sim.interruptions = []
         #expect(try #require(sim.runToNudge()) <= 30)
+    }
+
+    @Test func typingDoesNotLiftNeverDuring() throws {
+        let sim = try Simulation { $0.neverDuring = [.microphone] }
+        sim.interruptions = [.typing, .microphone]
+        #expect(sim.runToNudge(limit: 2 * 3600) == nil)
+    }
+
+    @Test func takingABreakNowPrefersADueMovementBreak() throws {
+        let sim = try Simulation { $0.movementInterval = 600 }
+        sim.interruptions = [.fullscreen]
+        sim.run(11 * minute)
+        #expect(sim.isWorking)
+        sim.scheduler.startBreak(now: sim.now)
+        guard case .onBreak(.movement, _, _, _) = sim.scheduler.phase else { Issue.record("expected movement"); return }
     }
 
     // MARK: Micro tips
@@ -251,9 +299,9 @@ private let minute = 60
 
     @Test func anInterruptingTipIsDropped() throws {
         let sim = try Simulation { $0.microTips = true }
-        sim.interruption = .fullscreen
+        sim.interruptions = [.fullscreen]
         sim.run(19 * minute)
-        sim.interruption = nil
+        sim.interruptions = []
         sim.run(minute - 1)
         #expect(sim.isWorking)
     }

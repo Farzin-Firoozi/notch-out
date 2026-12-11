@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             fatalError("The bundled tips are missing or broken: \(error)")
         }
         breaks = BreakCoordinator(
-            scheduler: BreakScheduler(settings: settings, tips: TipsProvider(tips: tips)), notch: notch
+            scheduler: BreakScheduler(settings: settings, tips: TipsProvider(tips: tips)), notch: notch, system: .live()
         )
         super.init()
     }

@@ -55,6 +55,9 @@ targets:
     sources:
       - path: AppTests
       - path: App/Notch
+      - path: App/Break/BreakCoordinator.swift
+      - path: App/Sound
+      - path: App/System
     dependencies:
       - package: NotchOutCore
     settings:

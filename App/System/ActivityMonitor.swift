@@ -17,10 +17,7 @@ final class ActivityMonitor {
     func start() {
         guard observers.isEmpty else { return }
         // Notifications only report changes, and the app can launch while the screen is locked.
-        if let session = CGSessionCopyCurrentDictionary() as? [String: Any],
-           session["CGSSessionScreenIsLocked"] as? Bool == true {
-            awayReasons.insert(.locked)
-        }
+        if !Self.isSessionInUse() { awayReasons.insert(.locked) }
 
         let distributed = DistributedNotificationCenter.default()
         observe(distributed, "com.apple.screenIsLocked", .locked, true)
@@ -39,6 +36,8 @@ final class ActivityMonitor {
 
     func current() -> Activity {
         let idle = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: Self.anyInput)
+        // If a "back again" notification ever goes missing, fresh input clears it up.
+        if !awayReasons.isEmpty, idle < 2, Self.isSessionInUse() { awayReasons.removeAll() }
         return Activity(
             idle: idle,
             isAway: !awayReasons.isEmpty,
@@ -53,6 +52,13 @@ final class ActivityMonitor {
             }
         }
         observers.append((center, token))
+    }
+
+    /// Unlocked and in front of any other user's session.
+    private static func isSessionInUse() -> Bool {
+        guard let session = CGSessionCopyCurrentDictionary() as? [String: Any] else { return false }
+        return session["CGSSessionScreenIsLocked"] as? Bool != true
+            && session[kCGSessionOnConsoleKey as String] as? Bool == true
     }
 
     /// Video players and call apps hold a power assertion that stops the display from sleeping.

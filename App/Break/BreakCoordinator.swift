@@ -11,28 +11,48 @@ final class BreakCoordinator {
         var title = ""
     }
 
+    /// Everything the coordinator learns from or does to the Mac, so tests can stand in for it.
+    struct System {
+        var now: @MainActor () -> TimeInterval
+        var activity: @MainActor () -> Activity
+        var interruptions: @MainActor () -> Set<Interruption>
+        var play: @MainActor (Chime) -> Void
+
+        @MainActor static func live() -> System {
+            let monitor = ActivityMonitor()
+            monitor.start()
+            let sounds = SoundPlayer()
+            let interruptionGuard = InterruptionGuard()
+            return System(
+                now: monotonicNow, activity: { monitor.current() },
+                interruptions: { interruptionGuard.current() }, play: { sounds.play($0) }
+            )
+        }
+    }
+
     private(set) var status = Status()
     var isSoundOn: Bool {
-        didSet { UserDefaults.standard.set(isSoundOn, forKey: Self.soundKey) }
+        didSet { defaults.set(isSoundOn, forKey: Self.soundKey) }
     }
     #if DEBUG
     /// Why a due nudge is being held back, to check the smart pause rules by hand.
-    private(set) var heldBackBy: Interruption?
+    private(set) var heldBackBy: Set<Interruption> = []
     #endif
 
     private static let soundKey = "soundEnabled"
-    @ObservationIgnored private let sounds = SoundPlayer()
     @ObservationIgnored private var scheduler: BreakScheduler
     @ObservationIgnored private let notch: NotchController
-    @ObservationIgnored private let monitor = ActivityMonitor()
-    @ObservationIgnored private let interruptions = InterruptionGuard()
+    @ObservationIgnored private let system: System
+    @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var shown: NotchContent?
 
-    init(scheduler: BreakScheduler, notch: NotchController) {
+    init(scheduler: BreakScheduler, notch: NotchController, system: System, defaults: UserDefaults = .standard) {
         self.scheduler = scheduler
         self.notch = notch
-        isSoundOn = UserDefaults.standard.object(forKey: Self.soundKey) as? Bool ?? true
+        self.system = system
+        self.defaults = defaults
+        isSoundOn = defaults.object(forKey: Self.soundKey) as? Bool ?? true
         notch.model.actions = NotchActions(
             start: { [weak self] in self?.startBreak() },
             snooze: { [weak self] minutes in self?.snooze(minutes: minutes) },
@@ -42,7 +62,6 @@ final class BreakCoordinator {
 
     func start() {
         guard timer == nil else { return }
-        monitor.start()
         notch.start()
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
@@ -57,12 +76,12 @@ final class BreakCoordinator {
     // MARK: Actions
 
     func startBreak() {
-        scheduler.startBreak(now: monotonicNow())
+        scheduler.startBreak(now: system.now())
         render()
     }
 
     func showTip() {
-        scheduler.showTip(now: monotonicNow())
+        scheduler.showTip(now: system.now())
         render()
     }
 
@@ -77,7 +96,7 @@ final class BreakCoordinator {
     }
 
     func pause(for duration: TimeInterval) {
-        scheduler.pause(until: monotonicNow() + duration)
+        scheduler.pause(until: system.now() + duration)
         render()
     }
 
@@ -95,40 +114,40 @@ final class BreakCoordinator {
 
     // MARK: Updating
 
-    private func tick() {
-        var reason: Interruption?
-        var asked = false
-        _ = scheduler.tick(now: monotonicNow(), activity: monitor.current()) {
-            asked = true
-            reason = interruptions.current()
-            return reason
+    func tick() {
+        var reasons: Set<Interruption>?
+        _ = scheduler.tick(now: system.now(), activity: system.activity()) {
+            let found = system.interruptions()
+            reasons = found
+            return found
         }
         #if DEBUG
-        if asked || scheduler.nextBreakIn > 0 { heldBackBy = reason }
+        let held = reasons ?? (scheduler.nextBreakIn > 0 ? [] : heldBackBy)
+        if held != heldBackBy { heldBackBy = held }
         #endif
         render()
     }
 
     private func playChime(for content: NotchContent?) {
-        guard isSoundOn else { return }
-        switch content {
-        case .nudge:
-            // Overdue nudges can show during a call or film. Those stay silent.
-            if interruptions.current() == nil { sounds.play(.nudge) }
-        case .countdown: sounds.play(.start)
-        case .done: sounds.play(.done)
-        case .tip, nil: break
+        let chime: Chime? = switch content {
+        case .nudge: .nudge
+        case .countdown: .start
+        case .done: .done
+        case .tip, nil: nil
         }
+        guard isSoundOn, let chime else { return }
+        // Overdue nudges can show during a call or film, and a break can be taken in one. Stay silent.
+        if system.interruptions().subtracting([.typing]).isEmpty { system.play(chime) }
     }
 
     private func render() {
-        let content = NotchContent(scheduler, now: monotonicNow())
+        let content = NotchContent(scheduler, now: system.now())
         if content != shown {
             if content?.kind != shown?.kind { playChime(for: content) }
             shown = content
             if let content { notch.show(content) } else { notch.hide() }
         }
-        let newStatus = Status(scheduler, now: monotonicNow())
+        let newStatus = Status(scheduler, now: system.now())
         if newStatus != status { status = newStatus }
     }
 }

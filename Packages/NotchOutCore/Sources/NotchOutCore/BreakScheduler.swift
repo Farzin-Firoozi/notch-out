@@ -88,6 +88,8 @@ public struct BreakScheduler {
     private var rng: any RandomNumberGenerator
     private var lastTick: TimeInterval?
     private var awayFor: TimeInterval = 0
+    /// When the user was last watching without input. Input idle time from before then is not rest.
+    private var lastWatching: TimeInterval?
     /// Show the micro tip when this much of the eye interval is left.
     private var tipAt: TimeInterval?
     private var lastTipTime: TimeInterval?
@@ -112,9 +114,10 @@ public struct BreakScheduler {
 
     // MARK: Ticking
 
-    /// - Parameter interruption: only called when a nudge is due, as finding out can be costly.
+    /// - Parameter interruptions: everything that speaks against a nudge right now. Only called
+    ///   when one is due, as finding out can be costly.
     public mutating func tick(
-        now: TimeInterval, activity: Activity, interruption: () -> Interruption? = { nil }
+        now: TimeInterval, activity: Activity, interruptions: () -> Set<Interruption> = { [] }
     ) -> [Event] {
         let elapsed = max(0, now - (lastTick ?? now))
         lastTick = now
@@ -127,31 +130,32 @@ public struct BreakScheduler {
             resume()
         }
 
-        let wasOnBreak = if case .onBreak = phase { true } else { false }
-        var events = finishPhase(now: now)
-
         let slept = elapsed > Self.maxTickGap
         let isAway = activity.isAway || slept
         awayFor = isAway ? awayFor + elapsed : 0
-        let idle = activity.isDisplayKeptAwake ? 0 : activity.idle
+
+        let wasOnBreak = if case .onBreak = phase { true } else { false }
+        // Nobody saw it, so it was not ignored. A break that is still due is offered again on return.
+        if isAway, !wasOnBreak { phase = .working }
+        var events = finishPhase(now: now)
+        // No praise for an empty chair.
+        if isAway, case .done = phase { phase = .working }
+
+        if activity.isDisplayKeptAwake, !isAway { lastWatching = now }
+        let idle = min(activity.idle, lastWatching.map { now - $0 } ?? .infinity)
         let rest = max(awayFor, idle)
         if rest >= settings.eyeRest { restart(.eye) }
         if rest >= settings.movementRest { restart(.movement) }
 
         // Time spent on a break is not work.
         if wasOnBreak { return events }
-        if isAway {
-            // Nobody saw it. A break that is still due is offered again on return.
-            phase = .working
-            return events
-        }
-        guard idle < settings.idleThreshold else { return events }
+        guard !isAway, idle < settings.idleThreshold else { return events }
 
         eyeRemaining -= elapsed
         movementRemaining -= elapsed
         if elapsed > 0 { events.append(.active(elapsed)) }
 
-        if phase == .working { offer(now: now, interruption: interruption) }
+        if phase == .working { offer(now: now, interruptions: interruptions) }
         return events
     }
 
@@ -175,11 +179,11 @@ public struct BreakScheduler {
         }
     }
 
-    private mutating func offer(now: TimeInterval, interruption: () -> Interruption?) {
+    private mutating func offer(now: TimeInterval, interruptions: () -> Set<Interruption>) {
         let due: BreakKind? = movementRemaining <= 0 ? .movement : eyeRemaining <= 0 ? .eye : nil
         guard let due else {
             dueSince = nil
-            offerTip(now: now, interruption: interruption)
+            offerTip(now: now, interruptions: interruptions)
             return
         }
 
@@ -189,13 +193,12 @@ public struct BreakScheduler {
             nextCheck = now
         }
         guard now >= nextCheck else { return }
-        if let reason = interruption() {
-            let waitedLongEnough = now - since >= Self.maxDelay && !settings.neverDuring.contains(reason)
-            if !waitedLongEnough {
-                // A pause in typing is short, so look for it every tick.
-                nextCheck = reason == .typing ? now : now + Self.recheckDelay
-                return
-            }
+        let reasons = interruptions()
+        let blocking = now - since < Self.maxDelay ? reasons : reasons.intersection(settings.neverDuring)
+        guard blocking.isEmpty else {
+            // A pause in typing is short, so look for it every tick.
+            nextCheck = blocking == [.typing] ? now : now + Self.recheckDelay
+            return
         }
         guard let tip = tips.next(due == .eye ? .eye : .movement) else { return }
         dueSince = nil
@@ -203,11 +206,11 @@ public struct BreakScheduler {
     }
 
     /// Tips are extras: one that would interrupt is dropped, not delayed.
-    private mutating func offerTip(now: TimeInterval, interruption: () -> Interruption?) {
+    private mutating func offerTip(now: TimeInterval, interruptions: () -> Set<Interruption>) {
         guard let tipAt, eyeRemaining <= tipAt else { return }
         self.tipAt = nil
         if let lastTipTime, now - lastTipTime < Self.minTimeBetweenTips { return }
-        guard settings.microTips, interruption() == nil, let tip = tips.next(.micro) else { return }
+        guard settings.microTips, interruptions().isEmpty, let tip = tips.next(.micro) else { return }
         lastTipTime = now
         phase = .tip(tip, until: now + Self.tipTimeout)
     }
@@ -220,7 +223,7 @@ public struct BreakScheduler {
 
     // MARK: User actions
 
-    /// Starts the offered break, or an eye break when none is offered.
+    /// Starts the offered break. Without one, starts a movement break if that is due, else an eye break.
     public mutating func startBreak(now: TimeInterval) {
         let kind: BreakKind
         let tip: Tip
@@ -228,8 +231,9 @@ public struct BreakScheduler {
         case .onBreak: return
         case .nudge(let offered, let offeredTip, _): (kind, tip) = (offered, offeredTip)
         default:
-            guard let next = tips.next(.eye) else { return }
-            (kind, tip) = (.eye, next)
+            let due: BreakKind = movementRemaining <= 0 ? .movement : .eye
+            guard let next = tips.next(due == .movement ? .movement : .eye) else { return }
+            (kind, tip) = (due, next)
         }
         pausedUntil = nil
         dueSince = nil
