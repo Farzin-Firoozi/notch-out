@@ -1,10 +1,10 @@
 import AppKit
 import NotchOutCore
 import SwiftUI
-import UniformTypeIdentifiers
 
 struct SmartPauseSettings: View {
     @Binding var values: Preferences
+    let chooseApp: () -> Void
 
     var body: some View {
         Form {
@@ -27,7 +27,7 @@ struct SmartPauseSettings: View {
                         Text(Self.appName(id))
                     }
                 }
-                Button("Add App…", action: addApp)
+                Button("Add App…", action: chooseApp)
             }
             .disabled(values.meetingApp == .off)
             Section {
@@ -45,16 +45,6 @@ struct SmartPauseSettings: View {
             Text("Up to 10 minutes").tag(HoldPolicy.upToTenMinutes)
             Text("As long as it lasts").tag(HoldPolicy.always)
         }
-    }
-
-    private func addApp() {
-        let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.application]
-        panel.directoryURL = URL.applicationDirectory
-        panel.prompt = "Add"
-        guard panel.runModal() == .OK, let url = panel.url, let id = Bundle(url: url)?.bundleIdentifier,
-              !values.meetingApps.contains(id) else { return }
-        values.meetingApps.append(id)
     }
 
     private static func appName(_ id: String) -> String {

@@ -1,25 +1,39 @@
 import NotchOutCore
 import SwiftUI
 
-struct SettingsView: View {
+/// The settings page of the notch menu.
+struct MenuSettingsView: View {
+    private enum Tab: String, CaseIterable {
+        case general = "General", breaks = "Breaks", smartPause = "Smart Pause", stats = "Stats", about = "About"
+    }
+
     @Bindable var settings: AppSettings
     let stats: StatsRecorder
+    let chooseApp: () -> Void
+    @State private var tab = Tab.general
 
     var body: some View {
-        TabView {
-            GeneralSettings(values: $settings.values)
-                .tabItem { Label("General", systemImage: "gearshape") }
-            BreakSettings(values: $settings.values)
-                .tabItem { Label("Breaks", systemImage: "eye") }
-            SmartPauseSettings(values: $settings.values)
-                .tabItem { Label("Smart Pause", systemImage: "moon") }
-            StatsView(stats: stats)
-                .tabItem { Label("Stats", systemImage: "chart.bar") }
-            AboutView()
-                .tabItem { Label("About", systemImage: "info.circle") }
+        VStack(spacing: 0) {
+            Picker("Section", selection: $tab) {
+                ForEach(Tab.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .padding(.horizontal, 10)
+            .padding(.top, 8)
+            Group {
+                switch tab {
+                case .general: GeneralSettings(values: $settings.values)
+                case .breaks: BreakSettings(values: $settings.values)
+                case .smartPause: SmartPauseSettings(values: $settings.values, chooseApp: chooseApp)
+                case .stats: StatsView(stats: stats)
+                case .about: AboutView()
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .frame(height: 360)
         }
-        .frame(width: 480)
-        .fixedSize(horizontal: false, vertical: true)
+        .padding(.bottom, 12)
     }
 }
 

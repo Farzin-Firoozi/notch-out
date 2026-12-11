@@ -57,23 +57,24 @@ struct NotchLineView: View {
     }
 }
 
-private struct ProgressLine: View {
+struct ProgressLine: View {
     let fraction: Double
+    var width: CGFloat = 72
 
     var body: some View {
         Capsule()
             .fill(.white.opacity(0.18))
-            .frame(width: 72, height: 3)
+            .frame(width: width, height: 3)
             .overlay(alignment: .leading) {
                 Capsule()
                     .fill(.white.opacity(0.85))
-                    .frame(width: 72 * min(max(fraction, 0), 1), height: 3)
+                    .frame(width: width * min(max(fraction, 0), 1), height: 3)
             }
             .accessibilityHidden(true)
     }
 }
 
-private struct NotchButtonStyle: ButtonStyle {
+struct NotchButtonStyle: ButtonStyle {
     let isProminent: Bool
     @State private var isHovering = false
 

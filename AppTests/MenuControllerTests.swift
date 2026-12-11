@@ -1,0 +1,69 @@
+import AppKit
+import NotchOutCore
+import Testing
+
+@MainActor
+@Suite(.serialized) struct MenuControllerTests {
+    private static let laptop = Display(
+        id: 1, frame: CGRect(x: 0, y: 0, width: 1512, height: 982),
+        notchSize: CGSize(width: 185, height: 32), menuBarHeight: 33, isBuiltIn: true
+    )
+    private let file = FileManager.default.temporaryDirectory.appending(path: "NotchOutMenu-\(UUID()).json")
+
+    private func make() throws -> (BreakCoordinator, NotchController, MenuController) {
+        let defaults = UserDefaults(suiteName: "NotchOutMenuTests")!
+        defaults.removePersistentDomain(forName: "NotchOutMenuTests")
+        let notch = NotchController(displays: { [Self.laptop] }, reduceMotion: { false })
+        let breaks = BreakCoordinator(
+            settings: AppSettings(defaults: defaults), stats: StatsRecorder(file: file),
+            tips: TipsProvider(tips: try TipsProvider.bundledTips()), notch: notch,
+            system: .init(now: { 1000 }, activity: { Activity() }, interruptions: { _, _ in [] }, play: { _ in })
+        )
+        return (breaks, notch, MenuController(breaks: breaks))
+    }
+
+    private func waitForClose(_ menu: MenuController) async throws {
+        let start = ContinuousClock.now
+        while menu.panel != nil, ContinuousClock.now - start < .seconds(5) { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(menu.panel == nil)
+    }
+
+    @Test func togglesAndClosesWithEscape() async throws {
+        let (_, _, menu) = try make()
+        menu.toggle(on: Self.laptop)
+        #expect(menu.model.isOpen)
+        #expect(menu.panel?.isVisible == true)
+        menu.toggle(on: Self.laptop)
+        #expect(!menu.model.isOpen)
+        try await waitForClose(menu)
+
+        menu.open(on: Self.laptop)
+        menu.panel?.cancelOperation(nil)
+        #expect(!menu.model.isOpen)
+        try await waitForClose(menu)
+    }
+
+    @Test func reopeningWhileClosingKeepsItOpen() async throws {
+        let (_, _, menu) = try make()
+        menu.open(on: Self.laptop)
+        menu.close()
+        menu.open(on: Self.laptop, page: .settings)
+        try await Task.sleep(for: .milliseconds(700))
+        #expect(menu.panel?.isVisible == true)
+        #expect(menu.model.page == .settings)
+        menu.close()
+        try await waitForClose(menu)
+    }
+
+    @Test func theLineWaitsForTheMenuToClose() async throws {
+        let (breaks, notch, menu) = try make()
+        menu.open(on: Self.laptop)
+        breaks.startBreak(.eye)
+        #expect(!notch.model.isOpen)
+        menu.close()
+        #expect(notch.model.isOpen)
+        breaks.skip()
+        #expect(!notch.model.isOpen)
+        try await waitForClose(menu)
+    }
+}

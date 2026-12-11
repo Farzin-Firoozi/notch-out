@@ -1,0 +1,95 @@
+import NotchOutCore
+import SwiftUI
+
+struct MenuRootView: View {
+    let model: MenuModel
+    let breaks: BreakCoordinator
+    let layout: NotchLayout
+    let actions: MenuActions
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var isExpanded: Bool { model.isOpen || reduceMotion }
+
+    var body: some View {
+        Group {
+            switch layout.style {
+            case .notch(let size):
+                content(headerHeight: size.height, gap: size.width)
+                    .frame(width: isExpanded ? nil : size.width, height: isExpanded ? nil : size.height, alignment: .top)
+                    .background(.black)
+                    .clipShape(NotchShape(flare: isExpanded ? 10 : 0, bottomRadius: isExpanded ? 26 : 8))
+                    .opacity(reduceMotion && !model.isOpen ? 0 : 1)
+            case .pill:
+                content(headerHeight: 40, gap: 0)
+                    .background(.black, in: .rect(cornerRadius: 24, style: .continuous))
+                    .overlay { RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.white.opacity(0.12)) }
+                    .scaleEffect(isExpanded ? 1 : 0.9, anchor: .top)
+                    .padding(.top, layout.rowOffset)
+                    .opacity(model.isOpen ? 1 : 0)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .environment(\.colorScheme, .dark)
+    }
+
+    /// - Parameter gap: the width of the notch, which the header has to leave free.
+    private func content(headerHeight: CGFloat, gap: CGFloat) -> some View {
+        VStack(spacing: 0) {
+            header(gap: gap).frame(height: headerHeight)
+            ZStack(alignment: .top) {
+                switch model.page {
+                case .home:
+                    MenuHomeView(breaks: breaks, close: actions.close).transition(.opacity)
+                case .settings:
+                    MenuSettingsView(settings: breaks.settings, stats: breaks.stats, chooseApp: actions.chooseApp)
+                        .transition(.opacity)
+                }
+            }
+        }
+        .padding(.horizontal, 10)
+        .frame(width: MenuPanel.contentWidth)
+        .fixedSize()
+        .opacity(model.isOpen ? 1 : 0)
+    }
+
+    private func header(gap: CGFloat) -> some View {
+        HStack(spacing: 4) {
+            if model.page == .settings {
+                HeaderButton(title: "Back", symbol: "chevron.left") { model.go(to: .home) }
+            }
+            Text(model.page == .home ? "Notch Out" : "Settings")
+                .font(.system(size: 12.5, weight: .semibold))
+                .padding(.leading, model.page == .home ? 8 : 0)
+            Spacer(minLength: gap)
+            if model.page == .home {
+                HeaderButton(title: "Settings", symbol: "gearshape.fill") { model.go(to: .settings) }
+                    .keyboardShortcut(",")
+            }
+            HeaderButton(title: "Quit Notch Out", symbol: "power") { NSApp.terminate(nil) }
+                .keyboardShortcut("q")
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 10)
+    }
+}
+
+private struct HeaderButton: View {
+    let title: String
+    let symbol: String
+    let action: () -> Void
+    @State private var isHovering = false
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 12, weight: .semibold))
+                .frame(width: 26, height: 22)
+                .background(.white.opacity(isHovering ? 0.18 : 0), in: .rect(cornerRadius: 7))
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .onHover { isHovering = $0 }
+        .help(title)
+        .accessibilityLabel(title)
+    }
+}

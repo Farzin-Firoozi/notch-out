@@ -115,8 +115,8 @@ import Testing
         let coordinator = try makeCoordinator()
         run(coordinator, 15)
         #expect(coordinator.status.title == nil)
-        #expect(coordinator.status.smallBreak == "Small break in 00:45")
-        #expect(coordinator.status.longBreak == "Long break in 59:45")
+        #expect(coordinator.status.small == .init(text: "00:45", fraction: 0.25, isDue: false))
+        #expect(coordinator.status.long.text == "59:45")
         #expect(coordinator.icon.minutesLeft == nil)
         coordinator.settings.values.showsTimeInMenuBar = true
         #expect(coordinator.icon.minutesLeft == 1)

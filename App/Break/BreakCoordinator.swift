@@ -10,8 +10,15 @@ final class BreakCoordinator {
         var mode: Mode = .working
         /// Shown instead of the two countdowns.
         var title: String?
-        var smallBreak = ""
-        var longBreak = ""
+        var small = Countdown()
+        var long = Countdown()
+
+        struct Countdown: Equatable {
+            var text = ""
+            /// How much of the interval has passed.
+            var fraction = 0.0
+            var isDue = false
+        }
     }
 
     /// What the menu bar icon shows. Apart from `Status`, which changes every second, so the icon
@@ -43,7 +50,14 @@ final class BreakCoordinator {
     }
 
     private(set) var status = Status()
-    private(set) var icon = Icon()
+    private(set) var icon = Icon() {
+        didSet { onIconChange?(icon) }
+    }
+    @ObservationIgnored var onIconChange: (@MainActor (Icon) -> Void)?
+    /// The menu covers the line, so the line waits until the menu closes.
+    @ObservationIgnored var isMenuOpen = false {
+        didSet { if isMenuOpen != oldValue { render() } }
+    }
     let settings: AppSettings
     let stats: StatsRecorder
     #if DEBUG
@@ -55,6 +69,8 @@ final class BreakCoordinator {
     @ObservationIgnored private let notch: NotchController
     @ObservationIgnored private let system: System
     @ObservationIgnored private var timer: Timer?
+    /// The line as it should be, and as it is on screen.
+    @ObservationIgnored private var current: NotchContent?
     @ObservationIgnored private var shown: NotchContent?
 
     /// - Parameter adjust: lets debug builds shorten the intervals.
@@ -176,12 +192,16 @@ final class BreakCoordinator {
 
     private func render() {
         let content = NotchContent(scheduler, now: system.now())
-        if content != shown {
+        if content != current {
             // A countdown changes every second, so compare kinds. Every new tip gets its chime.
             let isNewTip = if case .tip = content { true } else { false }
-            if isNewTip || content?.kind != shown?.kind { playChime(for: content) }
-            shown = content
-            if let content { notch.show(content) } else { notch.hide() }
+            if isNewTip || content?.kind != current?.kind { playChime(for: content) }
+            current = content
+        }
+        let visible = isMenuOpen ? nil : content
+        if visible != shown {
+            shown = visible
+            if let visible { notch.show(visible) } else { notch.hide() }
         }
         let newStatus = Status(scheduler, now: system.now())
         if newStatus != status { status = newStatus }
@@ -230,14 +250,10 @@ extension BreakCoordinator.Status {
         case .working, .tip, .done:
             self.init(
                 mode: .working,
-                smallBreak: "Small break \(Self.due(scheduler.eyeRemaining))",
-                longBreak: "Long break \(Self.due(scheduler.movementRemaining))"
+                small: Countdown(left: scheduler.eyeRemaining, of: scheduler.settings.eyeInterval),
+                long: Countdown(left: scheduler.movementRemaining, of: scheduler.settings.movementInterval)
             )
         }
-    }
-
-    private static func due(_ left: TimeInterval) -> String {
-        left > 0 ? "in \(clock(left))" : "due, waiting for a good moment"
     }
 
     static func clock(_ time: TimeInterval) -> String {
@@ -246,5 +262,15 @@ extension BreakCoordinator.Status {
         return hours > 0
             ? String(format: "%d:%02d:%02d", hours, minutes, seconds % 60)
             : String(format: "%02d:%02d", minutes, seconds % 60)
+    }
+}
+
+extension BreakCoordinator.Status.Countdown {
+    init(left: TimeInterval, of interval: TimeInterval) {
+        self.init(
+            text: BreakCoordinator.Status.clock(left),
+            fraction: interval > 0 ? min(max(1 - left / interval, 0), 1) : 0,
+            isDue: left <= 0
+        )
     }
 }

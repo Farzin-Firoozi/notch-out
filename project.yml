@@ -60,6 +60,7 @@ targets:
       - path: App/System
       - path: App/Settings
       - path: App/Stats
+      - path: App/Menu
     dependencies:
       - package: NotchOutCore
     settings:

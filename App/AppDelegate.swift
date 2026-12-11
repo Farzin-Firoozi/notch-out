@@ -3,9 +3,10 @@ import NotchOutCore
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    let breaks: BreakCoordinator
+    private var breaks: BreakCoordinator?
+    private var statusItem: StatusItemController?
 
-    override init() {
+    func applicationDidFinishLaunching(_ notification: Notification) {
         let tips: TipsProvider
         do {
             tips = TipsProvider(tips: try TipsProvider.bundledTips())
@@ -13,23 +14,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             fatalError("The bundled tips are missing or broken: \(error)")
         }
         #if DEBUG
-        breaks = BreakCoordinator(
-            settings: AppSettings(), stats: StatsRecorder(), tips: tips,
-            notch: NotchController(displays: DebugOptions.displays), system: .live(), adjust: DebugOptions.adjust
-        )
+        let display = DebugOptions.display
+        let adjust = DebugOptions.adjust
         #else
-        breaks = BreakCoordinator(
-            settings: AppSettings(), stats: StatsRecorder(), tips: tips, notch: NotchController(), system: .live()
-        )
+        let display: @MainActor (NSScreen) -> Display = { Display($0) }
+        let adjust: @MainActor (inout SchedulerSettings) -> Void = { _ in }
         #endif
-        super.init()
+
+        let breaks = BreakCoordinator(
+            settings: AppSettings(), stats: StatsRecorder(), tips: tips,
+            notch: NotchController(displays: { NSScreen.screens.map(display) }), system: .live(), adjust: adjust
+        )
+        let statusItem = StatusItemController(breaks: breaks, menu: MenuController(breaks: breaks), display: display)
+        self.breaks = breaks
+        self.statusItem = statusItem
+        breaks.start()
+
+        #if DEBUG
+        if let page = DebugOptions.startPage { statusItem.openMenu(page: page) }
+        #endif
     }
 
-    func applicationDidFinishLaunching(_ notification: Notification) {
-        breaks.start()
+    /// Opening the app again shows the menu, for when a crowded menu bar hides the icon.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        statusItem?.openMenu()
+        return false
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        breaks.stats.save()
+        breaks?.stats.save()
     }
 }
