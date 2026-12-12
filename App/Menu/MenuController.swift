@@ -24,13 +24,15 @@ final class MenuController {
     let model = MenuModel()
     private(set) var panel: MenuPanel?
     private let breaks: BreakCoordinator
+    private let updates: UpdateChecker
     private var closeTask: Task<Void, Never>?
     private var clickMonitor: Any?
     private var observers: [NSObjectProtocol] = []
     private var lastOutsideClose: ContinuousClock.Instant?
 
-    init(breaks: BreakCoordinator) {
+    init(breaks: BreakCoordinator, updates: UpdateChecker) {
         self.breaks = breaks
+        self.updates = updates
     }
 
     func toggle(on display: Display) {
@@ -55,7 +57,7 @@ final class MenuController {
         let layout = NotchLayout(display: display)
         let panel = MenuPanel(display: display, layout: layout)
         panel.onCancel = { [weak self] in self?.close() }
-        panel.setRootView(MenuRootView(model: model, breaks: breaks, layout: layout, actions: MenuActions(
+        panel.setRootView(MenuRootView(model: model, breaks: breaks, updates: updates, layout: layout, actions: MenuActions(
             close: { [weak self] in self?.close() },
             chooseApp: { [weak self] in self?.chooseApp(returningTo: display) }
         )))

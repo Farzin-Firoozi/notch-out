@@ -9,6 +9,7 @@ struct MenuSettingsView: View {
 
     @Bindable var settings: AppSettings
     let stats: StatsRecorder
+    let updates: UpdateChecker
     let chooseApp: () -> Void
     @State private var tab = Tab.general
 
@@ -29,7 +30,7 @@ struct MenuSettingsView: View {
                 case .breaks: BreakSettings(values: $settings.values)
                 case .smartPause: SmartPauseSettings(values: $settings.values, chooseApp: chooseApp)
                 case .stats: StatsView(stats: stats)
-                case .about: AboutView()
+                case .about: AboutView(checksForUpdates: $settings.values.checksForUpdates, updates: updates)
                 }
             }
             .scrollContentBackground(.hidden)

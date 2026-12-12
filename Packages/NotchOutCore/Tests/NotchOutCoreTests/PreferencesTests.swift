@@ -34,6 +34,7 @@ import Testing
         changed.glow.strength = 0
         changed.glow.size = 130
         changed.glow.color = .pink
+        changed.checksForUpdates = false
         // Fails when a new setting is added without being covered here.
         for (new, old) in zip(Mirror(reflecting: changed).children, Mirror(reflecting: Preferences()).children) {
             #expect("\(new.value)" != "\(old.value)", "\(new.label ?? "") is not changed by this test")

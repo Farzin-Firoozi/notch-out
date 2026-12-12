@@ -19,7 +19,8 @@ import Testing
             tips: TipsProvider(tips: try TipsProvider.bundledTips()), notch: notch,
             system: .init(now: { 1000 }, activity: { Activity() }, interruptions: { _, _ in [] }, play: { _ in })
         )
-        return (breaks, notch, MenuController(breaks: breaks))
+        let updates = UpdateChecker(settings: breaks.settings, defaults: defaults, latestTag: { throw URLError(.notConnectedToInternet) })
+        return (breaks, notch, MenuController(breaks: breaks, updates: updates))
     }
 
     private func waitForClose(_ menu: MenuController) async throws {

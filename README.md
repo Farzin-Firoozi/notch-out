@@ -16,7 +16,7 @@
 
 <p align="center">✨ <b>Try a 20-second break right on <a href="https://notch-out.vercel.app">the website</a></b>, no install needed.</p>
 
-A tiny native macOS menu bar app that nudges you to rest your eyes, right from the MacBook notch. One line, no full-screen takeovers, no accounts, no network calls.
+A tiny native macOS menu bar app that nudges you to rest your eyes, right from the MacBook notch. One line, no full-screen takeovers, no accounts, no tracking.
 
 ## 🎬 See it in action
 
@@ -30,6 +30,8 @@ A tiny native macOS menu bar app that nudges you to rest your eyes, right from t
 - 🎨 **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
 
 🔒 It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
+
+🔄 Once a week it asks GitHub whether there is a new version, and tells you in the menu. It sends nothing about you or your breaks, installs nothing by itself, and makes no other network request. Turn it off under Settings → About.
 
 ## 📦 Install
 

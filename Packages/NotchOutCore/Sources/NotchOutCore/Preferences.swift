@@ -37,6 +37,7 @@ public struct Preferences: Equatable, Sendable {
     public var showsTimeInMenuBar = false
     public var sound = true
     public var glow = Glow()
+    public var checksForUpdates = true
 
     public init() {}
 
@@ -65,6 +66,7 @@ public struct Preferences: Equatable, Sendable {
         bool("countsPassiveTime", &countsPassiveTime)
         bool("showsTimeInMenuBar", &showsTimeInMenuBar)
         bool("soundEnabled", &sound)
+        bool("checksForUpdates", &checksForUpdates)
         choice("holdTyping", &typing)
         choice("holdFullscreen", &fullscreen)
         choice("holdMicrophone", &microphone)
@@ -83,7 +85,7 @@ public struct Preferences: Equatable, Sendable {
             "holdTyping": typing.rawValue, "holdFullscreen": fullscreen.rawValue,
             "holdMicrophone": microphone.rawValue, "holdMeetingApp": meetingApp.rawValue,
             "glowStrength": glow.strength, "glowSize": glow.size, "glowColor": glow.color.rawValue,
-            "display": display.rawValue, "meetingApps": meetingApps,
+            "display": display.rawValue, "meetingApps": meetingApps, "checksForUpdates": checksForUpdates,
         ]
         for (key, value) in values { defaults.set(value, forKey: key) }
     }

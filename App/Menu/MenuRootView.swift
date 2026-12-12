@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuRootView: View {
     let model: MenuModel
     let breaks: BreakCoordinator
+    let updates: UpdateChecker
     let layout: NotchLayout
     let actions: MenuActions
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -41,10 +42,12 @@ struct MenuRootView: View {
             ZStack(alignment: .top) {
                 switch model.page {
                 case .home:
-                    MenuHomeView(breaks: breaks, close: actions.close).transition(.opacity)
+                    MenuHomeView(breaks: breaks, updates: updates, close: actions.close).transition(.opacity)
                 case .settings:
-                    MenuSettingsView(settings: breaks.settings, stats: breaks.stats, chooseApp: actions.chooseApp)
-                        .transition(.opacity)
+                    MenuSettingsView(
+                        settings: breaks.settings, stats: breaks.stats, updates: updates, chooseApp: actions.chooseApp
+                    )
+                    .transition(.opacity)
                 }
             }
         }

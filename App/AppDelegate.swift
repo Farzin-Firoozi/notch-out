@@ -5,6 +5,7 @@ import NotchOutCore
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var breaks: BreakCoordinator?
     private var statusItem: StatusItemController?
+    private var updates: UpdateChecker?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let tips: TipsProvider
@@ -25,10 +26,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             settings: AppSettings(), stats: StatsRecorder(), tips: tips,
             notch: NotchController(displays: { NSScreen.screens.map(display) }), system: .live(), adjust: adjust
         )
-        let statusItem = StatusItemController(breaks: breaks, menu: MenuController(breaks: breaks), display: display)
+        let updates = UpdateChecker(settings: breaks.settings)
+        let statusItem = StatusItemController(
+            breaks: breaks, menu: MenuController(breaks: breaks, updates: updates), display: display
+        )
         self.breaks = breaks
         self.statusItem = statusItem
+        self.updates = updates
         breaks.start()
+        updates.start()
 
         #if DEBUG
         if let page = DebugOptions.startPage { statusItem.openMenu(page: page) }

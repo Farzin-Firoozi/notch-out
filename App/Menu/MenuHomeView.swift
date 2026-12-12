@@ -3,6 +3,7 @@ import SwiftUI
 
 struct MenuHomeView: View {
     let breaks: BreakCoordinator
+    let updates: UpdateChecker
     let close: () -> Void
 
     var body: some View {
@@ -16,6 +17,13 @@ struct MenuHomeView: View {
                 }
             }
             footer
+            if let version = updates.available {
+                HStack(spacing: 6) {
+                    Text("Version \(version.description) is available").font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6))
+                    Spacer()
+                    UpdateButton().buttonStyle(NotchButtonStyle(isProminent: false))
+                }
+            }
             #if DEBUG
             if !breaks.heldBackBy.isEmpty {
                 Text("Debug, held back by: \(breaks.heldBackBy.map(\.rawValue).sorted().joined(separator: ", "))")
