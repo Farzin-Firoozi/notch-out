@@ -37,6 +37,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updates.start()
 
         #if DEBUG
+        if DebugOptions.asksForStar { breaks.requestStar() }
         if let page = DebugOptions.startPage { statusItem.openMenu(page: page) }
         #endif
     }

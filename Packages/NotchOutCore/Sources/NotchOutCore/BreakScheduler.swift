@@ -57,6 +57,7 @@ public struct BreakScheduler {
         case nudge(BreakKind, Tip, until: TimeInterval)
         case onBreak(BreakKind, Tip, endsAt: TimeInterval, duration: TimeInterval)
         case done(Tip?, until: TimeInterval)
+        case starRequest(until: TimeInterval)
     }
 
     public enum Event: Equatable, Sendable {
@@ -70,6 +71,7 @@ public struct BreakScheduler {
     static let nudgeTimeout: TimeInterval = 8
     static let tipTimeout: TimeInterval = 6
     static let doneTimeout: TimeInterval = 2
+    static let starRequestTimeout: TimeInterval = 12
     static let retryAfterIgnore: TimeInterval = 5 * 60
     static let recheckDelay: TimeInterval = 30
     static let maxDelay: TimeInterval = 10 * 60
@@ -167,6 +169,7 @@ public struct BreakScheduler {
         switch phase {
         case .nudge(let kind, let tip, let until): phase = .nudge(kind, tip, until: until + time)
         case .tip(let tip, let until): phase = .tip(tip, until: until + time)
+        case .starRequest(let until): phase = .starRequest(until: until + time)
         case .working, .onBreak, .done: break
         }
     }
@@ -183,7 +186,8 @@ public struct BreakScheduler {
             // A walk rests the eyes too.
             if kind == .movement { restart(.eye) }
             return [.completed(kind)]
-        case .tip(_, let until) where now >= until, .done(_, let until) where now >= until:
+        case .tip(_, let until) where now >= until, .done(_, let until) where now >= until,
+             .starRequest(let until) where now >= until:
             phase = .working
             return []
         default:
@@ -256,12 +260,24 @@ public struct BreakScheduler {
     /// Shows a tip on request, or swaps the one on screen. Ignored during a nudge or break.
     public mutating func showTip(now: TimeInterval) {
         switch phase {
-        case .working, .tip, .done: break
+        case .working, .tip, .done, .starRequest: break
         case .nudge, .onBreak: return
         }
         guard let tip = tips.next(.micro) else { return }
         lastTipTime = now
         phase = .tip(tip, until: now + Self.tipTimeout)
+    }
+
+    /// Asks for a star on GitHub. Only when nothing else is on screen.
+    /// - Returns: whether it is shown now.
+    public mutating func requestStar(now: TimeInterval) -> Bool {
+        guard phase == .working, pausedUntil == nil else { return false }
+        phase = .starRequest(until: now + Self.starRequestTimeout)
+        return true
+    }
+
+    public mutating func closeStarRequest() {
+        if case .starRequest = phase { phase = .working }
     }
 
     public mutating func snooze(for delay: TimeInterval) -> [Event] {

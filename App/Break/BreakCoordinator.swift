@@ -36,6 +36,7 @@ final class BreakCoordinator {
         /// Which of the given interruptions are happening now, given the meeting apps.
         var interruptions: @MainActor (Set<Interruption>, [String]) -> Set<Interruption>
         var play: @MainActor (Chime) -> Void
+        var open: @MainActor (URL) -> Void
 
         @MainActor static func live() -> System {
             let monitor = ActivityMonitor()
@@ -44,10 +45,19 @@ final class BreakCoordinator {
             let interruptionGuard = InterruptionGuard()
             return System(
                 now: monotonicNow, activity: { monitor.current() },
-                interruptions: { interruptionGuard.current($0, meetingApps: $1) }, play: { sounds.play($0) }
+                interruptions: { interruptionGuard.current($0, meetingApps: $1) }, play: { sounds.play($0) },
+                open: { NSWorkspace.shared.open($0) }
             )
         }
     }
+
+    static let gitHubPage = URL(string: "https://github.com/Farzin-Firoozi/notch-out")!
+    /// Taken breaks before the app asks for a star, so only people who use it are asked.
+    static let breaksBeforeStarRequest = 10
+    /// How long after a break it may still ask.
+    private static let starRequestWindow: TimeInterval = 5 * 60
+    /// Input this recent means someone is there. Longer than the pause that ends typing, shorter than any break.
+    private static let presentIdle: TimeInterval = 8
 
     private(set) var status = Status()
     private(set) var icon = Icon() {
@@ -74,9 +84,10 @@ final class BreakCoordinator {
     @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
     /// Set while the right-click menu of the Snooze button is up.
     @ObservationIgnored private var isContextMenuOpen = false
+    @ObservationIgnored private var lastCompletion: TimeInterval?
     /// The line as it should be, and as it is on screen.
     @ObservationIgnored private var current: NotchContent?
-    @ObservationIgnored private var shown: NotchContent?
+    @ObservationIgnored private(set) var shown: NotchContent?
 
     /// - Parameter adjust: lets debug builds shorten the intervals.
     init(
@@ -98,7 +109,9 @@ final class BreakCoordinator {
         notch.model.actions = NotchActions(
             start: { [weak self] in self?.startBreak() },
             snooze: { [weak self] minutes in self?.snooze(minutes: minutes) },
-            skip: { [weak self] in self?.skip() }
+            skip: { [weak self] in self?.skip() },
+            openGitHub: { [weak self] in self?.openGitHub() },
+            closeStarRequest: { [weak self] in self?.closeStarRequest() }
         )
         settings.onChange = { [weak self] values in
             guard let self else { return }
@@ -166,6 +179,25 @@ final class BreakCoordinator {
         render()
     }
 
+    func openGitHub() {
+        // Whoever has been there does not need to be asked.
+        settings.hasAskedForStar = true
+        system.open(Self.gitHubPage)
+        closeStarRequest()
+    }
+
+    func closeStarRequest() {
+        scheduler.closeStarRequest()
+        render()
+    }
+
+    /// Shows the line asking for a star. Remembered at once, so it never comes back.
+    func requestStar() {
+        guard scheduler.requestStar(now: system.now()) else { return }
+        settings.hasAskedForStar = true
+        render()
+    }
+
     // MARK: Updating
 
     func tick() {
@@ -179,6 +211,7 @@ final class BreakCoordinator {
             return found
         }
         stats.record(events)
+        requestStarIfEarned(events, idle: activity.isAway ? .infinity : activity.idle)
         #if DEBUG
         let held = reasons ?? (scheduler.nextBreakIn > 0 ? [] : heldBackBy)
         if held != heldBackBy { heldBackBy = held }
@@ -186,12 +219,26 @@ final class BreakCoordinator {
         render()
     }
 
+    /// Soon after a break, once the user is back and nothing would be interrupted. Otherwise the
+    /// next break gives another chance.
+    private func requestStarIfEarned(_ events: [BreakScheduler.Event], idle: TimeInterval) {
+        if events.contains(where: { if case .completed = $0 { true } else { false } }) { lastCompletion = system.now() }
+        guard let lastCompletion else { return }
+        guard !settings.hasAskedForStar, stats.totalCompleted >= Self.breaksBeforeStarRequest,
+              system.now() - lastCompletion < Self.starRequestWindow
+        else { return self.lastCompletion = nil }
+        guard idle < Self.presentIdle, scheduler.phase == .working, !isMenuOpen, !isContextMenuOpen,
+              system.interruptions(Set(Interruption.allCases), settings.values.meetingApps).isEmpty
+        else { return }
+        requestStar()
+    }
+
     private func playChime(for content: NotchContent?) {
         let chime: Chime? = switch content {
         case .nudge: .nudge
         case .done: .success
         case .tip: .tip
-        case .countdown, nil: nil
+        case .countdown, .starRequest, nil: nil
         }
         guard settings.values.sound, let chime else { return }
         // Nudges can show during a call or film, and a break can be taken in one. Stay silent,
@@ -243,6 +290,8 @@ extension NotchContent {
             )
         case .done(let tip, _):
             self = .done(emoji: tip?.emoji ?? "✓", message: tip?.text ?? "Nice")
+        case .starRequest:
+            self = .starRequest
         }
     }
 }
@@ -258,7 +307,7 @@ extension BreakCoordinator.Status {
             self.init(mode: .nudge, title: "Time for a break")
         case .onBreak:
             self.init(mode: .onBreak, title: "On a break")
-        case .working, .tip, .done:
+        case .working, .tip, .done, .starRequest:
             self.init(
                 mode: .working,
                 small: Countdown(left: scheduler.eyeRemaining, of: scheduler.settings.eyeInterval),

@@ -5,12 +5,15 @@ import NotchOutCore
 /// Debug-only launch arguments.
 /// - `--fast`: small breaks every 30s, long breaks every 100s.
 /// - `--pill`: the no-notch look on a notched Mac.
+/// - `--star`: asks for a star right away, even if it did before.
 /// - `--menu`, `--settings`: open the notch menu right away.
 @MainActor
 enum DebugOptions {
     private static func has(_ flag: String) -> Bool { CommandLine.arguments.contains(flag) }
 
     static var startPage: MenuPage? { has("--settings") ? .settings : has("--menu") ? .home : nil }
+
+    static var asksForStar: Bool { has("--star") }
 
     static func adjust(_ settings: inout SchedulerSettings) {
         guard has("--fast") else { return }

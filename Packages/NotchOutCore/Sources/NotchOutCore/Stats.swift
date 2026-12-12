@@ -71,6 +71,8 @@ public struct StatsStore {
 
     public func day(_ date: Date) -> DayStats { days[key(date)] ?? DayStats() }
 
+    public var totalCompleted: Int { days.values.reduce(0) { $0 + $1.completed } }
+
     /// The last days, newest first, including days without any use.
     public func recent(_ count: Int, from date: Date) -> [(date: Date, stats: DayStats)] {
         (0..<count).compactMap { calendar.date(byAdding: .day, value: -$0, to: date) }.map { ($0, day($0)) }

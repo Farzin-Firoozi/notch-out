@@ -45,7 +45,8 @@ struct MenuRootView: View {
                     MenuHomeView(breaks: breaks, updates: updates, close: actions.close).transition(.opacity)
                 case .settings:
                     MenuSettingsView(
-                        settings: breaks.settings, stats: breaks.stats, updates: updates, chooseApp: actions.chooseApp
+                        settings: breaks.settings, stats: breaks.stats, updates: updates, chooseApp: actions.chooseApp,
+                        openGitHub: { breaks.openGitHub(); actions.close() }
                     )
                     .transition(.opacity)
                 }

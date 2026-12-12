@@ -3,6 +3,7 @@ import SwiftUI
 struct AboutView: View {
     @Binding var checksForUpdates: Bool
     let updates: UpdateChecker
+    let openGitHub: () -> Void
 
     var body: some View {
         VStack(spacing: 8) {
@@ -10,7 +11,13 @@ struct AboutView: View {
             Text("Notch Out").font(.title2.bold())
             Text("Look out for your eyes, with Notch Out.")
             Text("Version \(updates.current?.description ?? "?")").foregroundStyle(.secondary)
-            Link("GitHub", destination: URL(string: "https://github.com/Farzin-Firoozi/notch-out")!)
+            Button(action: openGitHub) {
+                HStack(spacing: 5) {
+                    Image(systemName: "star.fill").foregroundStyle(Color.star)
+                    Text("Star on GitHub")
+                }
+            }
+            .padding(.top, 4)
 
             VStack(spacing: 10) {
                 update.frame(height: 24)
@@ -35,7 +42,7 @@ struct AboutView: View {
                 case .idle: EmptyView()
                 case .checking: Text("Checking…").foregroundStyle(.secondary)
                 case .upToDate: Text("You have the latest version.").foregroundStyle(.secondary)
-                case .failed: Text("Could not reach GitHub.").foregroundStyle(.secondary)
+                case .failed: Text("Could not check for updates.").foregroundStyle(.secondary)
                 }
                 if updates.state != .checking {
                     Button(updates.state == .idle ? "Check for Updates" : "Check Again") { Task { await updates.checkNow() } }

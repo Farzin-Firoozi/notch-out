@@ -8,6 +8,7 @@ import Testing
     private var activity = Activity()
     private var interruptions: Set<Interruption> = []
     private var chimes: [Chime] = []
+    private var opened: [URL] = []
     private let defaults = UserDefaults(suiteName: "NotchOutTests")!
     private let statsFile = FileManager.default.temporaryDirectory.appending(path: "NotchOutTests-\(UUID()).json")
 
@@ -29,7 +30,8 @@ import Testing
             system: .init(
                 now: { [unowned self] in now }, activity: { [unowned self] in activity },
                 interruptions: { [unowned self] candidates, _ in interruptions.intersection(candidates) },
-                play: { [unowned self] in chimes.append($0) }
+                play: { [unowned self] in chimes.append($0) },
+                open: { [unowned self] in opened.append($0) }
             ),
             adjust: { $0.eyeInterval = 60; $0.eyeDuration = 10 }
         )
@@ -120,6 +122,65 @@ import Testing
         #expect(coordinator.icon.minutesLeft == nil)
         coordinator.settings.values.showsTimeInMenuBar = true
         #expect(coordinator.icon.minutesLeft == 1)
+    }
+
+    private func takeBreaks(_ coordinator: BreakCoordinator, _ count: Int) {
+        for _ in 0..<count {
+            coordinator.startBreak(.eye)
+            run(coordinator, 13)
+        }
+    }
+
+    @Test func asksForAStarOnceEver() throws {
+        let coordinator = try makeCoordinator()
+        takeBreaks(coordinator, 9)
+        #expect(coordinator.shown == nil)
+        takeBreaks(coordinator, 1)
+        #expect(coordinator.shown == .starRequest)
+        run(coordinator, 15)
+        #expect(coordinator.shown == nil)
+        takeBreaks(coordinator, 3)
+        #expect(coordinator.shown == nil)
+
+        let restarted = try makeCoordinator()
+        takeBreaks(restarted, 3)
+        #expect(restarted.shown == nil)
+        #expect(opened.isEmpty)
+    }
+
+    @Test func theStarRequestWaitsForAQuietMoment() throws {
+        let coordinator = try makeCoordinator()
+        interruptions = [.microphone]
+        takeBreaks(coordinator, 11)
+        #expect(coordinator.shown == nil)
+        interruptions = []
+        takeBreaks(coordinator, 1)
+        #expect(coordinator.shown == .starRequest)
+        coordinator.closeStarRequest()
+        #expect(coordinator.shown == nil)
+    }
+
+    @Test func theStarRequestWaitsUntilTheUserIsBack() throws {
+        let coordinator = try makeCoordinator()
+        takeBreaks(coordinator, 9)
+        activity = Activity(idle: 22)
+        takeBreaks(coordinator, 1)
+        run(coordinator, 20)
+        #expect(coordinator.shown == nil)
+        activity = Activity(isAway: true)
+        run(coordinator, 20)
+        #expect(coordinator.shown == nil)
+        activity = Activity()
+        run(coordinator, 1)
+        #expect(coordinator.shown == .starRequest)
+    }
+
+    @Test func openingGitHubMeansNeverBeingAsked() throws {
+        let coordinator = try makeCoordinator()
+        coordinator.openGitHub()
+        #expect(opened == [BreakCoordinator.gitHubPage])
+        takeBreaks(coordinator, 12)
+        #expect(coordinator.shown == nil)
     }
 
     @Test func breaksAreCountedAndSurviveARestart() throws {

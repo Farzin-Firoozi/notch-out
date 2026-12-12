@@ -17,7 +17,7 @@ import Testing
         let breaks = BreakCoordinator(
             settings: AppSettings(defaults: defaults), stats: StatsRecorder(file: file),
             tips: TipsProvider(tips: try TipsProvider.bundledTips()), notch: notch,
-            system: .init(now: { 1000 }, activity: { Activity() }, interruptions: { _, _ in [] }, play: { _ in })
+            system: .init(now: { 1000 }, activity: { Activity() }, interruptions: { _, _ in [] }, play: { _ in }, open: { _ in })
         )
         let updates = UpdateChecker(settings: breaks.settings, defaults: defaults, latestTag: { throw URLError(.notConnectedToInternet) })
         return (breaks, notch, MenuController(breaks: breaks, updates: updates))

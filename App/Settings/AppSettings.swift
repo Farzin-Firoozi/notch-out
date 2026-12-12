@@ -13,6 +13,12 @@ final class AppSettings {
         }
     }
 
+    /// The line asking for a star is shown once, ever.
+    @ObservationIgnored var hasAskedForStar: Bool {
+        get { defaults.bool(forKey: "hasAskedForStar") }
+        set { defaults.set(newValue, forKey: "hasAskedForStar") }
+    }
+
     @ObservationIgnored var onChange: (@MainActor (Preferences) -> Void)?
     @ObservationIgnored private let defaults: UserDefaults
 

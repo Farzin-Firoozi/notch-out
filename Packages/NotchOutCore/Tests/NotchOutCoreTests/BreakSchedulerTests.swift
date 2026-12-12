@@ -337,6 +337,22 @@ private let minute = 60
 
     // MARK: Pause and manual breaks
 
+    @Test func theStarRequestEndsByItselfAndReplacesNothing() throws {
+        let simulation = try Simulation()
+        let isShown = simulation.scheduler.requestStar(now: simulation.now)
+        #expect(isShown)
+        simulation.run(11)
+        #expect(simulation.scheduler.phase != .working)
+        simulation.run(1)
+        #expect(simulation.scheduler.phase == .working)
+        simulation.scheduler.startBreak(now: simulation.now)
+        let isShownDuringBreak = simulation.scheduler.requestStar(now: simulation.now)
+        #expect(!isShownDuringBreak)
+        simulation.scheduler.pause(until: simulation.now + 60)
+        let isShownDuringPause = simulation.scheduler.requestStar(now: simulation.now)
+        #expect(!isShownDuringPause)
+    }
+
     @Test func pauseStopsEverythingThenStartsOver() throws {
         let sim = try Simulation()
         _ = sim.runToNudge()

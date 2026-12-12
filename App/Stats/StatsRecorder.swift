@@ -28,6 +28,8 @@ final class StatsRecorder {
         attempt { try store.save() }
     }
 
+    var totalCompleted: Int { store.totalCompleted }
+
     func recentWeek() -> [(date: Date, stats: DayStats)] { store.recent(7, from: date()) }
 
     /// Also called without events, so the numbers start over at midnight.

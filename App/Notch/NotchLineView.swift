@@ -24,6 +24,18 @@ struct NotchLineView: View {
                         }
                 }
                 .padding(.leading, 6)
+            case .starRequest:
+                HStack(spacing: 7) {
+                    Image(systemName: "star.fill").foregroundStyle(Color.star).accessibilityHidden(true)
+                    Text("Enjoying Notch Out?").fixedSize()
+                }
+                HStack(spacing: 6) {
+                    Button("Star on GitHub", action: actions.openGitHub)
+                        .buttonStyle(NotchButtonStyle(isProminent: true, tint: .star))
+                    Button("No Thanks", action: actions.closeStarRequest)
+                        .buttonStyle(NotchButtonStyle(isProminent: false))
+                }
+                .padding(.leading, 6)
             case .countdown(let emoji, let message, let remaining, let total):
                 label(emoji, message)
                 ProgressLine(fraction: total > 0 ? Double(remaining) / Double(total) : 0)
@@ -42,7 +54,10 @@ struct NotchLineView: View {
 
     /// Buttons are capsules, so they sit closer to the rounded edge than text does.
     private var trailingPadding: CGFloat {
-        if case .nudge = content { 7 } else { 14 }
+        switch content {
+        case .nudge, .starRequest: 7
+        case .tip, .countdown, .done: 14
+        }
     }
 
     private func label(_ emoji: String, _ message: String) -> some View {
@@ -55,6 +70,10 @@ struct NotchLineView: View {
     static func time(_ seconds: Int) -> String {
         seconds < 60 ? "\(seconds)s" : String(format: "%d:%02d", seconds / 60, seconds % 60)
     }
+}
+
+extension Color {
+    static let star = Color(red: 1, green: 0.8, blue: 0.2)
 }
 
 struct ProgressLine: View {
@@ -76,6 +95,8 @@ struct ProgressLine: View {
 
 struct NotchButtonStyle: ButtonStyle {
     let isProminent: Bool
+    /// The fill of a prominent button.
+    var tint = Color.white
     @State private var isHovering = false
 
     func makeBody(configuration: Configuration) -> some View {
@@ -87,7 +108,7 @@ struct NotchButtonStyle: ButtonStyle {
             .foregroundStyle(isProminent ? .black : .white)
             .padding(.horizontal, 10)
             .frame(height: 21)
-            .background(isProminent ? .white : .white.opacity(isHovering ? 0.28 : 0.18), in: .capsule)
+            .background(isProminent ? tint : .white.opacity(isHovering ? 0.28 : 0.18), in: .capsule)
             .opacity(configuration.isPressed ? 0.7 : (isProminent && isHovering ? 0.88 : 1))
             .contentShape(.capsule)
             .onHover { isHovering = $0 }

@@ -11,6 +11,7 @@ struct MenuSettingsView: View {
     let stats: StatsRecorder
     let updates: UpdateChecker
     let chooseApp: () -> Void
+    let openGitHub: () -> Void
     @State private var tab = Tab.general
 
     var body: some View {
@@ -30,7 +31,10 @@ struct MenuSettingsView: View {
                 case .breaks: BreakSettings(values: $settings.values)
                 case .smartPause: SmartPauseSettings(values: $settings.values, chooseApp: chooseApp)
                 case .stats: StatsView(stats: stats)
-                case .about: AboutView(checksForUpdates: $settings.values.checksForUpdates, updates: updates)
+                case .about:
+                    AboutView(
+                        checksForUpdates: $settings.values.checksForUpdates, updates: updates, openGitHub: openGitHub
+                    )
                 }
             }
             .scrollContentBackground(.hidden)
