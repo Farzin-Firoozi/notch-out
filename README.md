@@ -1,17 +1,33 @@
-# Notch Out
+<p align="center">
+  <img src="App/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png" width="128" alt="Notch Out icon: an eye looking out of a notch">
+</p>
 
-**Look out for your eyes, with Notch Out.**
+<h1 align="center">Notch Out</h1>
+
+<p align="center"><b>Look out for your eyes, with Notch Out.</b></p>
 
 A tiny native macOS menu bar app that nudges you to rest your eyes, right from the MacBook notch. One line, no full-screen takeovers, no accounts, no network calls.
 
-> Early development. Everything below works; there is no packaged release yet.
+![The notch grows into a one-line nudge, counts down a break, then opens into the menu and the settings](docs/demo.gif)
 
 - **Small breaks** for your eyes every 20 minutes and **long breaks** to move every hour, each with its own timer. Only active screen time counts.
-- **Smart pause:** waits while you type, are in full screen, or are in a call.
+- **Smart pause:** waits while you type, are in full screen, or are in a call. Up to 10 minutes by default, or for as long as it lasts if you choose.
 - **Notch menu:** click the eye in the menu bar and the notch opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
 - **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
 
-It needs no Accessibility, Screen Recording or microphone permission.
+It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
+
+## Install
+
+Requires macOS 14 or later, on Apple silicon or Intel.
+
+```sh
+brew install --cask farzin-firoozi/tap/notch-out
+```
+
+Or download the zip from [Releases](https://github.com/Farzin-Firoozi/notch-out/releases) and move `NotchOut.app` to Applications.
+
+Notch Out is signed ad hoc and **not notarized** by Apple, because that needs a paid developer account. The Homebrew cask clears the quarantine flag for you. With the zip, macOS blocks the first launch: open the app once, then choose **Open Anyway** in System Settings → Privacy & Security.
 
 ## Known limits
 
@@ -27,8 +43,9 @@ Tips and messages live in [`Tips.json`](Packages/NotchOutCore/Sources/NotchOutCo
 Requires macOS 14+, Xcode 26+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
-make run    # build and open
-make test   # run all tests
+make run     # build and open
+make test    # run all tests
+make release # test, then build dist/NotchOut-<version>.zip and update the cask
 ```
 
 ## License
