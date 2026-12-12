@@ -36,6 +36,7 @@ public struct Preferences: Equatable, Sendable {
     public var display = DisplayPreference.builtIn
     public var showsTimeInMenuBar = false
     public var sound = true
+    public var glow = Glow()
 
     public init() {}
 
@@ -57,6 +58,9 @@ public struct Preferences: Equatable, Sendable {
         int("movementDurationMinutes", Self.movementDurationRange, &movementDurationMinutes)
         int("eyeRestMinutes", Self.eyeRestRange, &eyeRestMinutes)
         int("movementRestMinutes", Self.movementRestRange, &movementRestMinutes)
+        int("glowStrength", Glow.strengthRange, &glow.strength)
+        int("glowSize", Glow.sizeRange, &glow.size)
+        choice("glowColor", &glow.color)
         bool("microTips", &microTips)
         bool("countsPassiveTime", &countsPassiveTime)
         bool("showsTimeInMenuBar", &showsTimeInMenuBar)
@@ -78,6 +82,7 @@ public struct Preferences: Equatable, Sendable {
             "showsTimeInMenuBar": showsTimeInMenuBar, "soundEnabled": sound,
             "holdTyping": typing.rawValue, "holdFullscreen": fullscreen.rawValue,
             "holdMicrophone": microphone.rawValue, "holdMeetingApp": meetingApp.rawValue,
+            "glowStrength": glow.strength, "glowSize": glow.size, "glowColor": glow.color.rawValue,
             "display": display.rawValue, "meetingApps": meetingApps,
         ]
         for (key, value) in values { defaults.set(value, forKey: key) }

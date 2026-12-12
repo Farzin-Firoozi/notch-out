@@ -31,6 +31,9 @@ import Testing
         changed.display = .all
         changed.showsTimeInMenuBar = true
         changed.sound = false
+        changed.glow.strength = 0
+        changed.glow.size = 130
+        changed.glow.color = .pink
         // Fails when a new setting is added without being covered here.
         for (new, old) in zip(Mirror(reflecting: changed).children, Mirror(reflecting: Preferences()).children) {
             #expect("\(new.value)" != "\(old.value)", "\(new.label ?? "") is not changed by this test")
@@ -43,10 +46,14 @@ import Testing
         defaults.set(0, forKey: "eyeMinutes")
         defaults.set(99999, forKey: "movementMinutes")
         defaults.set("nonsense", forKey: "holdTyping")
+        defaults.set(500, forKey: "glowStrength")
+        defaults.set("nonsense", forKey: "glowColor")
         let loaded = Preferences(defaults)
         #expect(loaded.eyeMinutes == 5)
         #expect(loaded.movementMinutes == 240)
         #expect(loaded.typing == .upToTenMinutes)
+        #expect(loaded.glow.strength == 60)
+        #expect(loaded.glow.color == .white)
     }
 
     @Test func anEmptyMeetingListStaysEmpty() {

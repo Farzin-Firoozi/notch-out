@@ -31,7 +31,7 @@ struct MenuSettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .frame(height: 360)
+            .frame(height: 420)
         }
         .padding(.bottom, 12)
     }
@@ -65,11 +65,79 @@ struct GeneralSettings: View {
             } footer: {
                 Text("Sounds stay off during calls and in full screen.").foregroundStyle(.secondary)
             }
+            GlowSettings(glow: $values.glow)
         }
         .formStyle(.grouped)
         .onAppear { launchAtLogin.refresh() }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             launchAtLogin.refresh()
+        }
+    }
+}
+
+private struct GlowSettings: View {
+    @Binding var glow: Glow
+
+    var body: some View {
+        Section("Glow around the notch") {
+            PercentSlider("Strength", $glow.strength, Glow.strengthRange, zero: "Off")
+            Group {
+                PercentSlider("Size", $glow.size, Glow.sizeRange)
+                LabeledContent("Color") {
+                    HStack(spacing: 8) {
+                        ForEach(Glow.Color.allCases, id: \.self, content: swatch)
+                    }
+                }
+            }
+            .disabled(glow.strength == 0)
+            if glow != Glow() {
+                Button("Restore Default Glow") { glow = Glow() }
+            }
+        }
+    }
+
+    private func swatch(_ color: Glow.Color) -> some View {
+        Button { glow.color = color } label: {
+            Circle()
+                .fill(color.swiftUI)
+                .frame(width: 16, height: 16)
+                .padding(3)
+                .overlay { Circle().strokeBorder(.white, lineWidth: glow.color == color ? 1.5 : 0) }
+                .contentShape(.circle)
+        }
+        .buttonStyle(.plain)
+        .help(color.rawValue.capitalized)
+        .accessibilityLabel(color.rawValue.capitalized)
+        .accessibilityAddTraits(glow.color == color ? .isSelected : [])
+    }
+}
+
+private struct PercentSlider: View {
+    let title: String
+    @Binding var value: Int
+    let range: ClosedRange<Int>
+    let zero: String?
+
+    init(_ title: String, _ value: Binding<Int>, _ range: ClosedRange<Int>, zero: String? = nil) {
+        self.title = title
+        _value = value
+        self.range = range
+        self.zero = zero
+    }
+
+    var body: some View {
+        LabeledContent(title) {
+            HStack(spacing: 10) {
+                Slider(
+                    value: Binding(get: { Double(value) }, set: { value = Int($0.rounded()) }),
+                    in: Double(range.lowerBound)...Double(range.upperBound)
+                ) { Text(title) }
+                .labelsHidden()
+                .frame(width: 180)
+                Text(value == 0 ? zero ?? "0%" : "\(value)%")
+                    .monospacedDigit()
+                    .frame(width: 42, alignment: .trailing)
+            }
         }
     }
 }

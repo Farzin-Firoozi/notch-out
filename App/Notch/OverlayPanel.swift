@@ -1,4 +1,5 @@
 import AppKit
+import NotchOutCore
 import SwiftUI
 
 /// A transparent panel at the top of a display, above the menu bar, that never activates the app.
@@ -32,9 +33,9 @@ class OverlayPanel: NSPanel {
     }
 
     /// Puts the shadow on screen right below this panel, which has to be visible already.
-    func showShadow(isPill: Bool, isOpen: @escaping () -> Bool) {
+    func showShadow(isPill: Bool, isOpen: @escaping () -> Bool, glow: @escaping () -> Glow) {
         hideShadow()
-        let shadow = ShadowPanel(below: self, surface: surface, isPill: isPill, isOpen: isOpen)
+        let shadow = ShadowPanel(below: self, surface: surface, isPill: isPill, isOpen: isOpen, glow: glow)
         addChildWindow(shadow, ordered: .below)
         shadowPanel = shadow
     }

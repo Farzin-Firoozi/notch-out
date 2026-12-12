@@ -94,6 +94,7 @@ final class BreakCoordinator {
         self.notch = notch
         self.system = system
         notch.preference = settings.values.display
+        notch.model.glow = { settings.values.glow }
         notch.model.actions = NotchActions(
             start: { [weak self] in self?.startBreak() },
             snooze: { [weak self] minutes in self?.snooze(minutes: minutes) },

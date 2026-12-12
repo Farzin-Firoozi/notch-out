@@ -62,7 +62,10 @@ final class MenuController {
         self.panel = panel
         // Key without activating the app, so Escape works and the active app stays in front.
         panel.makeKeyAndOrderFront(nil)
-        panel.showShadow(isPill: layout.style == .pill) { [model] in model.isOpen }
+        panel.showShadow(
+            isPill: layout.style == .pill, isOpen: { [model] in model.isOpen },
+            glow: { [settings = breaks.settings] in settings.values.glow }
+        )
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.15)) {
             model.isOpen = true
         }
@@ -145,7 +148,7 @@ struct MenuActions {
 
 final class MenuPanel: OverlayPanel {
     static let contentWidth: CGFloat = 520
-    private static let height: CGFloat = 520
+    private static let height: CGFloat = 580
     /// Room for the flared corners and the spring overshoot.
     private static let margin: CGFloat = 40
 

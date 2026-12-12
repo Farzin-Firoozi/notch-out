@@ -27,7 +27,7 @@ final class NotchPanel: OverlayPanel {
     }
 
     func showShadow() {
-        showShadow(isPill: layout.style == .pill) { [model] in model.isOpen }
+        showShadow(isPill: layout.style == .pill, isOpen: { [model] in model.isOpen }, glow: { [model] in model.glow() })
     }
 
     override var canBecomeKey: Bool { false }

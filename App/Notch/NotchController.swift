@@ -9,6 +9,7 @@ final class NotchModel {
     fileprivate(set) var content: NotchContent?
     fileprivate(set) var isOpen = false
     var actions = NotchActions()
+    @ObservationIgnored var glow: @MainActor () -> Glow = { Glow() }
 }
 
 /// Shows, updates and hides the line on the chosen displays.
