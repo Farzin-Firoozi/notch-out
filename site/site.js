@@ -291,7 +291,7 @@ function animate() {
 
   // Manners: three times it holds back, then one good moment.
   // Whole characters, so no accent or vowel sign is cut off from its letter.
-  const typed = $('.typed'), letters = [...new Intl.Segmenter(Language.code).segment(typed.textContent)].map(s => s.segment)
+  const typed = $('.typed'), letters = window.Intl?.Segmenter ? [...new Intl.Segmenter(Language.code).segment(typed.textContent)].map(s => s.segment) : [...typed.textContent]
   scene('manners', tl => {
     const n = { c: 0 }
     tl.fromTo('[data-m=type]', enter, { ...rest, duration: .04 }, .01)
@@ -335,3 +335,4 @@ measure()
 ScrollTrigger.addEventListener('refresh', measure); addEventListener('resize', measure); addEventListener('load', measure)
 gsap.ticker.add(frame)
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => location.reload())
+window.started = true

@@ -4,9 +4,9 @@ const LANGUAGES = { en: 'English', es: 'Español', 'pt-BR': 'Português', tr: 'T
 const Language = (() => {
   const root = document.documentElement
   const DIGITS = { fa: '۰۱۲۳۴۵۶۷۸۹', ar: '٠١٢٣٤٥٦٧٨٩' }
-  // "es-MX" finds "es", and "pt" finds "pt-BR".
+  // "es-MX" finds "es", and "pt" finds "pt-BR". Traditional Chinese is another script, so it finds nothing.
   const base = tag => tag.toLowerCase().split('-')[0]
-  const match = tag => tag && Object.keys(LANGUAGES).find(code => base(code) === base(tag))
+  const match = tag => tag && !/^zh-(hant|tw|hk|mo)/i.test(tag) && Object.keys(LANGUAGES).find(code => base(code) === base(tag))
   const saved = () => { try { return localStorage.getItem('language') } catch { return null } }
 
   const asked = match(new URLSearchParams(location.search).get('lang'))
@@ -15,7 +15,11 @@ const Language = (() => {
 
   function use(next) { code = next; root.lang = code; root.dir = code === 'fa' || code === 'ar' ? 'rtl' : 'ltr' }
   use(code)
-  if (asked && asked !== 'en') document.querySelector('link[rel=canonical]').href += '?lang=' + asked
+  // Set here and not in the page, or every language would first claim to be the English one.
+  const canonical = document.createElement('link')
+  canonical.rel = 'canonical'
+  canonical.href = 'https://notch-out.vercel.app/' + (asked && asked !== 'en' ? '?lang=' + asked : '')
+  document.head.append(canonical)
 
   const t = (english, values = {}) => Object.entries(values).reduce((s, [name, value]) => s.replace(`{${name}}`, value), text[english] ?? english)
   const digits = value => String(value).replace(/\d/g, d => DIGITS[code]?.[d] ?? d)
@@ -35,6 +39,7 @@ const Language = (() => {
   function fillMenu() {
     const menu = document.getElementById('language')
     for (const [value, name] of Object.entries(LANGUAGES)) { const o = new Option(name, value, value === code, value === code); o.lang = value; menu.append(o) }
+    menu.parentElement.hidden = false
     menu.addEventListener('change', () => {
       try { localStorage.setItem('language', menu.value) } catch { /* The address still says it. */ }
       const url = new URL(location); url.searchParams.set('lang', menu.value)

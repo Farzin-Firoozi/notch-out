@@ -6,7 +6,6 @@
 <title>Notch Out. Look out for your eyes.</title>
 <meta name="description" content="A tiny, free Mac app that lives in the notch and nudges you to rest your eyes. No account, no tracking, no special permissions.">
 <meta name="theme-color" content="#05070d">
-<link rel="canonical" href="https://notch-out.vercel.app/">
 <link rel="alternate" hreflang="x-default" href="https://notch-out.vercel.app/">
 <link rel="alternate" hreflang="en" href="https://notch-out.vercel.app/">
 <link rel="alternate" hreflang="es" href="https://notch-out.vercel.app/?lang=es">
@@ -31,7 +30,8 @@
 <script>
   // The page reads as a normal document until this says motion is welcome.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')
-  addEventListener('load', () => { if (!window.gsap) document.documentElement.classList.remove('motion') })
+  // If a script fails before site.js is done, go back to that document.
+  addEventListener('error', e => { if (!window.started && (e.target === window || e.target.tagName === 'SCRIPT')) document.documentElement.classList.remove('motion', 'translating') }, true)
 </script>
 </head>
 <body>
@@ -48,7 +48,7 @@
     <a href="#privacy">Privacy</a>
   </nav>
   <div class="right">
-    <label class="language">
+    <label class="language" hidden>
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5.2 5.4 5.2 13 0 18.4M12 2.8c-5.2 5.4-5.2 13 0 18.4"/></svg>
       <select id="language" aria-label="Language"></select>
     </label>
