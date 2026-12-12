@@ -4,22 +4,34 @@
 
 <h1 align="center">Notch Out</h1>
 
-<p align="center"><b>Look out for your eyes, with Notch Out.</b></p>
+<p align="center"><b>👀 Look out for your eyes, with Notch Out.</b></p>
 
-<p align="center"><a href="https://notch-out.vercel.app">notch-out.vercel.app</a></p>
+<p align="center">
+  <a href="https://notch-out.vercel.app"><img src="docs/visit.svg" height="54" alt="Visit notch-out.vercel.app"></a>
+</p>
+
+<p align="center">
+  <a href="https://notch-out.vercel.app"><img src="site/assets/og.jpg" width="820" alt="The Notch Out website: Look out for your eyes"></a>
+</p>
+
+<p align="center">✨ <b>Try a 20-second break right on <a href="https://notch-out.vercel.app">the website</a></b>, no install needed.</p>
 
 A tiny native macOS menu bar app that nudges you to rest your eyes, right from the MacBook notch. One line, no full-screen takeovers, no accounts, no network calls.
 
+## 🎬 See it in action
+
 ![The notch grows into a one-line nudge, counts down a break, then opens into the menu and the settings](docs/demo.gif)
 
-- **Small breaks** for your eyes every 20 minutes and **long breaks** to move every hour, each with its own timer. Only active screen time counts.
-- **Smart pause:** waits while you type, are in full screen, or are in a call. Up to 10 minutes by default, or for as long as it lasts if you choose.
-- **Notch menu:** click the eye in the menu bar and the notch opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
-- **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
+## 💡 What it does
 
-It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
+- 👁️ **Small breaks** for your eyes every 20 minutes and **long breaks** to move every hour, each with its own timer. Only active screen time counts.
+- 🤫 **Smart pause:** waits while you type, are in full screen, or are in a call. Up to 10 minutes by default, or for as long as it lasts if you choose.
+- 🖤 **Notch menu:** click the eye in the menu bar and the notch opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
+- 🎨 **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
 
-## Install
+🔒 It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
+
+## 📦 Install
 
 Requires macOS 14 or later, on Apple silicon or Intel.
 
@@ -31,18 +43,18 @@ Or download the zip from [Releases](https://github.com/Farzin-Firoozi/notch-out/
 
 Notch Out is signed ad hoc and **not notarized** by Apple, because that needs a paid developer account. The Homebrew cask clears the quarantine flag for you. With the zip, macOS blocks the first launch: open the app once, then choose **Open Anyway** in System Settings → Privacy & Security.
 
-## Known limits
+## 🚧 Known limits
 
 - Focus modes are not detected.
 - Any app that keeps the display awake, such as Caffeine, counts as screen time until the screen locks. Turn this off under Settings → Smart Pause.
 - With both the menu bar and the Dock set to hide, a maximised window looks like full screen.
 - "In a call" means the default microphone is in use or a listed meeting app is in front.
 
-Tips and messages live in [`Tips.json`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Tips.json). Sounds live in [`App/Resources/Sounds`](App/Resources/Sounds).
+💬 Tips and messages live in [`Tips.json`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Tips.json). Sounds live in [`App/Resources/Sounds`](App/Resources/Sounds).
 
-## Build
+## 🛠️ Build
 
-Requires macOS 14+, Xcode 26+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Requires macOS 14+, Xcode 26+ and [XcodeGen](https://github.com/yonaskolb/XcodeGen). The website lives in [`site/`](site).
 
 ```sh
 make run     # build and open
@@ -50,6 +62,6 @@ make test    # run all tests
 make release # test, then build dist/NotchOut-<version>.zip and update the cask
 ```
 
-## License
+## 📄 License
 
 [MIT](LICENSE)
