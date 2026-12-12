@@ -7,7 +7,7 @@ struct AboutView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: "eye").font(.system(size: 40)).accessibilityHidden(true)
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96).accessibilityHidden(true)
             Text("Notch Out").font(.title2.bold())
             Text("Look out for your eyes, with Notch Out.")
             Text("Version \(version)").foregroundStyle(.secondary)
