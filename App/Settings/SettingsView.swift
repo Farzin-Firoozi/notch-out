@@ -3,9 +3,7 @@ import SwiftUI
 
 /// The settings page of the notch menu.
 struct MenuSettingsView: View {
-    private enum Tab: String, CaseIterable {
-        case general = "General", breaks = "Breaks", smartPause = "Smart Pause", stats = "Stats", about = "About"
-    }
+    private enum Tab: CaseIterable { case general, breaks, smartPause, stats, about }
 
     @Bindable var settings: AppSettings
     let stats: StatsRecorder
@@ -13,11 +11,13 @@ struct MenuSettingsView: View {
     let chooseApp: () -> Void
     let openGitHub: () -> Void
     @State private var tab = Tab.general
+    @Environment(\.strings) private var t
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker("Section", selection: $tab) {
-                ForEach(Tab.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            Picker(t("Settings"), selection: $tab) {
+                // AppKit draws segments from the left in every language.
+                ForEach(t.language.isRightToLeft ? Tab.allCases.reversed() : Tab.allCases, id: \.self) { Text(title($0)).tag($0) }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
@@ -43,19 +43,30 @@ struct MenuSettingsView: View {
         .padding(.horizontal, 10)
         .padding(.bottom, 12)
     }
+
+    private func title(_ tab: Tab) -> String {
+        switch tab {
+        case .general: t("General")
+        case .breaks: t("Breaks")
+        case .smartPause: t("Smart Pause")
+        case .stats: t("Stats")
+        case .about: t("About")
+        }
+    }
 }
 
 struct GeneralSettings: View {
     @Binding var values: Preferences
     @State private var launchAtLogin = LaunchAtLogin()
+    @Environment(\.strings) private var t
 
     var body: some View {
         Form {
             Section {
-                Toggle("Launch at login", isOn: $launchAtLogin.isOn)
+                Toggle(t("Launch at login"), isOn: $launchAtLogin.isOn)
                 if launchAtLogin.needsApproval {
-                    LabeledContent("macOS needs your approval") {
-                        Button("Open Login Items…") { launchAtLogin.openSystemSettings() }
+                    LabeledContent(t("macOS needs your approval")) {
+                        Button(t("Open Login Items…")) { launchAtLogin.openSystemSettings() }
                     }
                 }
                 if let error = launchAtLogin.error {
@@ -63,15 +74,22 @@ struct GeneralSettings: View {
                 }
             }
             Section {
-                Picker("Show on", selection: $values.display) {
-                    Text("Built-in display").tag(DisplayPreference.builtIn)
-                    Text("Main display").tag(DisplayPreference.main)
-                    Text("All displays").tag(DisplayPreference.all)
+                Picker(t("Language"), selection: $values.language) {
+                    Text(t("Same as the Mac")).tag(Language?.none)
+                    Divider()
+                    ForEach(Language.allCases, id: \.self) { Text(verbatim: $0.name).tag(Optional($0)) }
                 }
-                Toggle("Show minutes left in the menu bar", isOn: $values.showsTimeInMenuBar)
-                Toggle("Sounds", isOn: $values.sound)
+            }
+            Section {
+                Picker(t("Show on"), selection: $values.display) {
+                    Text(t("Built-in display")).tag(DisplayPreference.builtIn)
+                    Text(t("Main display")).tag(DisplayPreference.main)
+                    Text(t("All displays")).tag(DisplayPreference.all)
+                }
+                Toggle(t("Show minutes left in the menu bar"), isOn: $values.showsTimeInMenuBar)
+                Toggle(t("Sounds"), isOn: $values.sound)
             } footer: {
-                Text("Sounds stay off during calls and in full screen.").foregroundStyle(.secondary)
+                Text(t("Sounds stay off during calls and in full screen.")).foregroundStyle(.secondary)
             }
             GlowSettings(glow: $values.glow)
         }
@@ -85,13 +103,14 @@ struct GeneralSettings: View {
 
 private struct GlowSettings: View {
     @Binding var glow: Glow
+    @Environment(\.strings) private var t
 
     var body: some View {
-        Section("Glow around the notch") {
-            PercentSlider("Strength", $glow.strength, Glow.strengthRange, zero: "Off")
+        Section(t("Glow around the notch")) {
+            PercentSlider(t("Strength"), $glow.strength, Glow.strengthRange, zero: t("Off"))
             Group {
-                PercentSlider("Size", $glow.size, Glow.sizeRange)
-                LabeledContent("Color") {
+                PercentSlider(t("Size"), $glow.size, Glow.sizeRange)
+                LabeledContent(t("Color")) {
                     HStack(spacing: 8) {
                         ForEach(Glow.Color.allCases, id: \.self, content: swatch)
                     }
@@ -99,7 +118,7 @@ private struct GlowSettings: View {
             }
             .disabled(glow.strength == 0)
             if glow != Glow() {
-                Button("Restore Default Glow") { glow = Glow() }
+                Button(t("Restore Default Glow")) { glow = Glow() }
             }
         }
     }
@@ -114,8 +133,8 @@ private struct GlowSettings: View {
                 .contentShape(.circle)
         }
         .buttonStyle(.plain)
-        .help(color.rawValue.capitalized)
-        .accessibilityLabel(color.rawValue.capitalized)
+        .help(t(color.rawValue.capitalized))
+        .accessibilityLabel(t(color.rawValue.capitalized))
         .accessibilityAddTraits(glow.color == color ? .isSelected : [])
     }
 }
@@ -125,6 +144,7 @@ private struct PercentSlider: View {
     @Binding var value: Int
     let range: ClosedRange<Int>
     let zero: String?
+    @Environment(\.strings) private var t
 
     init(_ title: String, _ value: Binding<Int>, _ range: ClosedRange<Int>, zero: String? = nil) {
         self.title = title
@@ -142,9 +162,10 @@ private struct PercentSlider: View {
                 ) { Text(title) }
                 .labelsHidden()
                 .frame(width: 180)
-                Text(value == 0 ? zero ?? "0%" : "\(value)%")
+                Text(zero.flatMap { value == 0 ? $0 : nil } ?? t("{percent}%", ["percent": t.number(value)]))
                     .monospacedDigit()
-                    .frame(width: 42, alignment: .trailing)
+                    .fixedSize()
+                    .frame(minWidth: 42, alignment: .trailing)
             }
         }
     }
@@ -152,30 +173,31 @@ private struct PercentSlider: View {
 
 struct BreakSettings: View {
     @Binding var values: Preferences
+    @Environment(\.strings) private var t
 
     var body: some View {
         Form {
-            Section("Small break, for your eyes") {
-                AmountRow("Every", $values.eyeMinutes, Preferences.eyeMinutesRange, step: 5, unit: "min")
-                AmountRow("Lasts", $values.eyeSeconds, Preferences.eyeSecondsRange, step: 5, unit: "sec")
+            Section(t("Small break, for your eyes")) {
+                AmountRow(t("Every"), $values.eyeMinutes, Preferences.eyeMinutesRange, step: 5, unit: .minutes)
+                AmountRow(t("Lasts"), $values.eyeSeconds, Preferences.eyeSecondsRange, step: 5, unit: .seconds)
             }
-            Section("Long break, to move around") {
-                AmountRow("Every", $values.movementMinutes, Preferences.movementMinutesRange, step: 15, unit: "min")
-                AmountRow("Lasts", $values.movementDurationMinutes, Preferences.movementDurationRange, step: 1, unit: "min")
-            }
-            Section {
-                Toggle("Show tips between breaks", isOn: $values.microTips)
+            Section(t("Long break, to move around")) {
+                AmountRow(t("Every"), $values.movementMinutes, Preferences.movementMinutesRange, step: 15, unit: .minutes)
+                AmountRow(t("Lasts"), $values.movementDurationMinutes, Preferences.movementDurationRange, step: 1, unit: .minutes)
             }
             Section {
-                AmountRow("Restart the small break timer after", $values.eyeRestMinutes, Preferences.eyeRestRange, step: 1, unit: "min")
-                AmountRow("Restart the long break timer after", $values.movementRestMinutes, Preferences.movementRestRange, step: 1, unit: "min")
+                Toggle(t("Show tips between breaks"), isOn: $values.microTips)
+            }
+            Section {
+                AmountRow(t("Restart the small break timer after"), $values.eyeRestMinutes, Preferences.eyeRestRange, step: 1, unit: .minutes)
+                AmountRow(t("Restart the long break timer after"), $values.movementRestMinutes, Preferences.movementRestRange, step: 1, unit: .minutes)
             } header: {
-                Text("Time away from the Mac")
+                Text(t("Time away from the Mac"))
             } footer: {
-                Text("Being away already counts as a rest.").foregroundStyle(.secondary)
+                Text(t("Being away already counts as a rest.")).foregroundStyle(.secondary)
             }
             Section {
-                Button("Restore Defaults") { restoreDefaults() }
+                Button(t("Restore Defaults")) { restoreDefaults() }
             }
         }
         .formStyle(.grouped)
@@ -200,9 +222,12 @@ private struct AmountRow: View {
     @Binding var value: Int
     let range: ClosedRange<Int>
     let step: Int
-    let unit: String
+    let unit: Unit
+    @Environment(\.strings) private var t
 
-    init(_ title: String, _ value: Binding<Int>, _ range: ClosedRange<Int>, step: Int, unit: String) {
+    enum Unit { case minutes, seconds }
+
+    init(_ title: String, _ value: Binding<Int>, _ range: ClosedRange<Int>, step: Int, unit: Unit) {
         self.title = title
         _value = value
         self.range = range
@@ -213,9 +238,15 @@ private struct AmountRow: View {
     var body: some View {
         LabeledContent(title) {
             HStack(spacing: 8) {
-                Text("\(value) \(unit)").monospacedDigit()
+                Text(amount).monospacedDigit()
                 Stepper(title, value: $value, in: range, step: step).labelsHidden()
             }
+        }
+    }
+    private var amount: String {
+        switch unit {
+        case .minutes: t("{minutes} min", ["minutes": t.number(value)])
+        case .seconds: t("{seconds} sec", ["seconds": t.number(value)])
         }
     }
 }

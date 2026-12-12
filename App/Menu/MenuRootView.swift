@@ -10,6 +10,7 @@ struct MenuRootView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isExpanded: Bool { model.isOpen || reduceMotion }
+    private var t: Strings { breaks.settings.strings }
 
     var body: some View {
         Group {
@@ -33,6 +34,7 @@ struct MenuRootView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
+        .localized(t)
     }
 
     /// - Parameter gap: the width of the notch, which the header has to leave free.
@@ -61,17 +63,17 @@ struct MenuRootView: View {
     private func header(gap: CGFloat) -> some View {
         HStack(spacing: 4) {
             if model.page == .settings {
-                HeaderButton(title: "Back", symbol: "chevron.left") { model.go(to: .home) }
+                HeaderButton(title: t("Back"), symbol: "chevron.backward") { model.go(to: .home) }
             }
-            Text(model.page == .home ? "Notch Out" : "Settings")
-                .font(.system(size: 12.5, weight: .semibold))
+            Text(model.page == .home ? "Notch Out" : t("Settings"))
+                .appFont(12.5, .semibold)
                 .padding(.leading, model.page == .home ? 8 : 0)
             Spacer(minLength: gap)
             if model.page == .home {
-                HeaderButton(title: "Settings", symbol: "gearshape.fill") { model.go(to: .settings) }
+                HeaderButton(title: t("Settings"), symbol: "gearshape.fill") { model.go(to: .settings) }
                     .keyboardShortcut(",")
             }
-            HeaderButton(title: "Quit Notch Out", symbol: "power") { NSApp.terminate(nil) }
+            HeaderButton(title: t("Quit Notch Out"), symbol: "power") { NSApp.terminate(nil) }
                 .keyboardShortcut("q")
         }
         .foregroundStyle(.white)

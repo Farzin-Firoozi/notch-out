@@ -1,0 +1,548 @@
+{
+  "ui": {
+    "{minutes}m": "{minutes} dk",
+    "Add": "Ekle",
+    "Paused, resumes in {time}": "Duraklatıldı, kalan süre {time}",
+    "Time for a break": "Mola vakti",
+    "On a break": "Moladasın",
+    "Small break": "Kısa mola",
+    "Long break": "Uzun mola",
+    "Version {version} is available": "{version} sürümü çıktı",
+    "Start": "Başlat",
+    "Snooze 5 min": "5 dk Ertele",
+    "15 min": "15 dk",
+    "Snooze 15 minutes": "15 dakika ertele",
+    "Skip": "Atla",
+    "End Early": "Erken Bitir",
+    "Resume": "Sürdür",
+    "Show a Tip": "İpucu Göster",
+    "Pause": "Duraklat",
+    "30 min": "30 dk",
+    "Pause for 30 minutes": "30 dakika duraklat",
+    "1 hour": "1 saat",
+    "Pause for 1 hour": "1 saat duraklat",
+    "Tomorrow": "Yarına Dek",
+    "Pause until tomorrow": "Yarına kadar duraklat",
+    "{taken} taken, {skipped} skipped": "{taken} yapıldı, {skipped} atlandı",
+    "Breaks today": "Bugünkü molalar",
+    "Due": "Vakti geldi",
+    "Waiting for a good moment": "Uygun bir an bekleniyor",
+    "Back": "Geri",
+    "Settings": "Ayarlar",
+    "Quit Notch Out": "Notch Out'tan Çık",
+    "Snooze": "Ertele",
+    "Snooze 5 minutes. Right-click for more.": "5 dakika ertele. Diğer seçenekler için sağ tıkla.",
+    "Snooze 15 Minutes": "15 Dakika Ertele",
+    "Skip This One": "Bu Seferlik Atla",
+    "Enjoying Notch Out?": "Notch Out'u sevdin mi?",
+    "Star on GitHub": "GitHub'da Yıldız Ver",
+    "No Thanks": "Hayır, Sağ Ol",
+    "{seconds}s": "{seconds} sn",
+    "Look out for your eyes, with Notch Out.": "Gözlerin Notch Out'a emanet.",
+    "Version {version}": "Sürüm {version}",
+    "Check for updates automatically": "Güncellemeleri otomatik denetle",
+    "Asks GitHub once a week. Sends nothing about you or your breaks.": "Haftada bir GitHub'a sorar. Seninle veya molalarınla ilgili hiçbir şey göndermez.",
+    "Checking…": "Denetleniyor…",
+    "You have the latest version.": "En son sürümü kullanıyorsun.",
+    "Could not check for updates.": "Güncellemeler denetlenemedi.",
+    "Check for Updates": "Güncellemeleri Denetle",
+    "Check Again": "Yeniden Denetle",
+    "General": "Genel",
+    "Breaks": "Molalar",
+    "Smart Pause": "Akıllı Mola",
+    "Stats": "İstatistik",
+    "About": "Hakkında",
+    "Launch at login": "Oturum açıldığında başlat",
+    "macOS needs your approval": "macOS senden onay bekliyor",
+    "Open Login Items…": "Oturum Açma Öğelerini Aç…",
+    "Language": "Dil",
+    "Same as the Mac": "Mac ile aynı",
+    "Show on": "Gösterilecek ekran",
+    "Built-in display": "Yerleşik ekran",
+    "Main display": "Ana ekran",
+    "All displays": "Tüm ekranlar",
+    "Show minutes left in the menu bar": "Kalan dakikaları menü çubuğunda göster",
+    "Sounds": "Sesler",
+    "Sounds stay off during calls and in full screen.": "Aramalarda ve tam ekranda sesler çalmaz.",
+    "Glow around the notch": "Çentiğin çevresinde ışıltı",
+    "Strength": "Yoğunluk",
+    "Off": "Kapalı",
+    "Size": "Boyut",
+    "Color": "Renk",
+    "Restore Default Glow": "Saptanmış Işıltıya Dön",
+    "{percent}%": "%{percent}",
+    "Small break, for your eyes": "Kısa mola, gözlerin için",
+    "Every": "Sıklık",
+    "Lasts": "Süre",
+    "Long break, to move around": "Uzun mola, hareket için",
+    "Show tips between breaks": "Molalar arasında ipuçları göster",
+    "Restart the small break timer after": "Kısa mola sayacını şu kadar sonra sıfırla",
+    "Restart the long break timer after": "Uzun mola sayacını şu kadar sonra sıfırla",
+    "Time away from the Mac": "Mac'ten uzaktayken",
+    "Being away already counts as a rest.": "Uzakta geçen süre zaten dinlenme sayılır.",
+    "Restore Defaults": "Saptanmışlara Dön",
+    "{minutes} min": "{minutes} dk",
+    "{seconds} sec": "{seconds} sn",
+    "While I'm typing": "Ben yazarken",
+    "In full screen": "Tam ekranda",
+    "While the microphone is in use": "Mikrofon kullanılırken",
+    "While a meeting app is in front": "Toplantı uygulaması öndeyken",
+    "Hold a break back": "Molayı beklet",
+    "Notch Out only checks whether the microphone is on. It never listens.": "Notch Out yalnızca mikrofon açık mı diye bakar. Asla dinlemez.",
+    "Meeting apps": "Toplantı uygulamaları",
+    "Remove": "Sil",
+    "Add App…": "Uygulama Ekle…",
+    "Count videos and calls as screen time": "Videoları ve aramaları ekran süresi say",
+    "Otherwise time without keyboard or mouse input counts as rest.": "Kapalıysa klavyeye veya fareye dokunulmayan süre dinlenme sayılır.",
+    "Don't hold back": "Hiç bekletme",
+    "Up to 10 minutes": "En fazla 10 dakika",
+    "As long as it lasts": "Bitene kadar",
+    "Day": "Gün",
+    "Taken": "Yapılan",
+    "Snoozed": "Ertelenen",
+    "Skipped": "Atlanan",
+    "Ignored": "Yanıtsız",
+    "Active": "Ekran süresi",
+    "Only stored on this Mac.": "Yalnızca bu Mac'te saklanır.",
+    "{hours}h": "{hours} sa",
+    "Copied, Paste in Terminal": "Kopyalandı, Terminal'e Yapıştır",
+    "Copy Homebrew Command": "Homebrew Komutunu Kopyala",
+    "Download": "İndir",
+    "White": "Beyaz",
+    "Blue": "Mavi",
+    "Purple": "Mor",
+    "Pink": "Pembe",
+    "Orange": "Turuncu",
+    "Green": "Yeşil"
+  },
+  "tips": {
+    "look-far": {
+      "text": "{duration} boyunca yaklaşık 6 m uzaktaki bir şeye bak",
+      "short": "Uzaklara bakıyoruz…"
+    },
+    "six-metres": {
+      "text": "6 m kadar uzakta bir hedef seç. {duration} yumuşacık bak",
+      "short": "Yumuşacık, uzaklara…"
+    },
+    "look-window": {
+      "text": "En yakın pencere, en uzak manzara, {duration}",
+      "short": "Uzak manzara keyfi…"
+    },
+    "close-eyes": {
+      "text": "Gözlerini {duration} kapat. İmleç bekler, huyu öyle",
+      "short": "Gözler kapalı…"
+    },
+    "palm-eyes": {
+      "text": "Gözlerini kapat, avuçlarını {duration} hafifçe üstlerine koy",
+      "short": "Avuçlar gözlerin üstünde…"
+    },
+    "look-around": {
+      "text": "Gözlerini {duration} odanın öbür ucunda gezmeye çıkar",
+      "short": "Gözler uzakta geziyor…"
+    },
+    "look-corner": {
+      "text": "En uzak köşeyi bul, gözlerin {duration} orada dinlensin",
+      "short": "Uzak köşede mola…"
+    },
+    "horizon": {
+      "text": "Gözlerin aradı. Canları biraz ufuk çekmiş",
+      "short": "Ufka bakıyoruz…"
+    },
+    "screensaver": {
+      "text": "Göz kapakların bedava ekran koruyucu. {duration} dene",
+      "short": "Göz kapakları indi…"
+    },
+    "daydream": {
+      "text": "Uzaklara dal, {duration} hayal kur",
+      "short": "Resmen hayal kuruyoruz…"
+    },
+    "soft-blur": {
+      "text": "Bırak, {duration} her şey biraz bulanık kalsın",
+      "short": "Yumuşak ve bulanık…"
+    },
+    "farthest-thing": {
+      "text": "Oradan görebildiğin en uzak şey ne?",
+      "short": "Göz alabildiğine uzağa…"
+    },
+    "far-wall": {
+      "text": "En uzak duvara {duration} ilgi göster. Hak ediyor",
+      "short": "Ne duvar ama…"
+    },
+    "curtains": {
+      "text": "Ve perde! Gözlerini {duration} kapat",
+      "short": "Perde indi…"
+    },
+    "no-pixels": {
+      "text": "Uzakta, pikselsiz bir şey bul ve {duration} ona bak",
+      "short": "Uzakta, sıfır piksel…"
+    },
+    "zoom-out": {
+      "text": "Eski usul uzaklaştır: {duration} uzaklara bak",
+      "short": "Görüntü uzaklaştı…"
+    },
+    "lighthouse": {
+      "text": "Deniz feneri bugün sana emanet. {duration} uzaklara bak",
+      "short": "Denizde her şey sakin…"
+    },
+    "sleep-mode": {
+      "text": "Mac'in uyku modu var, senin de var. Gözlerini {duration} kapat",
+      "short": "Uyku modu, gözler kapalı…"
+    },
+    "nothing-much": {
+      "text": "Uzaklara {duration} öylesine, boş boş bak",
+      "short": "Öylesine bakıyoruz…"
+    },
+    "new-detail": {
+      "text": "Uzakta, daha önce hiç fark etmediğin bir ayrıntı bul",
+      "short": "Uzağa bakmaya devam…"
+    },
+    "behind-screen": {
+      "text": "Bu ekranın arkasında koca bir oda var. Uzağa, oraya bak",
+      "short": "Ekranın ötesine…"
+    },
+    "quiet-dark": {
+      "text": "Gözlerini kapat, {duration} sessiz karanlığın tadını çıkar",
+      "short": "Sessiz ve karanlık…"
+    },
+    "just-listen": {
+      "text": "Gözlerini kapat, {duration} sadece dinle",
+      "short": "Gözler kapalı, kulaklar açık…"
+    },
+    "beyond-notch": {
+      "text": "Çentik fazla yakın. {duration} uzaklara bak",
+      "short": "Çentiğin çok ötesinde…"
+    },
+    "slow-breaths": {
+      "text": "Gözlerini kapat, nefesini bırak. {duration} hiçbir yere yetişmiyorsun",
+      "short": "Yavaş nefes, gözler kapalı…"
+    },
+    "far-color": {
+      "text": "Bir renk seç, onu bulabildiğin en uzak yerde bul",
+      "short": "Uzakta renk avı…"
+    },
+    "mountain": {
+      "text": "Gözlerini kapat, {duration} dağ manzarası hayal et",
+      "short": "Gözler kapalı, zirvedeyiz…"
+    },
+    "focus-holiday": {
+      "text": "Bakışlarını {duration} tatile yolla. Şöyle uzak bir yere",
+      "short": "Bakışlar uzakta, tatilde…"
+    },
+    "owl": {
+      "text": "{duration} baykuş ol: sakin, kıpırtısız, gözü uzaklarda",
+      "short": "Baykuş gibi sakin…"
+    },
+    "long-distance": {
+      "text": "{duration} uzaklara bak. Şehirlerarası ama kontör yemez",
+      "short": "Şehirlerarası bakış…"
+    },
+    "walk": {
+      "text": "Kalk, {duration} yürü",
+      "short": "Yürüyoruz…"
+    },
+    "neck": {
+      "text": "Ayağa kalk, boynun yavaşça uzasın. Zürafa usulü",
+      "short": "Uzun ve rahat…"
+    },
+    "roll-shoulders": {
+      "text": "Kalk, omuzlarını yavaş yavaş, gevşekçe çevir",
+      "short": "Omuzlar dönüyor…"
+    },
+    "refill": {
+      "text": "Bardağın musluğa kadar bir gezi istiyor",
+      "short": "Su tazeleniyor…"
+    },
+    "arms-up": {
+      "text": "Ayağa kalk, {duration} tavana doğru uzan",
+      "short": "Yukarı uzanıyoruz…"
+    },
+    "fresh-air": {
+      "text": "Temiz hava dışarıda bekliyor. {duration} uğra, selam ver",
+      "short": "Temiz hava keyfi…"
+    },
+    "legs": {
+      "text": "Ayağa kalk, bacaklarını şöyle bir silkele",
+      "short": "Bacaklar silkeleniyor…"
+    },
+    "chair-alone": {
+      "text": "Sandalyeni {duration} yalnız bırak. Biraz kafa dinlesin",
+      "short": "Sandalye dinleniyor…"
+    },
+    "slow-lap": {
+      "text": "Etrafta ağır ağır bir tur at. Sona kalan kazanır",
+      "short": "Dünyanın en yavaş turu…"
+    },
+    "other-rooms": {
+      "text": "Kalk, öbür odalar ne yapıyor bir bak",
+      "short": "Oda ziyaretindeyiz…"
+    },
+    "kettle": {
+      "text": "Hadi kalk. Çaydanlık yalnız kalmasın",
+      "short": "Çaydanlığa eşlik ediyoruz…"
+    },
+    "one-song": {
+      "text": "Ayağa kalk: bir şarkı, figürler tamamen serbest",
+      "short": "Serbest figürler…"
+    },
+    "hallway": {
+      "text": "Koridorla toplantın var. Süre: {duration}",
+      "short": "Koridorla toplantıdayız…"
+    },
+    "stray-thing": {
+      "text": "Ortada kalmış bir eşyayı al, evine kadar geçir",
+      "short": "Eve bırakıyoruz…"
+    },
+    "window-stroll": {
+      "text": "Pencereye kadar yürü, dışarıda ne var ne yok bak",
+      "short": "Dışarıda ne var ne yok…"
+    },
+    "palm-tree": {
+      "text": "Ayağa kalk, {duration} palmiye gibi salın",
+      "short": "Hafif hafif salınıyoruz…"
+    },
+    "penguin": {
+      "text": "Kalk, penguen gibi paytak paytak yürü. Aramızda kalır",
+      "short": "Paytak paytak…"
+    },
+    "steps": {
+      "text": "{duration} içine kaç adım sığar? Kalk, say bakalım",
+      "short": "Adımlar sayılıyor…"
+    },
+    "cat-stretch": {
+      "text": "Kediler her kalkışta gerinir. Kalk, sıra sende",
+      "short": "Kedi gibi geriniyoruz…"
+    },
+    "pack-nothing": {
+      "text": "Bavula gerek yok. {duration} masadan uzağa kaç",
+      "short": "Masadan uzakta…"
+    },
+    "warm-hands": {
+      "text": "Kalk, ellerini biraz ılık suya tut",
+      "short": "Ilık su, sıcacık eller…"
+    },
+    "heel-raises": {
+      "text": "Dik dur, yavaşça birkaç kez parmak ucuna yüksel",
+      "short": "Parmak ucundayız…"
+    },
+    "new-spot": {
+      "text": "Bugün hiç ayak basmadığın bir yer bul, orada dur",
+      "short": "Yeni bir yerdeyiz…"
+    },
+    "hold-the-fort": {
+      "text": "Kale çentiğe emanet. Sen {duration} yürü gel",
+      "short": "Yürüyoruz, kale güvende…"
+    },
+    "lift-off": {
+      "text": "Sandalyeden kalkış! İniş {duration} sonra",
+      "short": "Yörüngedeyiz, döneceğiz…"
+    },
+    "mirror-wave": {
+      "text": "Bir aynaya kadar yürü, oradaki tatlı kişiye el salla",
+      "short": "Karşılıklı el sallıyoruz…"
+    },
+    "blink": {
+      "text": "On kez yavaşça göz kırp, uykulu bir kedi gibi"
+    },
+    "full-blink": {
+      "text": "En son ne zaman gözünü tam kapatarak kırptın?"
+    },
+    "butterfly": {
+      "text": "Gözlerini hafifçe kırp, kelebek kanadı gibi"
+    },
+    "free-blinks": {
+      "text": "Göz kırpmak bedava. Birkaç tane al"
+    },
+    "cursor-blink": {
+      "text": "İmleç bütün gün göz kırpıyor. Sen de kırp"
+    },
+    "water": {
+      "text": "Şimdi bir yudum su ne güzel gider"
+    },
+    "water-reach": {
+      "text": "Suyun elinin altında mı?"
+    },
+    "empty-glass": {
+      "text": "Bardak boş mu? Çaresi kolay"
+    },
+    "warm-drink": {
+      "text": "Hani demin kendine bir içecek yapmıştın, hatırladın mı?"
+    },
+    "shoulders": {
+      "text": "Omuzlar aşağı, kulaklarından uzağa"
+    },
+    "backpack": {
+      "text": "Sırtındaki görünmez çantayı yere bırak"
+    },
+    "jaw": {
+      "text": "Çeneni gevşet. Hah, işte böyle"
+    },
+    "tongue": {
+      "text": "Dilin de dinlensin. Tuhaf ama güzel"
+    },
+    "forehead": {
+      "text": "Alnını çarşaf gibi düzelt, kırışık kalmasın"
+    },
+    "face": {
+      "text": "Yüzün bir anlığına ciddiyeti bırakabilir"
+    },
+    "open-hands": {
+      "text": "Ellerini kocaman aç, sonra yumuşacık bırak"
+    },
+    "wrists": {
+      "text": "Ellerin kucağında biraz şekerleme yapsın"
+    },
+    "mouse-grip": {
+      "text": "Fareyi gerçek bir fare gibi tut. Nazikçe"
+    },
+    "piano": {
+      "text": "Parmaklarını oynat. Sessiz piyano da sayılır"
+    },
+    "sit-back": {
+      "text": "Arkana yaslan. Sırtlık bugünler için var"
+    },
+    "feet": {
+      "text": "İki ayağını da yere düz bas"
+    },
+    "pretzel": {
+      "text": "Bacakların simit gibi mi dolandı? Çöz gitsin"
+    },
+    "string": {
+      "text": "Başını tepesinden bir ipin yukarı çektiğini hayal et"
+    },
+    "turtle": {
+      "text": "Çenen ekrana doğru mu kaçıyor? Yavaşça geri çek"
+    },
+    "shrimp": {
+      "text": "Karides gibi mi oturuyorsun? Biraz doğrul"
+    },
+    "shift": {
+      "text": "En iyi duruş bir sonrakidir. Biraz kıpırdan"
+    },
+    "elbows": {
+      "text": "Dirseklerini sal, oyuncak ayınınkiler gibi sarksın"
+    },
+    "keyboard-near": {
+      "text": "Klavyeyi kendine çek, kolların rahat etsin"
+    },
+    "breaths": {
+      "text": "3 derin nefes al"
+    },
+    "long-exhale": {
+      "text": "Nefes verişin, alışından birazcık uzun sürsün"
+    },
+    "email-breath": {
+      "text": "Bir e-posta yüzünden nefesini mi tuttun? Bırak gitsin"
+    },
+    "sigh": {
+      "text": "Burada uzun uzun oh çekmek serbest"
+    },
+    "soup": {
+      "text": "Çorba üfler gibi nefes ver"
+    },
+    "nose": {
+      "text": "Burnundan al, acele etmeden ver"
+    },
+    "arms-length": {
+      "text": "Ekranın bir kol boyu uzakta mı?"
+    },
+    "eye-level": {
+      "text": "Ekranın üst kenarı göz hizanda mı?"
+    },
+    "books": {
+      "text": "Ekran alçak mı kaldı? Kalın kitaplar harika altlık olur"
+    },
+    "straight-ahead": {
+      "text": "Ekranın tam karşında mı duruyor?"
+    },
+    "brightness": {
+      "text": "Ekranın odadan daha parlak mı?"
+    },
+    "dim": {
+      "text": "Ekran lamba gibi mi parlıyor? Biraz kıs"
+    },
+    "reflection": {
+      "text": "Ekranda kendini mi görüyorsun? Biraz eğ"
+    },
+    "glare": {
+      "text": "Ekranda parlama mı var? Işık almayacak şekilde çevir"
+    },
+    "text-size": {
+      "text": "Gözlerini mi kısıyorsun? Yazıyı büyüt"
+    },
+    "big-text": {
+      "text": "Büyük yazı hile sayılmaz. Cmd ve + dene"
+    },
+    "smudge": {
+      "text": "O leke tasarıma dahil değil. Siliver"
+    },
+    "lamp-side": {
+      "text": "Lambanı ekranın arkasına değil, yanına koymayı dene"
+    },
+    "tidy-one": {
+      "text": "Küçücük bir şeyi topla. Sadece bir tane"
+    },
+    "nicely-rested": {
+      "text": "Mis gibi dinlendin"
+    },
+    "welcome-back": {
+      "text": "Tekrar hoş geldin"
+    },
+    "fresh-eyes": {
+      "text": "Taze gözlere merhaba"
+    },
+    "that-counts": {
+      "text": "Bu sayılır"
+    },
+    "look-at-you": {
+      "text": "Dinlendin, parlıyorsun"
+    },
+    "lovely-nothing": {
+      "text": "Oh, hiçbir şey yapmadık"
+    },
+    "new-ish": {
+      "text": "Neredeyse sıfır kilometre"
+    },
+    "thanks": {
+      "text": "Gözlerin teşekkür ediyor"
+    },
+    "landing": {
+      "text": "Yumuşacık bir iniş"
+    },
+    "boomerang": {
+      "text": "Bumerang gibi geri geldin"
+    },
+    "worth-it": {
+      "text": "Durduğuna değdi"
+    },
+    "in-focus": {
+      "text": "Odak yerine geldi"
+    },
+    "work-waited": {
+      "text": "Gördün mü? İş bekledi"
+    },
+    "quietly-excellent": {
+      "text": "Sessiz sedasız şahane"
+    },
+    "looks-good": {
+      "text": "Dinlenmek sana yakışıyor"
+    },
+    "ten": {
+      "text": "On üzerinden on"
+    },
+    "well-spent": {
+      "text": "Her kuruşuna değen mola"
+    },
+    "topped-up": {
+      "text": "Piller doldu"
+    },
+    "textbook": {
+      "text": "Kitabına uygun mola"
+    },
+    "tiny-break": {
+      "text": "Minicik ama dört dörtlük"
+    },
+    "slow-clap": {
+      "text": "Ağır ağır bir alkış"
+    }
+  }
+}

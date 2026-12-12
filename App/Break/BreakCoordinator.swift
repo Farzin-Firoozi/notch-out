@@ -8,8 +8,8 @@ final class BreakCoordinator {
     struct Status: Equatable {
         enum Mode: Equatable { case working, nudge, onBreak, paused }
         var mode: Mode = .working
-        /// Shown instead of the two countdowns.
-        var title: String?
+        /// While paused, the time left.
+        var resumesIn: String?
         var small = Countdown()
         var long = Countdown()
 
@@ -26,7 +26,7 @@ final class BreakCoordinator {
     struct Icon: Equatable {
         var isPaused = false
         /// `nil` when hidden in the settings or not counting down.
-        var minutesLeft: Int?
+        var timeLeft: String?
     }
 
     /// Everything the coordinator learns from or does to the Mac, so tests can stand in for it.
@@ -76,6 +76,9 @@ final class BreakCoordinator {
     #endif
 
     @ObservationIgnored private var scheduler: BreakScheduler
+    /// In English.
+    @ObservationIgnored private let tips: [Tip]
+    @ObservationIgnored private var language: Language
     @ObservationIgnored private let notch: NotchController
     @ObservationIgnored private let system: System
     @ObservationIgnored private var timer: Timer?
@@ -91,7 +94,7 @@ final class BreakCoordinator {
 
     /// - Parameter adjust: lets debug builds shorten the intervals.
     init(
-        settings: AppSettings, stats: StatsRecorder, tips: TipsProvider, notch: NotchController, system: System,
+        settings: AppSettings, stats: StatsRecorder, tips: [Tip], notch: NotchController, system: System,
         adjust: @escaping @MainActor (inout SchedulerSettings) -> Void = { _ in }
     ) {
         func schedulerSettings(_ values: Preferences) -> SchedulerSettings {
@@ -101,10 +104,15 @@ final class BreakCoordinator {
         }
         self.settings = settings
         self.stats = stats
-        scheduler = BreakScheduler(settings: schedulerSettings(settings.values), tips: tips)
+        self.tips = tips
+        language = settings.strings.language
+        scheduler = BreakScheduler(
+            settings: schedulerSettings(settings.values), tips: TipsProvider(tips: settings.strings.tips(tips))
+        )
         self.notch = notch
         self.system = system
         notch.preference = settings.values.display
+        notch.model.strings = { settings.strings }
         notch.model.glow = { settings.values.glow }
         notch.model.actions = NotchActions(
             start: { [weak self] in self?.startBreak() },
@@ -116,6 +124,10 @@ final class BreakCoordinator {
         settings.onChange = { [weak self] values in
             guard let self else { return }
             scheduler.apply(schedulerSettings(values))
+            if language != settings.strings.language {
+                language = settings.strings.language
+                scheduler.replaceTips(TipsProvider(tips: settings.strings.tips(tips)))
+            }
             if self.notch.preference != values.display { self.notch.preference = values.display }
             render()
         }
@@ -249,7 +261,8 @@ final class BreakCoordinator {
     }
 
     private func render() {
-        let content = NotchContent(scheduler, now: system.now())
+        let strings = settings.strings
+        let content = NotchContent(scheduler, now: system.now(), strings: strings)
         if content != current {
             // A countdown changes every second, so compare kinds. Every new tip gets its chime.
             let isNewTip = if case .tip = content { true } else { false }
@@ -261,12 +274,13 @@ final class BreakCoordinator {
             shown = visible
             if let visible { notch.show(visible) } else { notch.hide() }
         }
-        let newStatus = Status(scheduler, now: system.now())
+        let newStatus = Status(scheduler, now: system.now(), strings: strings)
         if newStatus != status { status = newStatus }
         let showsTime = settings.values.showsTimeInMenuBar && newStatus.mode == .working
         let newIcon = Icon(
             isPaused: newStatus.mode == .paused,
-            minutesLeft: showsTime ? Int((scheduler.nextBreakIn / 60).rounded(.up)) : nil
+            timeLeft: showsTime
+                ? strings("{minutes}m", ["minutes": strings.number(Int((scheduler.nextBreakIn / 60).rounded(.up)))]) : nil
         )
         if newIcon != icon { icon = newIcon }
     }
@@ -274,7 +288,7 @@ final class BreakCoordinator {
 
 extension NotchContent {
     /// `nil` when the notch should be closed.
-    init?(_ scheduler: BreakScheduler, now: TimeInterval) {
+    init?(_ scheduler: BreakScheduler, now: TimeInterval, strings: Strings) {
         switch scheduler.phase {
         case .working:
             return nil
@@ -282,14 +296,14 @@ extension NotchContent {
             self = .tip(emoji: tip.emoji, message: tip.text)
         case .nudge(let kind, let tip, _):
             let duration = kind == .eye ? scheduler.settings.eyeDuration : scheduler.settings.movementDuration
-            self = .nudge(emoji: tip.emoji, message: tip.message(duration: duration))
+            self = .nudge(emoji: tip.emoji, message: tip.message(duration: strings.duration(duration)))
         case .onBreak(_, let tip, _, let duration):
             self = .countdown(
                 emoji: tip.emoji, message: tip.short ?? tip.text,
                 remaining: scheduler.remaining(now: now), total: Int(duration)
             )
         case .done(let tip, _):
-            self = .done(emoji: tip?.emoji ?? "✓", message: tip?.text ?? "Nice")
+            self = .done(emoji: tip?.emoji ?? "✓", message: tip?.text ?? "")
         case .starRequest:
             self = .starRequest
         }
@@ -297,21 +311,23 @@ extension NotchContent {
 }
 
 extension BreakCoordinator.Status {
-    init(_ scheduler: BreakScheduler, now: TimeInterval) {
+    init(_ scheduler: BreakScheduler, now: TimeInterval, strings: Strings) {
         if let pausedUntil = scheduler.pausedUntil {
-            self.init(mode: .paused, title: "Paused, resumes in \(Self.clock(pausedUntil - now))")
+            self.init(mode: .paused, resumesIn: strings.digits(Self.clock(pausedUntil - now)))
             return
         }
         switch scheduler.phase {
         case .nudge:
-            self.init(mode: .nudge, title: "Time for a break")
+            self.init(mode: .nudge)
         case .onBreak:
-            self.init(mode: .onBreak, title: "On a break")
+            self.init(mode: .onBreak)
         case .working, .tip, .done, .starRequest:
             self.init(
                 mode: .working,
-                small: Countdown(left: scheduler.eyeRemaining, of: scheduler.settings.eyeInterval),
-                long: Countdown(left: scheduler.movementRemaining, of: scheduler.settings.movementInterval)
+                small: Countdown(left: scheduler.eyeRemaining, of: scheduler.settings.eyeInterval, strings: strings),
+                long: Countdown(
+                    left: scheduler.movementRemaining, of: scheduler.settings.movementInterval, strings: strings
+                )
             )
         }
     }
@@ -326,9 +342,9 @@ extension BreakCoordinator.Status {
 }
 
 extension BreakCoordinator.Status.Countdown {
-    init(left: TimeInterval, of interval: TimeInterval) {
+    init(left: TimeInterval, of interval: TimeInterval, strings: Strings) {
         self.init(
-            text: BreakCoordinator.Status.clock(left),
+            text: strings.digits(BreakCoordinator.Status.clock(left)),
             fraction: interval > 0 ? min(max(1 - left / interval, 0), 1) : 0,
             isDue: left <= 0
         )

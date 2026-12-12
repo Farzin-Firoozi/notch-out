@@ -1,0 +1,548 @@
+{
+  "ui": {
+    "{minutes}m": "{minutes}分",
+    "Add": "追加",
+    "Paused, resumes in {time}": "一時停止中、再開まで{time}",
+    "Time for a break": "休憩の時間です",
+    "On a break": "休憩中",
+    "Small break": "小休憩",
+    "Long break": "長めの休憩",
+    "Version {version} is available": "バージョン{version}があります",
+    "Start": "開始",
+    "Snooze 5 min": "5分スヌーズ",
+    "15 min": "15分",
+    "Snooze 15 minutes": "15分スヌーズ",
+    "Skip": "スキップ",
+    "End Early": "早めに終了",
+    "Resume": "再開",
+    "Show a Tip": "ヒントを見る",
+    "Pause": "一時停止",
+    "30 min": "30分",
+    "Pause for 30 minutes": "30分だけ一時停止",
+    "1 hour": "1時間",
+    "Pause for 1 hour": "1時間だけ一時停止",
+    "Tomorrow": "明日まで",
+    "Pause until tomorrow": "明日まで一時停止",
+    "{taken} taken, {skipped} skipped": "休憩{taken}回、スキップ{skipped}回",
+    "Breaks today": "今日の休憩",
+    "Due": "そろそろ",
+    "Waiting for a good moment": "ちょうどいいタイミングを待っています",
+    "Back": "戻る",
+    "Settings": "設定",
+    "Quit Notch Out": "Notch Outを終了",
+    "Snooze": "スヌーズ",
+    "Snooze 5 minutes. Right-click for more.": "5分スヌーズします。右クリックでほかの選択肢も。",
+    "Snooze 15 Minutes": "15分スヌーズ",
+    "Skip This One": "今回はスキップ",
+    "Enjoying Notch Out?": "Notch Out、気に入りましたか？",
+    "Star on GitHub": "GitHubでスターを付ける",
+    "No Thanks": "大丈夫です",
+    "{seconds}s": "{seconds}秒",
+    "Look out for your eyes, with Notch Out.": "目のひと休み、Notch Outがお知らせします。",
+    "Version {version}": "バージョン{version}",
+    "Check for updates automatically": "アップデートを自動的に確認",
+    "Asks GitHub once a week. Sends nothing about you or your breaks.": "週に一度GitHubに確認します。あなたや休憩の情報は送信しません。",
+    "Checking…": "確認中…",
+    "You have the latest version.": "最新バージョンです。",
+    "Could not check for updates.": "アップデートを確認できませんでした。",
+    "Check for Updates": "アップデートを確認",
+    "Check Again": "もう一度確認",
+    "General": "一般",
+    "Breaks": "休憩",
+    "Smart Pause": "空気を読む",
+    "Stats": "統計",
+    "About": "情報",
+    "Launch at login": "ログイン時に開く",
+    "macOS needs your approval": "macOSでの許可が必要です",
+    "Open Login Items…": "ログイン項目を開く…",
+    "Language": "言語",
+    "Same as the Mac": "Macと同じ",
+    "Show on": "表示する画面",
+    "Built-in display": "内蔵ディスプレイ",
+    "Main display": "主ディスプレイ",
+    "All displays": "すべてのディスプレイ",
+    "Show minutes left in the menu bar": "メニューバーに残り時間（分）を表示",
+    "Sounds": "サウンド",
+    "Sounds stay off during calls and in full screen.": "通話中とフルスクリーン中は音を鳴らしません。",
+    "Glow around the notch": "ノッチのまわりの光",
+    "Strength": "強さ",
+    "Off": "オフ",
+    "Size": "サイズ",
+    "Color": "カラー",
+    "Restore Default Glow": "光をデフォルトに戻す",
+    "{percent}%": "{percent}%",
+    "Small break, for your eyes": "小休憩（目を休める）",
+    "Every": "間隔",
+    "Lasts": "長さ",
+    "Long break, to move around": "長めの休憩（体を動かす）",
+    "Show tips between breaks": "休憩の合間にヒントを表示",
+    "Restart the small break timer after": "小休憩のタイマーをリセットするまで",
+    "Restart the long break timer after": "長めの休憩のタイマーをリセットするまで",
+    "Time away from the Mac": "Macから離れている時間",
+    "Being away already counts as a rest.": "席を外している時間も、立派な休憩です。",
+    "Restore Defaults": "デフォルトに戻す",
+    "{minutes} min": "{minutes}分",
+    "{seconds} sec": "{seconds}秒",
+    "While I'm typing": "文字を入力しているとき",
+    "In full screen": "フルスクリーンのとき",
+    "While the microphone is in use": "マイクを使っているとき",
+    "While a meeting app is in front": "会議アプリが最前面のとき",
+    "Hold a break back": "休憩のお知らせを控える場面",
+    "Notch Out only checks whether the microphone is on. It never listens.": "Notch Outはマイクがオンかどうかを見るだけ。音声は聞きません。",
+    "Meeting apps": "会議アプリ",
+    "Remove": "削除",
+    "Add App…": "アプリを追加…",
+    "Count videos and calls as screen time": "動画や通話も使用時間に含める",
+    "Otherwise time without keyboard or mouse input counts as rest.": "オフにすると、キーボードやマウスの操作がない時間は休憩とみなします。",
+    "Don't hold back": "控えない",
+    "Up to 10 minutes": "10分まで",
+    "As long as it lasts": "終わるまで",
+    "Day": "日付",
+    "Taken": "休憩",
+    "Snoozed": "スヌーズ",
+    "Skipped": "スキップ",
+    "Ignored": "反応なし",
+    "Active": "使用時間",
+    "Only stored on this Mac.": "このMacにだけ保存されます。",
+    "{hours}h": "{hours}時間",
+    "Copied, Paste in Terminal": "コピー済み、ターミナルにペースト",
+    "Copy Homebrew Command": "Homebrewコマンドをコピー",
+    "Download": "ダウンロード",
+    "White": "ホワイト",
+    "Blue": "ブルー",
+    "Purple": "パープル",
+    "Pink": "ピンク",
+    "Orange": "オレンジ",
+    "Green": "グリーン"
+  },
+  "tips": {
+    "look-far": {
+      "text": "6mくらい先にあるものを、{duration}ながめましょう",
+      "short": "遠くをながめ中…"
+    },
+    "six-metres": {
+      "text": "6mくらい先に的を決めて、{duration}ふんわり見つめましょう",
+      "short": "遠くを、ふんわりと…"
+    },
+    "look-window": {
+      "text": "いちばん近い窓から、いちばん遠い景色を{duration}",
+      "short": "遠くの景色を満喫中…"
+    },
+    "close-eyes": {
+      "text": "{duration}、目を閉じましょう。カーソルは待ってくれます",
+      "short": "目を閉じて…"
+    },
+    "palm-eyes": {
+      "text": "目を閉じて、手のひらでそっと覆って{duration}",
+      "short": "手のひらの中、目を閉じて…"
+    },
+    "look-around": {
+      "text": "目だけ、部屋の向こうまで{duration}のお散歩です",
+      "short": "視線は向こう側をお散歩中…"
+    },
+    "look-corner": {
+      "text": "部屋のいちばん遠い角で、視線を{duration}休ませましょう",
+      "short": "遠くの角でひと休み…"
+    },
+    "horizon": {
+      "text": "目から電話です。地平線が見たいそうです",
+      "short": "地平線をさがして…"
+    },
+    "screensaver": {
+      "text": "まぶたは無料のスクリーンセーバー。{duration}お試しください",
+      "short": "まぶた、作動中…"
+    },
+    "daydream": {
+      "text": "遠くを見ながら、{duration}ぼんやりしませんか",
+      "short": "公認のぼんやり中…"
+    },
+    "soft-blur": {
+      "text": "{duration}、ぜんぶちょっとぼやけたままにしましょう",
+      "short": "ふんわり、ぼんやり…"
+    },
+    "farthest-thing": {
+      "text": "ここから見える、いちばん遠いものは何でしょう？",
+      "short": "見えるかぎり遠くへ…"
+    },
+    "far-wall": {
+      "text": "遠くの壁に、{duration}だけ注目してあげましょう",
+      "short": "なかなかいい壁…"
+    },
+    "curtains": {
+      "text": "ここで幕が下ります。{duration}、目を閉じましょう",
+      "short": "ただいま幕間、目を閉じて…"
+    },
+    "no-pixels": {
+      "text": "遠くにある、ピクセルでできていないものを{duration}",
+      "short": "遠くの、ピクセルなし…"
+    },
+    "zoom-out": {
+      "text": "昔ながらのズームアウト。{duration}、遠くを見ましょう",
+      "short": "ズームアウト中…"
+    },
+    "lighthouse": {
+      "text": "灯台守になったつもりで、{duration}遠くをながめましょう",
+      "short": "本日、海はおだやか…"
+    },
+    "sleep-mode": {
+      "text": "Macにもスリープがあります。{duration}、目を閉じましょう",
+      "short": "スリープ中、目を閉じて…"
+    },
+    "nothing-much": {
+      "text": "遠くのほうを、{duration}なんとなくながめましょう",
+      "short": "なんとなく、遠く…"
+    },
+    "new-detail": {
+      "text": "遠くに、今まで気づかなかったものを見つけてみませんか",
+      "short": "まだまだ遠くを観察中…"
+    },
+    "behind-screen": {
+      "text": "画面の向こうには、部屋がまるごとあります。奥のほうをどうぞ",
+      "short": "画面の、ずっと向こう…"
+    },
+    "quiet-dark": {
+      "text": "目を閉じて、静かな暗がりを{duration}どうぞ",
+      "short": "静かで、暗くて…"
+    },
+    "just-listen": {
+      "text": "目を閉じて、{duration}ただ耳をすませましょう",
+      "short": "目はお休み、耳は営業中…"
+    },
+    "beyond-notch": {
+      "text": "ノッチは近すぎます。{duration}、遠くを見ましょう",
+      "short": "ノッチのはるか向こう…"
+    },
+    "slow-breaths": {
+      "text": "目を閉じて、ふーっと。{duration}、どこにも行かなくて大丈夫",
+      "short": "目を閉じて、ゆっくり呼吸…"
+    },
+    "far-color": {
+      "text": "色をひとつ決めて、できるだけ遠くで見つけましょう",
+      "short": "遠くで色さがし中…"
+    },
+    "mountain": {
+      "text": "目を閉じて、山の上からの景色を{duration}思い浮かべましょう",
+      "short": "目を閉じて、心は山頂…"
+    },
+    "focus-holiday": {
+      "text": "視線に{duration}の休暇を。行き先は、どこか遠くです",
+      "short": "視線は遠くで休暇中…"
+    },
+    "owl": {
+      "text": "{duration}だけフクロウです。静かに、動かず、遠くを見つめて",
+      "short": "フクロウの落ち着き…"
+    },
+    "long-distance": {
+      "text": "視線の長距離通話を{duration}。遠くを見ても無料です",
+      "short": "遠くとつながっています…"
+    },
+    "walk": {
+      "text": "立ち上がって、{duration}歩きましょう",
+      "short": "てくてく…"
+    },
+    "neck": {
+      "text": "立ち上がって、首をやさしく、すーっと長く",
+      "short": "すーっと、のびやかに…"
+    },
+    "roll-shoulders": {
+      "text": "立ち上がって、肩をゆっくり、ゆるゆる回しましょう",
+      "short": "肩をぐるぐる…"
+    },
+    "refill": {
+      "text": "グラスが、蛇口までお出かけしたいそうです",
+      "short": "お水をおかわり中…"
+    },
+    "arms-up": {
+      "text": "立ち上がって、天井に向かって{duration}伸びましょう",
+      "short": "ぐーっと上へ…"
+    },
+    "fresh-air": {
+      "text": "外の空気が待っています。{duration}、あいさつしに行きませんか",
+      "short": "いい空気を満喫中…"
+    },
+    "legs": {
+      "text": "立ち上がって、脚をぶらぶら振りましょう",
+      "short": "脚をぶらぶら…"
+    },
+    "chair-alone": {
+      "text": "椅子を{duration}ひとりにしてあげましょう。そういう時もあります",
+      "short": "椅子は休憩中…"
+    },
+    "slow-lap": {
+      "text": "部屋をゆっくり1周しましょう。遅いほうが勝ちです",
+      "short": "史上最遅の1周…"
+    },
+    "other-rooms": {
+      "text": "ほかの部屋の様子も見に行ってあげましょう",
+      "short": "お部屋を訪問中…"
+    },
+    "kettle": {
+      "text": "立ち上がって、やかんの話し相手になりませんか",
+      "short": "やかんと一緒…"
+    },
+    "one-song": {
+      "text": "立ち上がって1曲どうぞ。振り付けは自由です",
+      "short": "振り付けはおまかせ…"
+    },
+    "hallway": {
+      "text": "廊下と打ち合わせが入っています。所要時間は{duration}です",
+      "short": "廊下と打ち合わせ中…"
+    },
+    "stray-thing": {
+      "text": "迷子の小物をひとつ、おうちまで歩いて送りましょう",
+      "short": "おうちへ送り届け中…"
+    },
+    "window-stroll": {
+      "text": "窓まで歩いて、外の最新情報をチェックしましょう",
+      "short": "外の様子を確認中…"
+    },
+    "palm-tree": {
+      "text": "立ち上がって、ヤシの木みたいに{duration}ゆらゆら",
+      "short": "ゆらゆら…"
+    },
+    "penguin": {
+      "text": "ペンギン歩きでどこかへ。だれにも言いません",
+      "short": "よちよち…"
+    },
+    "steps": {
+      "text": "{duration}で何歩歩けるでしょう？調べに行きませんか",
+      "short": "歩数をカウント中…"
+    },
+    "cat-stretch": {
+      "text": "猫は起き上がるたびに伸びをします。立って、まねしてみませんか",
+      "short": "猫みたいに、のびー…"
+    },
+    "pack-nothing": {
+      "text": "荷物はいりません。机を離れて{duration}の旅へ",
+      "short": "机を離れて旅行中…"
+    },
+    "warm-hands": {
+      "text": "洗面所まで行って、手をお湯で温めませんか",
+      "short": "お湯で、手がぽかぽか…"
+    },
+    "heel-raises": {
+      "text": "すっと立って、かかとをゆっくり何回か上げましょう",
+      "short": "つま先で、すっと…"
+    },
+    "new-spot": {
+      "text": "今日まだ立っていない場所に、立ってみませんか",
+      "short": "新しい場所に立っています…"
+    },
+    "hold-the-fort": {
+      "text": "お城の守りはノッチにおまかせ。{duration}歩きましょう",
+      "short": "ノッチが留守番中…"
+    },
+    "lift-off": {
+      "text": "椅子から打ち上げです。着陸は{duration}後の予定です",
+      "short": "軌道上です、まもなく帰還…"
+    },
+    "mirror-wave": {
+      "text": "鏡まで歩いて、そこにいるすてきな人に手を振りましょう",
+      "short": "向こうも手を振っています…"
+    },
+    "blink": {
+      "text": "眠たい猫みたいに、ゆっくり10回まばたきしましょう"
+    },
+    "full-blink": {
+      "text": "最後にしっかりまばたきしたのは、いつでしょう？"
+    },
+    "butterfly": {
+      "text": "ちょうちょみたいに、ふわっとまばたき"
+    },
+    "free-blinks": {
+      "text": "まばたきは無料です。いくつかどうぞ"
+    },
+    "cursor-blink": {
+      "text": "カーソルは一日中パチパチ。一緒にまばたきしませんか"
+    },
+    "water": {
+      "text": "お水をひとくち、いい頃合いです"
+    },
+    "water-reach": {
+      "text": "お水は手の届くところにありますか？"
+    },
+    "empty-glass": {
+      "text": "グラスが空ですか？すぐ解決できます"
+    },
+    "warm-drink": {
+      "text": "さっきいれた飲みもの、覚えていますか？"
+    },
+    "shoulders": {
+      "text": "肩をすとんと。耳から離してあげましょう"
+    },
+    "backpack": {
+      "text": "見えないリュック、そろそろ下ろしませんか"
+    },
+    "jaw": {
+      "text": "あごの力をふっと抜いて。そう、その調子です"
+    },
+    "tongue": {
+      "text": "舌も休ませましょう。変な感じですが、いいものです"
+    },
+    "forehead": {
+      "text": "おでこの力を抜いて、シーツみたいになめらかに"
+    },
+    "face": {
+      "text": "顔の集中は、ちょっとお休みしても大丈夫です"
+    },
+    "open-hands": {
+      "text": "手をパーっと開いて、ふにゃっとゆるめましょう"
+    },
+    "wrists": {
+      "text": "両手をひざの上で、少しお昼寝させましょう"
+    },
+    "mouse-grip": {
+      "text": "マウスは本物のネズミだと思って、そっと持ちましょう"
+    },
+    "piano": {
+      "text": "指をぱらぱら。音の出ないピアノでも立派な演奏です"
+    },
+    "sit-back": {
+      "text": "背もたれの出番です。よりかかりましょう"
+    },
+    "feet": {
+      "text": "両足をぺたっと床につけましょう"
+    },
+    "pretzel": {
+      "text": "足がプレッツェルになっていませんか？ほどきましょう"
+    },
+    "string": {
+      "text": "頭のてっぺんを、糸でふわっと引かれているつもりで"
+    },
+    "turtle": {
+      "text": "首が画面のほうへ出ていませんか？そーっと戻しましょう"
+    },
+    "shrimp": {
+      "text": "エビみたいに丸まっていませんか？少し伸びましょう"
+    },
+    "shift": {
+      "text": "いちばんいい姿勢は「次の姿勢」。少し動きましょう"
+    },
+    "elbows": {
+      "text": "ひじをだらんと。くまのぬいぐるみが先生です"
+    },
+    "keyboard-near": {
+      "text": "キーボードを近くに寄せると、腕がらくになります"
+    },
+    "breaths": {
+      "text": "深呼吸を3回しましょう"
+    },
+    "long-exhale": {
+      "text": "吸うより少しだけ長く、息を吐きましょう"
+    },
+    "email-breath": {
+      "text": "メールを見て息が止まっていませんか？ふーっとどうぞ"
+    },
+    "sigh": {
+      "text": "ここでは、長めのため息も大歓迎です"
+    },
+    "soup": {
+      "text": "スープを冷ますみたいに、ふーっと息を吐きましょう"
+    },
+    "nose": {
+      "text": "鼻から吸って、急がずに吐きましょう"
+    },
+    "arms-length": {
+      "text": "画面まで、腕1本ぶん離れていますか？"
+    },
+    "eye-level": {
+      "text": "画面の上の端は、目の高さにありますか？"
+    },
+    "books": {
+      "text": "画面が低めですか？分厚い本は、いい台になります"
+    },
+    "straight-ahead": {
+      "text": "画面は真正面にありますか？"
+    },
+    "brightness": {
+      "text": "画面が部屋より明るくなっていませんか？"
+    },
+    "dim": {
+      "text": "画面が照明みたいにまぶしければ、少し暗くしましょう"
+    },
+    "reflection": {
+      "text": "画面に自分が映っていますか？少し傾けましょう"
+    },
+    "glare": {
+      "text": "画面に光が反射していますか？向きを変えてみましょう"
+    },
+    "text-size": {
+      "text": "目を細めていませんか？文字を大きくしましょう"
+    },
+    "big-text": {
+      "text": "大きい文字は反則ではありません。Cmdと+をどうぞ"
+    },
+    "smudge": {
+      "text": "その汚れはデザインではありません。ひと拭きどうぞ"
+    },
+    "lamp-side": {
+      "text": "ライトは画面のうしろより、横に置いてみませんか"
+    },
+    "tidy-one": {
+      "text": "小さなものをひとつだけ片づけましょう。ひとつだけ"
+    },
+    "nicely-rested": {
+      "text": "いい休憩でした"
+    },
+    "welcome-back": {
+      "text": "おかえりなさい"
+    },
+    "fresh-eyes": {
+      "text": "すっきりした目、こんにちは"
+    },
+    "that-counts": {
+      "text": "ちゃんと休憩です"
+    },
+    "look-at-you": {
+      "text": "休み上手ですね"
+    },
+    "lovely-nothing": {
+      "text": "すてきな「何もしない」でした"
+    },
+    "new-ish": {
+      "text": "ほぼ新品です"
+    },
+    "thanks": {
+      "text": "目から「ありがとう」です"
+    },
+    "landing": {
+      "text": "おみごとな着陸です"
+    },
+    "boomerang": {
+      "text": "ちゃんと戻ってきました"
+    },
+    "worth-it": {
+      "text": "止まってよかったですね"
+    },
+    "in-focus": {
+      "text": "ピント、合いました"
+    },
+    "work-waited": {
+      "text": "ほら、仕事は待っていました"
+    },
+    "quietly-excellent": {
+      "text": "静かに、金メダル級です"
+    },
+    "looks-good": {
+      "text": "休む姿もすてきです"
+    },
+    "ten": {
+      "text": "10点満点です"
+    },
+    "well-spent": {
+      "text": "いい時間の使い方でした"
+    },
+    "topped-up": {
+      "text": "充電完了です"
+    },
+    "textbook": {
+      "text": "お手本のような休憩です"
+    },
+    "tiny-break": {
+      "text": "小さな休憩、大成功です"
+    },
+    "slow-clap": {
+      "text": "ゆっくり、やさしい拍手を"
+    }
+  }
+}

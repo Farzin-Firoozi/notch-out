@@ -1,0 +1,548 @@
+{
+  "ui": {
+    "{minutes}m": "{minutes} 分",
+    "Add": "添加",
+    "Paused, resumes in {time}": "已暂停，还剩 {time}",
+    "Time for a break": "该歇会儿啦",
+    "On a break": "休息中",
+    "Small break": "短休息",
+    "Long break": "长休息",
+    "Version {version} is available": "新版本 {version} 来了",
+    "Start": "开始",
+    "Snooze 5 min": "5 分钟后提醒",
+    "15 min": "15 分钟后",
+    "Snooze 15 minutes": "15 分钟后提醒",
+    "Skip": "跳过",
+    "End Early": "提前结束",
+    "Resume": "继续",
+    "Show a Tip": "来条小提示",
+    "Pause": "暂停",
+    "30 min": "30 分钟",
+    "Pause for 30 minutes": "暂停 30 分钟",
+    "1 hour": "1 小时",
+    "Pause for 1 hour": "暂停 1 小时",
+    "Tomorrow": "到明天",
+    "Pause until tomorrow": "暂停到明天",
+    "{taken} taken, {skipped} skipped": "休息 {taken} 次，跳过 {skipped} 次",
+    "Breaks today": "今天的休息",
+    "Due": "该歇了",
+    "Waiting for a good moment": "在等一个合适的时机",
+    "Back": "返回",
+    "Settings": "设置",
+    "Quit Notch Out": "退出 Notch Out",
+    "Snooze": "稍后提醒",
+    "Snooze 5 minutes. Right-click for more.": "5 分钟后提醒。右键点按可查看更多选项。",
+    "Snooze 15 Minutes": "15 分钟后提醒",
+    "Skip This One": "跳过这次",
+    "Enjoying Notch Out?": "喜欢 Notch Out 吗？",
+    "Star on GitHub": "去 GitHub 点个星标",
+    "No Thanks": "不用啦",
+    "{seconds}s": "{seconds} 秒",
+    "Look out for your eyes, with Notch Out.": "眼睛歇一歇，Notch Out 帮你记着。",
+    "Version {version}": "版本 {version}",
+    "Check for updates automatically": "自动检查更新",
+    "Asks GitHub once a week. Sends nothing about you or your breaks.": "每周问一次 GitHub，不会发送任何关于你或休息记录的信息。",
+    "Checking…": "正在检查…",
+    "You have the latest version.": "已经是最新版本。",
+    "Could not check for updates.": "无法检查更新。",
+    "Check for Updates": "检查更新",
+    "Check Again": "再次检查",
+    "General": "通用",
+    "Breaks": "休息",
+    "Smart Pause": "智能暂停",
+    "Stats": "统计",
+    "About": "关于",
+    "Launch at login": "登录时打开",
+    "macOS needs your approval": "macOS 需要你的许可",
+    "Open Login Items…": "打开登录项…",
+    "Language": "语言",
+    "Same as the Mac": "与 Mac 一致",
+    "Show on": "显示在",
+    "Built-in display": "内建显示器",
+    "Main display": "主显示器",
+    "All displays": "所有显示器",
+    "Show minutes left in the menu bar": "在菜单栏显示剩余分钟数",
+    "Sounds": "声音",
+    "Sounds stay off during calls and in full screen.": "通话和全屏时不会发出声音。",
+    "Glow around the notch": "刘海光晕",
+    "Strength": "强度",
+    "Off": "关闭",
+    "Size": "大小",
+    "Color": "颜色",
+    "Restore Default Glow": "恢复默认光晕",
+    "{percent}%": "{percent}%",
+    "Small break, for your eyes": "短休息，让眼睛歇歇",
+    "Every": "每隔",
+    "Lasts": "时长",
+    "Long break, to move around": "长休息，起来动一动",
+    "Show tips between breaks": "在两次休息之间显示小提示",
+    "Restart the small break timer after": "离开多久后，短休息重新计时",
+    "Restart the long break timer after": "离开多久后，长休息重新计时",
+    "Time away from the Mac": "离开 Mac 的时间",
+    "Being away already counts as a rest.": "离开一会儿，本身就算休息。",
+    "Restore Defaults": "恢复默认设置",
+    "{minutes} min": "{minutes} 分钟",
+    "{seconds} sec": "{seconds} 秒",
+    "While I'm typing": "我在打字时",
+    "In full screen": "全屏时",
+    "While the microphone is in use": "麦克风使用中",
+    "While a meeting app is in front": "会议 App 在最前面时",
+    "Hold a break back": "这些时候，先别提醒",
+    "Notch Out only checks whether the microphone is on. It never listens.": "Notch Out 只看麦克风有没有打开，从不偷听。",
+    "Meeting apps": "会议 App",
+    "Remove": "移除",
+    "Add App…": "添加 App…",
+    "Count videos and calls as screen time": "看视频和通话也算用屏时间",
+    "Otherwise time without keyboard or mouse input counts as rest.": "关闭后，没有键盘或鼠标操作的时间都算休息。",
+    "Don't hold back": "照常提醒",
+    "Up to 10 minutes": "最多等 10 分钟",
+    "As long as it lasts": "一直等到结束",
+    "Day": "日期",
+    "Taken": "已休息",
+    "Snoozed": "稍后",
+    "Skipped": "跳过",
+    "Ignored": "未理会",
+    "Active": "用屏时间",
+    "Only stored on this Mac.": "仅存储在这台 Mac 上。",
+    "{hours}h": "{hours} 小时",
+    "Copied, Paste in Terminal": "已拷贝，去终端粘贴吧",
+    "Copy Homebrew Command": "拷贝 Homebrew 命令",
+    "Download": "下载",
+    "White": "白色",
+    "Blue": "蓝色",
+    "Purple": "紫色",
+    "Pink": "粉色",
+    "Orange": "橙色",
+    "Green": "绿色"
+  },
+  "tips": {
+    "look-far": {
+      "text": "看看大约 6 米外的东西，{duration}就好",
+      "short": "往远处看…"
+    },
+    "six-metres": {
+      "text": "在大约 6 米外选个目标，温柔地盯它 {duration}",
+      "short": "温柔地看着远处…"
+    },
+    "look-window": {
+      "text": "找最近的窗，看最远的景，{duration}",
+      "short": "欣赏远景中…"
+    },
+    "close-eyes": {
+      "text": "闭眼 {duration}，光标会乖乖等你",
+      "short": "闭着眼睛…"
+    },
+    "palm-eyes": {
+      "text": "闭上眼，用手心轻轻罩住，{duration}",
+      "short": "手心罩着，眼睛闭着…"
+    },
+    "look-around": {
+      "text": "带眼睛去房间另一头散个步，{duration}",
+      "short": "目光在远处散步…"
+    },
+    "look-corner": {
+      "text": "找到最远的那个角落，让目光歇 {duration}",
+      "short": "目光停在远处角落…"
+    },
+    "horizon": {
+      "text": "你的眼睛来电：想看看地平线",
+      "short": "眺望地平线…"
+    },
+    "screensaver": {
+      "text": "眼皮是免费的屏保，试用 {duration}吧",
+      "short": "眼皮屏保运行中…"
+    },
+    "daydream": {
+      "text": "望着远处发呆 {duration}，理直气壮的那种",
+      "short": "正式发呆中…"
+    },
+    "soft-blur": {
+      "text": "让眼前的一切糊一会儿，{duration}",
+      "short": "糊糊的，软软的…"
+    },
+    "farthest-thing": {
+      "text": "从你这儿望出去，最远能看到什么？",
+      "short": "能看多远看多远…"
+    },
+    "far-wall": {
+      "text": "远处那面墙等你很久了，看它 {duration}吧",
+      "short": "真是一面好墙…"
+    },
+    "curtains": {
+      "text": "落幕啦，闭上眼睛 {duration}",
+      "short": "幕布已落下…"
+    },
+    "no-pixels": {
+      "text": "在远处找个没有像素的东西，看 {duration}",
+      "short": "远处，零像素…"
+    },
+    "zoom-out": {
+      "text": "用老办法缩小地图：抬头望远 {duration}",
+      "short": "视野已拉远…"
+    },
+    "lighthouse": {
+      "text": "假装你在守灯塔，往远处望 {duration}",
+      "short": "海上风平浪静…"
+    },
+    "sleep-mode": {
+      "text": "Mac 会睡眠，你也可以：闭眼 {duration}",
+      "short": "睡眠模式，闭眼中…"
+    },
+    "nothing-much": {
+      "text": "望着远处放空 {duration}，什么都不用看清",
+      "short": "放空中…"
+    },
+    "new-detail": {
+      "text": "在远处找一个你从没留意过的小细节",
+      "short": "继续往远处看…"
+    },
+    "behind-screen": {
+      "text": "屏幕后面还有一整个房间呢，往远处看看",
+      "short": "目光越过屏幕…"
+    },
+    "quiet-dark": {
+      "text": "闭上眼，享受 {duration}安静的黑",
+      "short": "安静，黑黑的…"
+    },
+    "just-listen": {
+      "text": "闭上眼睛，只用耳朵待 {duration}",
+      "short": "眼睛休息，耳朵值班…"
+    },
+    "beyond-notch": {
+      "text": "刘海离你太近啦，往远处看 {duration}",
+      "short": "目光远离刘海…"
+    },
+    "slow-breaths": {
+      "text": "合上眼，慢慢呼气，这 {duration}哪儿也不用去",
+      "short": "闭着眼，慢慢呼吸…"
+    },
+    "far-color": {
+      "text": "选一种颜色，用目光在最远处找到它",
+      "short": "在远处找颜色…"
+    },
+    "mountain": {
+      "text": "闭上眼，想象自己在山顶看风景，{duration}",
+      "short": "闭着眼，人在山顶…"
+    },
+    "focus-holiday": {
+      "text": "给目光放 {duration}的假，让它去远方",
+      "short": "目光度假中，在远方…"
+    },
+    "owl": {
+      "text": "当 {duration}猫头鹰：淡定，不动，凝望远方",
+      "short": "像猫头鹰一样淡定…"
+    },
+    "long-distance": {
+      "text": "给远方打个“长途眼神”，{duration}，不收话费",
+      "short": "长途眼神接通中…"
+    },
+    "walk": {
+      "text": "站起来，走 {duration}",
+      "short": "走一走…"
+    },
+    "neck": {
+      "text": "站起来，让脖子轻轻地长高一点",
+      "short": "慢慢长高中…"
+    },
+    "roll-shoulders": {
+      "text": "站起来转转肩膀，慢慢的，松松的",
+      "short": "转转肩膀…"
+    },
+    "refill": {
+      "text": "你的杯子想去水龙头那儿逛逛",
+      "short": "接水中…"
+    },
+    "arms-up": {
+      "text": "站起来，伸手去够天花板，{duration}",
+      "short": "往上够一够…"
+    },
+    "fresh-air": {
+      "text": "新鲜空气就在外面，去打个招呼，{duration}",
+      "short": "呼吸新鲜空气…"
+    },
+    "legs": {
+      "text": "站起来，抖抖腿，这回没人说你",
+      "short": "抖抖腿…"
+    },
+    "chair-alone": {
+      "text": "让椅子独处 {duration}吧，它需要空间",
+      "short": "椅子休息中…"
+    },
+    "slow-lap": {
+      "text": "在屋里慢慢走一圈，最后到的算赢",
+      "short": "史上最慢的一圈…"
+    },
+    "other-rooms": {
+      "text": "去看看别的房间最近过得怎么样",
+      "short": "走访其他房间…"
+    },
+    "kettle": {
+      "text": "起来吧，水壶想找个人陪陪",
+      "short": "陪水壶待一会儿…"
+    },
+    "one-song": {
+      "text": "站起来，跳完一首歌，动作随意",
+      "short": "自由发挥中…"
+    },
+    "hallway": {
+      "text": "你和走廊有个会，时长 {duration}，请走着参加",
+      "short": "和走廊开会中…"
+    },
+    "stray-thing": {
+      "text": "捡一件流浪的小东西，走过去送它回家",
+      "short": "护送回家中…"
+    },
+    "window-stroll": {
+      "text": "溜达到窗边，看看外面有什么新鲜事",
+      "short": "看看外面的新鲜事…"
+    },
+    "palm-tree": {
+      "text": "站起来，像棕榈树一样摇 {duration}",
+      "short": "轻轻摇摆…"
+    },
+    "penguin": {
+      "text": "学企鹅摇摇摆摆走一段，不会有人知道的",
+      "short": "摇摇摆摆…"
+    },
+    "steps": {
+      "text": "{duration}能走多少步？去数数看",
+      "short": "数步子中…"
+    },
+    "cat-stretch": {
+      "text": "猫每次起身都要伸个懒腰，轮到你了",
+      "short": "像猫一样伸懒腰…"
+    },
+    "pack-nothing": {
+      "text": "什么都不用带，离开书桌旅行 {duration}",
+      "short": "离开书桌旅行中…"
+    },
+    "warm-hands": {
+      "text": "去洗手池那儿，用温水冲冲手",
+      "short": "温温的水，暖暖的手…"
+    },
+    "heel-raises": {
+      "text": "站直，慢慢踮几次脚尖，优雅一点点就行",
+      "short": "踮起脚尖…"
+    },
+    "new-spot": {
+      "text": "去一个今天还没站过的地方站站",
+      "short": "新地点打卡中…"
+    },
+    "hold-the-fort": {
+      "text": "城堡交给刘海守着，你去走 {duration}",
+      "short": "刘海守城中…"
+    },
+    "lift-off": {
+      "text": "从椅子上发射升空，{duration}后再着陆",
+      "short": "在轨运行，马上返航…"
+    },
+    "mirror-wave": {
+      "text": "走到镜子前，跟里面那位可爱的人挥挥手",
+      "short": "对方也在挥手…"
+    },
+    "blink": {
+      "text": "像犯困的猫一样，慢慢眨眼十次"
+    },
+    "full-blink": {
+      "text": "上一次完完整整地眨眼，是什么时候？"
+    },
+    "butterfly": {
+      "text": "轻轻眨眼，像蝴蝶扇翅膀"
+    },
+    "free-blinks": {
+      "text": "眨眼不要钱，多来几下"
+    },
+    "cursor-blink": {
+      "text": "光标眨了一整天，你也眨眨吧"
+    },
+    "water": {
+      "text": "这会儿喝口水，应该挺舒服"
+    },
+    "water-reach": {
+      "text": "你的水，伸手够得着吗？"
+    },
+    "empty-glass": {
+      "text": "杯子空了？这个好办"
+    },
+    "warm-drink": {
+      "text": "还记得你之前泡的那杯喝的吗？"
+    },
+    "shoulders": {
+      "text": "肩膀放下来，离耳朵远一点"
+    },
+    "backpack": {
+      "text": "把那个看不见的背包放下吧"
+    },
+    "jaw": {
+      "text": "牙关松一松，对，就是这样"
+    },
+    "tongue": {
+      "text": "舌头也歇一歇，有点怪，但挺舒服"
+    },
+    "forehead": {
+      "text": "把额头抚平，像铺床单那样"
+    },
+    "face": {
+      "text": "脸也可以先不那么专注"
+    },
+    "open-hands": {
+      "text": "五指张开，再软软地松开"
+    },
+    "wrists": {
+      "text": "让双手在腿上打个小盹"
+    },
+    "mouse-grip": {
+      "text": "把鼠标当成真的小老鼠，轻轻握"
+    },
+    "piano": {
+      "text": "动动手指，弹无声钢琴也算"
+    },
+    "sit-back": {
+      "text": "往后靠靠，椅背就是干这个的"
+    },
+    "feet": {
+      "text": "两只脚都平平地踩在地上吧"
+    },
+    "pretzel": {
+      "text": "腿拧成麻花了？松开吧"
+    },
+    "string": {
+      "text": "想象有根线，轻轻提着你的头顶"
+    },
+    "turtle": {
+      "text": "脖子又往屏幕那边伸了？慢慢缩回来"
+    },
+    "shrimp": {
+      "text": "坐成虾米了？舒展一下"
+    },
+    "shift": {
+      "text": "最好的坐姿是下一个，换换吧"
+    },
+    "elbows": {
+      "text": "让胳膊肘沉沉地垂着，像玩具熊那样"
+    },
+    "keyboard-near": {
+      "text": "把键盘拉近点，胳膊就能放松了"
+    },
+    "breaths": {
+      "text": "来 3 次深呼吸"
+    },
+    "long-exhale": {
+      "text": "呼气比吸气再长一点点"
+    },
+    "email-breath": {
+      "text": "看邮件看得憋住气了？呼出来吧"
+    },
+    "sigh": {
+      "text": "这里允许长长地叹口气"
+    },
+    "soup": {
+      "text": "慢慢呼气，像在吹凉一碗热汤"
+    },
+    "nose": {
+      "text": "鼻子吸气，再不慌不忙地呼出来"
+    },
+    "arms-length": {
+      "text": "屏幕离你有一臂远吗？"
+    },
+    "eye-level": {
+      "text": "屏幕上沿和眼睛一样高吗？"
+    },
+    "books": {
+      "text": "屏幕太低？厚书垫一垫，知识就是高度"
+    },
+    "straight-ahead": {
+      "text": "屏幕在你的正前方吗？"
+    },
+    "brightness": {
+      "text": "屏幕是不是比房间还亮？"
+    },
+    "dim": {
+      "text": "屏幕亮得像盏灯？调暗一点吧"
+    },
+    "reflection": {
+      "text": "在屏幕里看见自己了？把它斜一点"
+    },
+    "glare": {
+      "text": "屏幕反光？转个方向，避开光线"
+    },
+    "text-size": {
+      "text": "眯着眼看呢？把字调大点"
+    },
+    "big-text": {
+      "text": "字大不算作弊，试试 Cmd 和 +"
+    },
+    "smudge": {
+      "text": "那块污渍不是设计的一部分，擦擦吧"
+    },
+    "lamp-side": {
+      "text": "台灯放屏幕旁边试试，别放后面"
+    },
+    "tidy-one": {
+      "text": "收拾一样小东西，就一样"
+    },
+    "nicely-rested": {
+      "text": "歇得漂亮"
+    },
+    "welcome-back": {
+      "text": "欢迎回来"
+    },
+    "fresh-eyes": {
+      "text": "眼睛重新上线"
+    },
+    "that-counts": {
+      "text": "这就算数"
+    },
+    "look-at-you": {
+      "text": "瞧你，多会休息"
+    },
+    "lovely-nothing": {
+      "text": "这会儿呆发得真好"
+    },
+    "new-ish": {
+      "text": "约等于全新"
+    },
+    "thanks": {
+      "text": "眼睛给你写了感谢信"
+    },
+    "landing": {
+      "text": "平稳着陆"
+    },
+    "boomerang": {
+      "text": "转一圈，又回来啦"
+    },
+    "worth-it": {
+      "text": "这一停，值了"
+    },
+    "in-focus": {
+      "text": "重新对上焦了"
+    },
+    "work-waited": {
+      "text": "你看，工作没跑"
+    },
+    "quietly-excellent": {
+      "text": "低调，但优秀"
+    },
+    "looks-good": {
+      "text": "你休息的样子真好看"
+    },
+    "ten": {
+      "text": "满分十分，你拿十分"
+    },
+    "well-spent": {
+      "text": "这会儿歇得真划算"
+    },
+    "topped-up": {
+      "text": "电量已充满"
+    },
+    "textbook": {
+      "text": "教科书级别的休息"
+    },
+    "tiny-break": {
+      "text": "小小一歇，刚刚好"
+    },
+    "slow-clap": {
+      "text": "为你轻轻鼓掌"
+    }
+  }
+}

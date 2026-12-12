@@ -38,6 +38,8 @@ public struct Preferences: Equatable, Sendable {
     public var sound = true
     public var glow = Glow()
     public var checksForUpdates = true
+    /// `nil` follows the Mac.
+    public var language: Language?
 
     public init() {}
 
@@ -72,6 +74,7 @@ public struct Preferences: Equatable, Sendable {
         choice("holdMicrophone", &microphone)
         choice("holdMeetingApp", &meetingApp)
         choice("display", &display)
+        language = defaults.string(forKey: "language").flatMap(Language.init)
         if let stored = defaults.stringArray(forKey: "meetingApps") { meetingApps = stored }
     }
 
@@ -86,6 +89,7 @@ public struct Preferences: Equatable, Sendable {
             "holdMicrophone": microphone.rawValue, "holdMeetingApp": meetingApp.rawValue,
             "glowStrength": glow.strength, "glowSize": glow.size, "glowColor": glow.color.rawValue,
             "display": display.rawValue, "meetingApps": meetingApps, "checksForUpdates": checksForUpdates,
+            "language": language?.rawValue ?? "",
         ]
         for (key, value) in values { defaults.set(value, forKey: key) }
     }

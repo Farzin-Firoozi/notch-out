@@ -8,9 +8,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var updates: UpdateChecker?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let tips: TipsProvider
+        let tips: [Tip]
         do {
-            tips = TipsProvider(tips: try TipsProvider.bundledTips())
+            tips = try TipsProvider.bundledTips()
         } catch {
             fatalError("The bundled tips are missing or broken: \(error)")
         }

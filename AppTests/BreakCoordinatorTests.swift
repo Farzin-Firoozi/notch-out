@@ -21,10 +21,11 @@ import Testing
     private func makeCoordinator(_ change: (inout Preferences) -> Void = { _ in }) throws -> BreakCoordinator {
         let settings = AppSettings(defaults: defaults)
         settings.values.microTips = false
+        settings.values.language = .english
         change(&settings.values)
         let coordinator = BreakCoordinator(
             settings: settings, stats: StatsRecorder(file: statsFile),
-            tips: TipsProvider(tips: try TipsProvider.bundledTips()),
+            tips: try TipsProvider.bundledTips(),
             // No displays, so the tests put nothing on the screen.
             notch: NotchController(displays: { [] }, reduceMotion: { true }),
             system: .init(
@@ -116,12 +117,12 @@ import Testing
     @Test func bothTimersAreShown() throws {
         let coordinator = try makeCoordinator()
         run(coordinator, 15)
-        #expect(coordinator.status.title == nil)
+        #expect(coordinator.status.mode == .working)
         #expect(coordinator.status.small == .init(text: "00:45", fraction: 0.25, isDue: false))
         #expect(coordinator.status.long.text == "59:45")
-        #expect(coordinator.icon.minutesLeft == nil)
+        #expect(coordinator.icon.timeLeft == nil)
         coordinator.settings.values.showsTimeInMenuBar = true
-        #expect(coordinator.icon.minutesLeft == 1)
+        #expect(coordinator.icon.timeLeft == "1m")
     }
 
     private func takeBreaks(_ coordinator: BreakCoordinator, _ count: Int) {
@@ -181,6 +182,19 @@ import Testing
         #expect(opened == [BreakCoordinator.gitHubPage])
         takeBreaks(coordinator, 12)
         #expect(coordinator.shown == nil)
+    }
+
+    @Test func changingTheLanguageWorksAtOnce() throws {
+        let coordinator = try makeCoordinator { $0.showsTimeInMenuBar = true }
+        #expect(coordinator.icon.timeLeft == "1m")
+        coordinator.settings.values.language = .persian
+        #expect(coordinator.status.small.text.contains("۰"))
+        coordinator.showTip()
+        guard case .tip(_, let message) = coordinator.shown else { Issue.record("no tip"); return }
+        #expect(try !TipsProvider.bundledTips().contains { $0.text == message })
+        #expect(AppSettings(defaults: defaults).strings.language == .persian)
+        coordinator.settings.values.language = nil
+        #expect(AppSettings(defaults: defaults).values.language == nil)
     }
 
     @Test func breaksAreCountedAndSurviveARestart() throws {

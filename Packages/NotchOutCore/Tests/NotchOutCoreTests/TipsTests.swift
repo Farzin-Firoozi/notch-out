@@ -12,7 +12,7 @@ import Testing
         }
         for tip in tips {
             // The notch is one line, so messages have to stay short.
-            #expect(tip.message(duration: 90).count <= 60, "\(tip.id)")
+            #expect(tip.message(duration: "1 min 30s").count <= 60, "\(tip.id)")
             #expect((tip.short == nil) == (tip.type == .micro || tip.type == .done), "\(tip.id)")
             #expect((tip.short ?? "").count <= 28, "\(tip.id)")
             if tip.type == .done { #expect(tip.text.count <= 24, "\(tip.id)") }
@@ -41,6 +41,6 @@ import Testing
     @Test(arguments: [(20, "20s"), (60, "1 min"), (120, "2 min"), (90, "1 min 30s")])
     func messageUsesTheConfiguredDuration(seconds: Int, expected: String) {
         let tip = Tip(id: "a", type: .eye, emoji: "", text: "Rest for {duration}")
-        #expect(tip.message(duration: TimeInterval(seconds)) == "Rest for \(expected)")
+        #expect(tip.message(duration: Strings(.english).duration(TimeInterval(seconds))) == "Rest for \(expected)")
     }
 }

@@ -29,6 +29,8 @@ A tiny native macOS menu bar app that nudges you to rest your eyes, right from t
 - 🖤 **Notch menu:** click the eye in the menu bar and the notch opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
 - 🎨 **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
 
+🌍 **10 languages:** English, Español, Português (Brasil), Türkçe, Русский, فارسی, العربية, हिन्दी, 简体中文 and 日本語. It follows your Mac, or pick one under Settings → General.
+
 🔒 It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
 
 🤝 It works alongside other notch apps: it shows one line just below the notch for a few seconds, then it is gone.
@@ -55,6 +57,8 @@ Notch Out is signed ad hoc and **not notarized** by Apple, because that needs a 
 - "In a call" means the default microphone is in use or a listed meeting app is in front.
 
 💬 Tips and messages live in [`Tips.json`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Tips.json). Sounds live in [`App/Resources/Sounds`](App/Resources/Sounds).
+
+🌍 Does a line sound off in your language? Each one is a single file in [`Languages`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Languages), and fixes are welcome. Rewrite rather than translate, keep the `{placeholders}`, and run `make test`, which checks that everything is there and fits the notch. Persian and Arabic use [Vazirmatn](https://github.com/rastikerdar/vazirmatn) ([OFL](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Fonts/Vazirmatn-OFL.txt)).
 
 ## 🛠️ Build
 

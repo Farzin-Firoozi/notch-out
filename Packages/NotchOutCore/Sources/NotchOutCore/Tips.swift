@@ -23,15 +23,7 @@ public struct Tip: Codable, Equatable, Identifiable, Sendable {
         self.short = short
     }
 
-    public func message(duration: TimeInterval) -> String {
-        text.replacingOccurrences(of: "{duration}", with: Self.format(duration))
-    }
-
-    static func format(_ duration: TimeInterval) -> String {
-        let seconds = Int(duration.rounded())
-        if seconds < 60 { return "\(seconds)s" }
-        return seconds % 60 == 0 ? "\(seconds / 60) min" : "\(seconds / 60) min \(seconds % 60)s"
-    }
+    public func message(duration: String) -> String { text.replacingOccurrences(of: "{duration}", with: duration) }
 }
 
 /// Hands out tips in random order. Every tip of a type is used before any repeats, and the same
@@ -47,7 +39,7 @@ public struct TipsProvider {
         self.rng = rng
     }
 
-    /// The tips shipped with the app.
+    /// The tips shipped with the app, in English.
     public static func bundledTips() throws -> [Tip] {
         guard let url = Bundle.module.url(forResource: "Tips", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)

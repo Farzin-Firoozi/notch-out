@@ -37,6 +37,6 @@ final class StatusItemController: NSObject {
     private func update(_ icon: BreakCoordinator.Icon) {
         let symbol = icon.isPaused ? "eye.slash" : "eye"
         item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Notch Out")
-        item.button?.title = icon.minutesLeft.map { " \($0)m" } ?? ""
+        item.button?.title = icon.timeLeft.map { " " + $0 } ?? ""
     }
 }

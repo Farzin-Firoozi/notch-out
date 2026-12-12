@@ -5,35 +5,36 @@ import SwiftUI
 struct SmartPauseSettings: View {
     @Binding var values: Preferences
     let chooseApp: () -> Void
+    @Environment(\.strings) private var t
 
     var body: some View {
         Form {
             Section {
-                policy("While I'm typing", $values.typing)
-                policy("In full screen", $values.fullscreen)
-                policy("While the microphone is in use", $values.microphone)
-                policy("While a meeting app is in front", $values.meetingApp)
+                policy(t("While I'm typing"), $values.typing)
+                policy(t("In full screen"), $values.fullscreen)
+                policy(t("While the microphone is in use"), $values.microphone)
+                policy(t("While a meeting app is in front"), $values.meetingApp)
             } header: {
-                Text("Hold a break back")
+                Text(t("Hold a break back"))
             } footer: {
-                Text("Notch Out only checks whether the microphone is on. It never listens.")
+                Text(t("Notch Out only checks whether the microphone is on. It never listens."))
                     .foregroundStyle(.secondary)
             }
-            Section("Meeting apps") {
+            Section(t("Meeting apps")) {
                 ForEach(values.meetingApps, id: \.self) { id in
                     LabeledContent {
-                        Button("Remove") { values.meetingApps.removeAll { $0 == id } }
+                        Button(t("Remove")) { values.meetingApps.removeAll { $0 == id } }
                     } label: {
                         Text(Self.appName(id))
                     }
                 }
-                Button("Add App…", action: chooseApp)
+                Button(t("Add App…"), action: chooseApp)
             }
             .disabled(values.meetingApp == .off)
             Section {
-                Toggle("Count videos and calls as screen time", isOn: $values.countsPassiveTime)
+                Toggle(t("Count videos and calls as screen time"), isOn: $values.countsPassiveTime)
             } footer: {
-                Text("Otherwise time without keyboard or mouse input counts as rest.").foregroundStyle(.secondary)
+                Text(t("Otherwise time without keyboard or mouse input counts as rest.")).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
@@ -41,9 +42,9 @@ struct SmartPauseSettings: View {
 
     private func policy(_ title: String, _ selection: Binding<HoldPolicy>) -> some View {
         Picker(title, selection: selection) {
-            Text("Don't hold back").tag(HoldPolicy.off)
-            Text("Up to 10 minutes").tag(HoldPolicy.upToTenMinutes)
-            Text("As long as it lasts").tag(HoldPolicy.always)
+            Text(t("Don't hold back")).tag(HoldPolicy.off)
+            Text(t("Up to 10 minutes")).tag(HoldPolicy.upToTenMinutes)
+            Text(t("As long as it lasts")).tag(HoldPolicy.always)
         }
     }
 

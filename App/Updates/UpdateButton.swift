@@ -5,16 +5,17 @@ import SwiftUI
 struct UpdateButton: View {
     private let usesHomebrew = UpdateChecker.isInstalledWithHomebrew
     @State private var isCopied = false
+    @Environment(\.strings) private var t
 
     var body: some View {
         if usesHomebrew {
-            Button(isCopied ? "Copied, Paste in Terminal" : "Copy Homebrew Command") {
+            Button(isCopied ? t("Copied, Paste in Terminal") : t("Copy Homebrew Command")) {
                 NSPasteboard.general.clearContents()
                 isCopied = NSPasteboard.general.setString(UpdateChecker.homebrewCommand, forType: .string)
             }
             .help(UpdateChecker.homebrewCommand)
         } else {
-            Button("Download") { NSWorkspace.shared.open(UpdateChecker.downloadPage) }
+            Button(t("Download")) { NSWorkspace.shared.open(UpdateChecker.downloadPage) }
         }
     }
 }

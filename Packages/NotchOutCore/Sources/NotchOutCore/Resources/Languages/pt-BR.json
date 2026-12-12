@@ -1,0 +1,548 @@
+{
+  "ui": {
+    "{minutes}m": "{minutes}m",
+    "Add": "Adicionar",
+    "Paused, resumes in {time}": "Em pausa, volta em {time}",
+    "Time for a break": "Hora de um descanso",
+    "On a break": "Em descanso",
+    "Small break": "Descanso curto",
+    "Long break": "Descanso longo",
+    "Version {version} is available": "A versão {version} está disponível",
+    "Start": "Começar",
+    "Snooze 5 min": "Adiar 5 min",
+    "15 min": "15 min",
+    "Snooze 15 minutes": "Adiar 15 minutos",
+    "Skip": "Pular",
+    "End Early": "Terminar antes",
+    "Resume": "Retomar",
+    "Show a Tip": "Ver uma dica",
+    "Pause": "Pausar",
+    "30 min": "30 min",
+    "Pause for 30 minutes": "Pausar por 30 minutos",
+    "1 hour": "1 hora",
+    "Pause for 1 hour": "Pausar por 1 hora",
+    "Tomorrow": "Amanhã",
+    "Pause until tomorrow": "Pausar até amanhã",
+    "{taken} taken, {skipped} skipped": "Feitos: {taken}, pulados: {skipped}",
+    "Breaks today": "Descansos de hoje",
+    "Due": "Está na hora",
+    "Waiting for a good moment": "Esperando um bom momento",
+    "Back": "Voltar",
+    "Settings": "Ajustes",
+    "Quit Notch Out": "Encerrar Notch Out",
+    "Snooze": "Adiar",
+    "Snooze 5 minutes. Right-click for more.": "Adiar 5 minutos. Clique com o botão direito para ver mais.",
+    "Snooze 15 Minutes": "Adiar 15 minutos",
+    "Skip This One": "Pular este",
+    "Enjoying Notch Out?": "Gostando do Notch Out?",
+    "Star on GitHub": "Dar uma estrela no GitHub",
+    "No Thanks": "Não, valeu",
+    "{seconds}s": "{seconds}s",
+    "Look out for your eyes, with Notch Out.": "Notch Out: de olho nos seus olhos.",
+    "Version {version}": "Versão {version}",
+    "Check for updates automatically": "Buscar atualizações automaticamente",
+    "Asks GitHub once a week. Sends nothing about you or your breaks.": "Consulta o GitHub uma vez por semana. Não envia nada sobre você nem seus descansos.",
+    "Checking…": "Buscando…",
+    "You have the latest version.": "Você tem a versão mais recente.",
+    "Could not check for updates.": "Não foi possível buscar atualizações.",
+    "Check for Updates": "Buscar atualizações",
+    "Check Again": "Buscar de novo",
+    "General": "Geral",
+    "Breaks": "Descansos",
+    "Smart Pause": "Autopausa",
+    "Stats": "Estatísticas",
+    "About": "Sobre",
+    "Launch at login": "Abrir ao iniciar sessão",
+    "macOS needs your approval": "O macOS precisa da sua aprovação",
+    "Open Login Items…": "Abrir Itens de Início…",
+    "Language": "Idioma",
+    "Same as the Mac": "O mesmo do Mac",
+    "Show on": "Mostrar em",
+    "Built-in display": "Tela integrada",
+    "Main display": "Tela principal",
+    "All displays": "Todas as telas",
+    "Show minutes left in the menu bar": "Mostrar os minutos restantes na barra de menus",
+    "Sounds": "Sons",
+    "Sounds stay off during calls and in full screen.": "Sem sons durante chamadas e em tela cheia.",
+    "Glow around the notch": "Brilho em volta do notch",
+    "Strength": "Intensidade",
+    "Off": "Desligado",
+    "Size": "Tamanho",
+    "Color": "Cor",
+    "Restore Default Glow": "Restaurar brilho original",
+    "{percent}%": "{percent}%",
+    "Small break, for your eyes": "Descanso curto, para os olhos",
+    "Every": "A cada",
+    "Lasts": "Dura",
+    "Long break, to move around": "Descanso longo, para se mexer",
+    "Show tips between breaks": "Mostrar dicas entre os descansos",
+    "Restart the small break timer after": "Reiniciar a contagem do descanso curto após",
+    "Restart the long break timer after": "Reiniciar a contagem do descanso longo após",
+    "Time away from the Mac": "Tempo longe do Mac",
+    "Being away already counts as a rest.": "Ficar longe já conta como descanso.",
+    "Restore Defaults": "Restaurar padrões",
+    "{minutes} min": "{minutes} min",
+    "{seconds} sec": "{seconds} s",
+    "While I'm typing": "Enquanto digito",
+    "In full screen": "Em tela cheia",
+    "While the microphone is in use": "Enquanto o microfone está em uso",
+    "While a meeting app is in front": "Com um app de reunião em primeiro plano",
+    "Hold a break back": "Segurar um descanso",
+    "Notch Out only checks whether the microphone is on. It never listens.": "O Notch Out só verifica se o microfone está ligado. Ele nunca escuta.",
+    "Meeting apps": "Apps de reunião",
+    "Remove": "Remover",
+    "Add App…": "Adicionar app…",
+    "Count videos and calls as screen time": "Contar vídeos e chamadas como tempo de tela",
+    "Otherwise time without keyboard or mouse input counts as rest.": "Senão, o tempo sem usar o teclado ou o mouse conta como descanso.",
+    "Don't hold back": "Não segurar",
+    "Up to 10 minutes": "Até 10 minutos",
+    "As long as it lasts": "Enquanto durar",
+    "Day": "Dia",
+    "Taken": "Feitos",
+    "Snoozed": "Adiados",
+    "Skipped": "Pulados",
+    "Ignored": "Ignorados",
+    "Active": "Ativo",
+    "Only stored on this Mac.": "Fica guardado só neste Mac.",
+    "{hours}h": "{hours}h",
+    "Copied, Paste in Terminal": "Copiado, cole no Terminal",
+    "Copy Homebrew Command": "Copiar comando do Homebrew",
+    "Download": "Baixar",
+    "White": "Branco",
+    "Blue": "Azul",
+    "Purple": "Roxo",
+    "Pink": "Rosa",
+    "Orange": "Laranja",
+    "Green": "Verde"
+  },
+  "tips": {
+    "look-far": {
+      "text": "Olhe para algo a uns 6 m por {duration}",
+      "short": "Olhando para longe…"
+    },
+    "six-metres": {
+      "text": "Escolha um alvo a uns 6 m e pouse o olhar nele por {duration}",
+      "short": "De leve, lá longe…"
+    },
+    "look-window": {
+      "text": "A janela mais próxima, a vista mais distante, {duration}",
+      "short": "Curtindo a vista lá longe…"
+    },
+    "close-eyes": {
+      "text": "Feche os olhos por {duration}. O cursor espera",
+      "short": "Olhos fechados…"
+    },
+    "palm-eyes": {
+      "text": "Olhos fechados e mãos em concha por cima, de leve, por {duration}",
+      "short": "Mãos em concha, olhos fechados…"
+    },
+    "look-around": {
+      "text": "Leve os olhos para passear do outro lado da sala por {duration}",
+      "short": "Passeando do outro lado…"
+    },
+    "look-corner": {
+      "text": "Ache o canto mais distante e descanse o olhar lá por {duration}",
+      "short": "De olho naquele canto…"
+    },
+    "horizon": {
+      "text": "Seus olhos ligaram. Querem falar com o horizonte",
+      "short": "Procurando o horizonte…"
+    },
+    "screensaver": {
+      "text": "Pálpebras são um protetor de tela grátis. Teste por {duration}",
+      "short": "Pálpebras fechadas…"
+    },
+    "daydream": {
+      "text": "Olhe para longe e viaje na maionese por {duration}",
+      "short": "Viajando na maionese…"
+    },
+    "soft-blur": {
+      "text": "Deixe tudo ficar meio embaçado por {duration}",
+      "short": "Tudo meio embaçado…"
+    },
+    "farthest-thing": {
+      "text": "Qual é a coisa mais distante que dá para ver daí?",
+      "short": "Até onde a vista alcança…"
+    },
+    "far-wall": {
+      "text": "Dê {duration} de atenção para a parede lá do fundo",
+      "short": "Que parede, hein…"
+    },
+    "curtains": {
+      "text": "Feche as cortinas. Olhos fechados por {duration}",
+      "short": "Cortinas fechadas…"
+    },
+    "no-pixels": {
+      "text": "Ache algo bem longe e sem pixels para olhar por {duration}",
+      "short": "Longe e sem pixels…"
+    },
+    "zoom-out": {
+      "text": "Tire o zoom à moda antiga: olhe para longe por {duration}",
+      "short": "Vendo tudo de longe…"
+    },
+    "lighthouse": {
+      "text": "Imagine que você cuida de um farol. Olhe para longe por {duration}",
+      "short": "Mar calmo, tudo em paz…"
+    },
+    "sleep-mode": {
+      "text": "Seu Mac sabe repousar. Você também: feche os olhos por {duration}",
+      "short": "Em repouso, olhos fechados…"
+    },
+    "nothing-much": {
+      "text": "Olhe para o nada, bem lá longe, por {duration}",
+      "short": "Nada em especial…"
+    },
+    "new-detail": {
+      "text": "Procure lá longe um detalhe que você nunca tinha notado",
+      "short": "Investigando lá longe…"
+    },
+    "behind-screen": {
+      "text": "Tem uma sala inteira atrás desta tela. Olhe para lá",
+      "short": "Muito além da tela…"
+    },
+    "quiet-dark": {
+      "text": "Curta {duration} de escurinho e silêncio, de olhos fechados",
+      "short": "Escurinho e silêncio…"
+    },
+    "just-listen": {
+      "text": "Feche os olhos e só escute por {duration}",
+      "short": "Olhos fechados, ouvidos abertos…"
+    },
+    "beyond-notch": {
+      "text": "O notch está perto demais. Olhe para longe por {duration}",
+      "short": "Bem além do notch…"
+    },
+    "slow-breaths": {
+      "text": "Feche os olhos e solte o ar. Sem pressa nenhuma por {duration}",
+      "short": "Devagar, de olhos fechados…"
+    },
+    "far-color": {
+      "text": "Escolha uma cor e procure por ela o mais longe possível",
+      "short": "Caçando cores lá longe…"
+    },
+    "mountain": {
+      "text": "Feche os olhos por {duration} e imagine uma vista de montanha",
+      "short": "Olhos fechados, lá no alto…"
+    },
+    "focus-holiday": {
+      "text": "Dê {duration} de férias para o seu foco. Num lugar bem longe",
+      "short": "Foco de férias, bem longe…"
+    },
+    "owl": {
+      "text": "Seja uma coruja por {duration}: calma, quietinha, de olho lá longe",
+      "short": "Na calma da coruja…"
+    },
+    "long-distance": {
+      "text": "Olhar interurbano: mire longe por {duration}. É grátis",
+      "short": "Em ligação interurbana…"
+    },
+    "walk": {
+      "text": "Levante e caminhe por {duration}",
+      "short": "Andando por aí…"
+    },
+    "neck": {
+      "text": "Levante e deixe o pescoço crescer, com delicadeza",
+      "short": "Pescoço de girafa, sem pressa…"
+    },
+    "roll-shoulders": {
+      "text": "Levante e gire os ombros, devagar e sem tensão",
+      "short": "Girando os ombros…"
+    },
+    "refill": {
+      "text": "Seu copo queria dar um passeio até o filtro",
+      "short": "Enchendo o copo…"
+    },
+    "arms-up": {
+      "text": "Fique de pé e tente alcançar o teto por {duration}",
+      "short": "Braços lá no alto…"
+    },
+    "fresh-air": {
+      "text": "Tem ar fresco lá fora. Vá dar um oi por {duration}",
+      "short": "Tomando um ar…"
+    },
+    "legs": {
+      "text": "Fique de pé e sacuda as pernas",
+      "short": "Sacudindo as pernas…"
+    },
+    "chair-alone": {
+      "text": "Deixe a cadeira em paz por {duration}. Ela precisa de espaço",
+      "short": "A cadeira está descansando…"
+    },
+    "slow-lap": {
+      "text": "Dê uma volta bem lenta por aí. Ganha quem chegar por último",
+      "short": "A volta mais lenta do mundo…"
+    },
+    "other-rooms": {
+      "text": "Vá ver como andam os outros cômodos",
+      "short": "Visitando os outros cômodos…"
+    },
+    "kettle": {
+      "text": "De pé! A chaleira anda precisando de companhia",
+      "short": "Fazendo sala para a chaleira…"
+    },
+    "one-song": {
+      "text": "De pé: uma música e os passinhos que você quiser",
+      "short": "Passinhos livres…"
+    },
+    "hallway": {
+      "text": "Você tem uma reunião com o corredor. Dura {duration}",
+      "short": "Em reunião com o corredor…"
+    },
+    "stray-thing": {
+      "text": "Levante e leve uma coisa perdida de volta para casa",
+      "short": "Levando para casa…"
+    },
+    "window-stroll": {
+      "text": "Dê um pulo na janela e veja as novidades",
+      "short": "Espiando as novidades…"
+    },
+    "palm-tree": {
+      "text": "De pé, balançando feito coqueiro por {duration}",
+      "short": "Balançando ao vento…"
+    },
+    "penguin": {
+      "text": "Vá a algum lugar andando feito pinguim. Ninguém vai saber",
+      "short": "Passinho de pinguim…"
+    },
+    "steps": {
+      "text": "Quantos passos cabem em {duration}? Vá descobrir",
+      "short": "Contando passos…"
+    },
+    "cat-stretch": {
+      "text": "Gatos se espreguiçam sempre que levantam. Sua vez",
+      "short": "Espreguiçando feito gato…"
+    },
+    "pack-nothing": {
+      "text": "Viaje sem mala: {duration} longe da mesa",
+      "short": "Longe da mesa…"
+    },
+    "warm-hands": {
+      "text": "Vá passar uma água morninha nas mãos",
+      "short": "Água morna, mãos quentinhas…"
+    },
+    "heel-raises": {
+      "text": "Fique de pé e levante os calcanhares algumas vezes, devagar",
+      "short": "Na ponta dos pés…"
+    },
+    "new-spot": {
+      "text": "Vá ficar de pé num cantinho onde você ainda não pisou hoje",
+      "short": "Desbravando um lugar novo…"
+    },
+    "hold-the-fort": {
+      "text": "O notch toma conta do castelo. Vá caminhar por {duration}",
+      "short": "Castelo sob controle…"
+    },
+    "lift-off": {
+      "text": "Decole da cadeira. Pouso em {duration}",
+      "short": "Em órbita, já volto…"
+    },
+    "mirror-wave": {
+      "text": "Vá até um espelho e dê um oi para alguém incrível",
+      "short": "Acenando de volta…"
+    },
+    "blink": {
+      "text": "Pisque devagar dez vezes, feito gato com sono"
+    },
+    "full-blink": {
+      "text": "Quando foi sua última piscada completa?"
+    },
+    "butterfly": {
+      "text": "Piscadas leves, feito asas de borboleta"
+    },
+    "free-blinks": {
+      "text": "Piscadas são grátis. Leve quantas quiser"
+    },
+    "cursor-blink": {
+      "text": "O cursor pisca o dia inteiro. Você também pode"
+    },
+    "water": {
+      "text": "Um golinho de água cairia bem agora"
+    },
+    "water-reach": {
+      "text": "Sua água está ao alcance da mão?"
+    },
+    "empty-glass": {
+      "text": "Copo vazio? Isso se resolve fácil"
+    },
+    "warm-drink": {
+      "text": "Lembra daquele cafezinho que você fez mais cedo?"
+    },
+    "shoulders": {
+      "text": "Ombros para baixo, longe das orelhas"
+    },
+    "backpack": {
+      "text": "Largue um pouco essa mochila invisível"
+    },
+    "jaw": {
+      "text": "Solte a mandíbula. Isso, assim"
+    },
+    "tongue": {
+      "text": "Deixe a língua descansar também. Estranho, mas gostoso"
+    },
+    "forehead": {
+      "text": "Alise a testa, como quem estica o lençol"
+    },
+    "face": {
+      "text": "Seu rosto pode parar de se concentrar um pouquinho"
+    },
+    "open-hands": {
+      "text": "Abra bem as mãos e depois deixe molinhas"
+    },
+    "wrists": {
+      "text": "Deixe as mãos tirarem uma soneca no colo"
+    },
+    "mouse-grip": {
+      "text": "Segure o mouse como se fosse um ratinho. Com carinho"
+    },
+    "piano": {
+      "text": "Mexa os dedos. Piano imaginário também vale"
+    },
+    "sit-back": {
+      "text": "Pode se recostar. O encosto está aí para isso"
+    },
+    "feet": {
+      "text": "Apoie os dois pés inteiros no chão"
+    },
+    "pretzel": {
+      "text": "Pernas em nó de pretzel? Pode desatar"
+    },
+    "string": {
+      "text": "Imagine um fio puxando o topo da sua cabeça para cima"
+    },
+    "turtle": {
+      "text": "O queixo está indo em direção à tela? Volte para o casco"
+    },
+    "shrimp": {
+      "text": "Postura de camarão? Desenrole um pouquinho"
+    },
+    "shift": {
+      "text": "A melhor postura é a próxima. Mude um pouquinho"
+    },
+    "elbows": {
+      "text": "Deixe os cotovelos pesadinhos, feito ursinho de pelúcia"
+    },
+    "keyboard-near": {
+      "text": "Puxe o teclado para perto e deixe os braços relaxarem"
+    },
+    "breaths": {
+      "text": "Respire fundo 3 vezes"
+    },
+    "long-exhale": {
+      "text": "Solte o ar um pouco mais devagar do que puxou"
+    },
+    "email-breath": {
+      "text": "Prendendo a respiração por causa de um e-mail? Pode soltar"
+    },
+    "sigh": {
+      "text": "Aqui pode suspirar bem fundo, sem cerimônia"
+    },
+    "soup": {
+      "text": "Solte o ar como se estivesse esfriando uma sopa"
+    },
+    "nose": {
+      "text": "Puxe o ar pelo nariz e solte sem pressa"
+    },
+    "arms-length": {
+      "text": "Sua tela está à distância de um braço?"
+    },
+    "eye-level": {
+      "text": "O topo da tela está na altura dos seus olhos?"
+    },
+    "books": {
+      "text": "Tela baixa demais? Livros grossos dão um ótimo suporte"
+    },
+    "straight-ahead": {
+      "text": "Sua tela está bem de frente para você?"
+    },
+    "brightness": {
+      "text": "Sua tela está mais clara que o ambiente?"
+    },
+    "dim": {
+      "text": "Se a tela parece farol alto, diminua um pouco o brilho"
+    },
+    "reflection": {
+      "text": "Dá para se ver na tela? Incline um pouquinho"
+    },
+    "glare": {
+      "text": "Reflexo na tela? Vire para longe da luz"
+    },
+    "text-size": {
+      "text": "Apertando os olhos? Aumente o texto"
+    },
+    "big-text": {
+      "text": "Letra grande não é trapaça. Experimente Cmd e +"
+    },
+    "smudge": {
+      "text": "Essa manchinha não faz parte do design. Passe um paninho"
+    },
+    "lamp-side": {
+      "text": "Experimente a luminária ao lado da tela, não atrás"
+    },
+    "tidy-one": {
+      "text": "Arrume uma coisinha. Uma só"
+    },
+    "nicely-rested": {
+      "text": "Descanso dos bons"
+    },
+    "welcome-back": {
+      "text": "Que bom te ver de volta"
+    },
+    "fresh-eyes": {
+      "text": "Olhos novinhos em folha"
+    },
+    "that-counts": {
+      "text": "Esse valeu"
+    },
+    "look-at-you": {
+      "text": "Olha só você, descansando"
+    },
+    "lovely-nothing": {
+      "text": "Um nadinha delicioso"
+    },
+    "new-ish": {
+      "text": "Praticamente zero km"
+    },
+    "thanks": {
+      "text": "Seus olhos agradecem"
+    },
+    "landing": {
+      "text": "Pouso suave"
+    },
+    "boomerang": {
+      "text": "Foi e já voltou"
+    },
+    "worth-it": {
+      "text": "Valeu a pausa"
+    },
+    "in-focus": {
+      "text": "De volta ao foco"
+    },
+    "work-waited": {
+      "text": "Viu? O trabalho esperou"
+    },
+    "quietly-excellent": {
+      "text": "Excelência sem alarde"
+    },
+    "looks-good": {
+      "text": "Descansar combina com você"
+    },
+    "ten": {
+      "text": "Nota dez"
+    },
+    "well-spent": {
+      "text": "Descanso bem investido"
+    },
+    "topped-up": {
+      "text": "Bateria cheia"
+    },
+    "textbook": {
+      "text": "Descanso digno de manual"
+    },
+    "tiny-break": {
+      "text": "Curtinho e caprichado"
+    },
+    "slow-clap": {
+      "text": "Palmas lentas, com carinho"
+    }
+  }
+}

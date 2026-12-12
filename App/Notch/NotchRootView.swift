@@ -18,6 +18,7 @@ struct NotchRootView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
+        .localized(model.strings())
     }
 
     private func notch(_ size: CGSize) -> some View {

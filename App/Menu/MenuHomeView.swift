@@ -5,21 +5,24 @@ struct MenuHomeView: View {
     let breaks: BreakCoordinator
     let updates: UpdateChecker
     let close: () -> Void
+    @Environment(\.strings) private var t
 
     var body: some View {
         VStack(spacing: 10) {
-            if let title = breaks.status.title {
-                banner(title)
-            } else {
+            switch breaks.status.mode {
+            case .paused: banner(t("Paused, resumes in {time}", ["time": breaks.status.resumesIn ?? ""]))
+            case .nudge: banner(t("Time for a break"))
+            case .onBreak: banner(t("On a break"))
+            case .working:
                 HStack(spacing: 10) {
-                    TimerCard(title: "Small break", symbol: "eye", timer: breaks.status.small) { take(.eye) }
-                    TimerCard(title: "Long break", symbol: "figure.walk", timer: breaks.status.long) { take(.movement) }
+                    TimerCard(title: t("Small break"), symbol: "eye", timer: breaks.status.small) { take(.eye) }
+                    TimerCard(title: t("Long break"), symbol: "figure.walk", timer: breaks.status.long) { take(.movement) }
                 }
             }
             footer
             if let version = updates.available {
                 HStack(spacing: 6) {
-                    Text("Version \(version.description) is available").font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6))
+                    Text(t("Version {version} is available", ["version": version.description])).appFont(11.5).foregroundStyle(.white.opacity(0.6))
                     Spacer()
                     UpdateButton().buttonStyle(NotchButtonStyle(isProminent: false))
                 }
@@ -27,7 +30,7 @@ struct MenuHomeView: View {
             #if DEBUG
             if !breaks.heldBackBy.isEmpty {
                 Text("Debug, held back by: \(breaks.heldBackBy.map(\.rawValue).sorted().joined(separator: ", "))")
-                    .font(.system(size: 11))
+                    .appFont(11)
             }
             #endif
         }
@@ -45,18 +48,18 @@ struct MenuHomeView: View {
 
     private func banner(_ title: String) -> some View {
         HStack(spacing: 6) {
-            Text(title).font(.system(size: 14, weight: .semibold)).monospacedDigit()
+            Text(title).appFont(14, .semibold).monospacedDigit()
             Spacer()
             switch breaks.status.mode {
             case .nudge:
-                button("Start", isProminent: true) { breaks.startBreak(); close() }
-                button("Snooze 5 min") { breaks.snooze(minutes: 5) }
-                button("15 min") { breaks.snooze(minutes: 15) }.accessibilityLabel("Snooze 15 minutes")
-                button("Skip") { breaks.skip() }
+                button(t("Start"), isProminent: true) { breaks.startBreak(); close() }
+                button(t("Snooze 5 min")) { breaks.snooze(minutes: 5) }
+                button(t("15 min")) { breaks.snooze(minutes: 15) }.accessibilityLabel(t("Snooze 15 minutes"))
+                button(t("Skip")) { breaks.skip() }
             case .onBreak:
-                button("End Early") { breaks.skip() }
+                button(t("End Early")) { breaks.skip() }
             case .paused:
-                button("Resume", isProminent: true) { breaks.resume() }
+                button(t("Resume"), isProminent: true) { breaks.resume() }
             case .working:
                 EmptyView()
             }
@@ -68,19 +71,20 @@ struct MenuHomeView: View {
     private var footer: some View {
         HStack(spacing: 6) {
             if breaks.status.mode == .working || breaks.status.mode == .paused {
-                button("Show a Tip") { breaks.showTip(); close() }
+                button(t("Show a Tip")) { breaks.showTip(); close() }
             }
             if breaks.status.mode == .working {
-                Text("Pause").font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6)).padding(.leading, 6)
-                button("30 min") { breaks.pause(for: 30 * 60) }.accessibilityLabel("Pause for 30 minutes")
-                button("1 hour") { breaks.pause(for: 60 * 60) }.accessibilityLabel("Pause for 1 hour")
-                button("Tomorrow") { breaks.pauseUntilTomorrow() }.accessibilityLabel("Pause until tomorrow")
+                Text(t("Pause")).appFont(11.5).foregroundStyle(.white.opacity(0.6)).padding(.leading, 6)
+                button(t("30 min")) { breaks.pause(for: 30 * 60) }.accessibilityLabel(t("Pause for 30 minutes"))
+                button(t("1 hour")) { breaks.pause(for: 60 * 60) }.accessibilityLabel(t("Pause for 1 hour"))
+                button(t("Tomorrow")) { breaks.pauseUntilTomorrow() }.accessibilityLabel(t("Pause until tomorrow"))
             }
             Spacer()
-            Text("\(breaks.stats.today.completed) taken, \(breaks.stats.today.skipped) skipped")
-                .help("Breaks today")
-                .accessibilityLabel("Today: \(breaks.stats.today.completed) breaks taken, \(breaks.stats.today.skipped) skipped")
-                .font(.system(size: 11.5))
+            Text(t("{taken} taken, {skipped} skipped", [
+                "taken": t.number(breaks.stats.today.completed), "skipped": t.number(breaks.stats.today.skipped),
+            ]))
+                .help(t("Breaks today"))
+                .appFont(11.5)
                 .foregroundStyle(.white.opacity(0.6))
                 .lineLimit(1)
         }
@@ -96,24 +100,25 @@ private struct TimerCard: View {
     let symbol: String
     let timer: BreakCoordinator.Status.Countdown
     let start: () -> Void
+    @Environment(\.strings) private var t
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(title, systemImage: symbol)
-                .font(.system(size: 12, weight: .medium))
+                .appFont(12, .medium)
                 .foregroundStyle(.white.opacity(0.7))
                 .frame(height: 16)
             HStack {
-                Text(timer.isDue ? "Due" : timer.text)
-                    .font(.system(size: 24, weight: .semibold, design: .rounded))
+                Text(timer.isDue ? t("Due") : timer.text)
+                    .appFont(24, .semibold, design: .rounded)
                     .monospacedDigit()
                 Spacer()
-                Button("Start", action: start)
+                Button(t("Start"), action: start)
                     .buttonStyle(NotchButtonStyle(isProminent: true))
-                    .accessibilityLabel("Start \(title.lowercased())")
+                    .accessibilityLabel("\(title): \(t("Start"))")
             }
             if timer.isDue {
-                Text("Waiting for a good moment").font(.system(size: 11)).foregroundStyle(.white.opacity(0.6))
+                Text(t("Waiting for a good moment")).appFont(11).foregroundStyle(.white.opacity(0.6))
                     .frame(height: 4)
             } else {
                 ProgressLine(fraction: timer.fraction, width: 238).frame(height: 4)

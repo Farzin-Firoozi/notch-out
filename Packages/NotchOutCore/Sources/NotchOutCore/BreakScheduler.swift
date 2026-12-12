@@ -237,6 +237,9 @@ public struct BreakScheduler {
         return max(0, Int((endsAt - now).rounded()))
     }
 
+    /// Used from the next nudge on. The one on screen stays.
+    public mutating func replaceTips(_ new: TipsProvider) { tips = new }
+
     // MARK: User actions
 
     /// Starts the offered break. Without one, starts the wanted kind, or whichever is due, else an eye break.

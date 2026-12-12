@@ -132,7 +132,7 @@ final class MenuController {
         let dialog = NSOpenPanel()
         dialog.allowedContentTypes = [.application]
         dialog.directoryURL = URL.applicationDirectory
-        dialog.prompt = "Add"
+        dialog.prompt = breaks.settings.strings("Add")
         if dialog.runModal() == .OK, let url = dialog.url, let id = Bundle(url: url)?.bundleIdentifier,
            !breaks.settings.values.meetingApps.contains(id) {
             breaks.settings.values.meetingApps.append(id)

@@ -10,13 +10,15 @@ import Testing
     )
     private let file = FileManager.default.temporaryDirectory.appending(path: "NotchOutMenu-\(UUID()).json")
 
-    private func make() throws -> (BreakCoordinator, NotchController, MenuController) {
+    private func make(_ language: Language = .english) throws -> (BreakCoordinator, NotchController, MenuController) {
         let defaults = UserDefaults(suiteName: "NotchOutMenuTests")!
         defaults.removePersistentDomain(forName: "NotchOutMenuTests")
         let notch = NotchController(displays: { [Self.laptop] }, reduceMotion: { false })
+        let settings = AppSettings(defaults: defaults)
+        settings.values.language = language
         let breaks = BreakCoordinator(
-            settings: AppSettings(defaults: defaults), stats: StatsRecorder(file: file),
-            tips: TipsProvider(tips: try TipsProvider.bundledTips()), notch: notch,
+            settings: settings, stats: StatsRecorder(file: file),
+            tips: try TipsProvider.bundledTips(), notch: notch,
             system: .init(now: { 1000 }, activity: { Activity() }, interruptions: { _, _ in [] }, play: { _ in }, open: { _ in })
         )
         let updates = UpdateChecker(settings: breaks.settings, defaults: defaults, latestTag: { throw URLError(.notConnectedToInternet) })
@@ -82,14 +84,14 @@ import Testing
         try await waitForClose(menu)
     }
 
-    @Test func settingsTabsFitInsideTheMenu() async throws {
-        let (_, _, menu) = try make()
+    @Test(arguments: Language.allCases) func settingsTabsFitInsideTheMenu(_ language: Language) async throws {
+        let (_, _, menu) = try make(language)
         menu.open(on: Self.laptop, page: .settings)
         try await Task.sleep(for: .milliseconds(700))
         let panel = try #require(menu.panel)
         let tabs = try #require(panel.contentView.flatMap(Self.findTabs))
         let frame = tabs.convert(tabs.bounds, to: nil)
-        #expect(tabs.fittingSize.width <= frame.width)
+        #expect(tabs.fittingSize.width <= frame.width, "\(language.rawValue)")
         let edge = (panel.frame.width - MenuPanel.contentWidth) / 2
         #expect(frame.minX >= edge + 30)
         #expect(frame.maxX <= panel.frame.width - edge - 30)

@@ -3,6 +3,7 @@ import SwiftUI
 
 struct StatsView: View {
     let stats: StatsRecorder
+    @Environment(\.strings) private var t
 
     var body: some View {
         // Reading `today` keeps the table current while the window is open.
@@ -11,8 +12,8 @@ struct StatsView: View {
             Section {
                 Grid(alignment: .trailing, horizontalSpacing: 16, verticalSpacing: 8) {
                     GridRow {
-                        Text("Day").gridColumnAlignment(.leading)
-                        ForEach(["Taken", "Snoozed", "Skipped", "Ignored", "Active"], id: \.self) { Text($0) }
+                        Text(t("Day")).gridColumnAlignment(.leading)
+                        ForEach([t("Taken"), t("Snoozed"), t("Skipped"), t("Ignored"), t("Active")], id: \.self) { Text($0) }
                     }
                     .foregroundStyle(.secondary)
                     Divider()
@@ -20,24 +21,25 @@ struct StatsView: View {
                         GridRow {
                             Text(date, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated))
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                            Text("\(day.completed)")
-                            Text("\(day.snoozed)")
-                            Text("\(day.skipped)")
-                            Text("\(day.ignored)")
-                            Text(Self.time(day.activeSeconds))
+                            Text(t.number(day.completed))
+                            Text(t.number(day.snoozed))
+                            Text(t.number(day.skipped))
+                            Text(t.number(day.ignored))
+                            Text(time(day.activeSeconds))
                         }
                         .monospacedDigit()
                     }
                 }
             } footer: {
-                Text("Only stored on this Mac.").foregroundStyle(.secondary)
+                Text(t("Only stored on this Mac.")).foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
     }
 
-    static func time(_ seconds: TimeInterval) -> String {
+    private func time(_ seconds: TimeInterval) -> String {
         let minutes = Int(seconds) / 60
-        return minutes < 60 ? "\(minutes)m" : "\(minutes / 60)h \(minutes % 60)m"
+        let left = t("{minutes}m", ["minutes": t.number(minutes % 60)])
+        return minutes < 60 ? left : t("{hours}h", ["hours": t.number(minutes / 60)]) + " " + left
     }
 }
