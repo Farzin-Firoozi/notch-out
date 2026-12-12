@@ -59,16 +59,33 @@ import Testing
         #expect(await server.requests == 1)
     }
 
-    @Test func failsQuietlyAndTriesAgain() async {
+    @Test func failsQuietlyAndTriesAgainADayLater() async {
         let server = Server(nil)
         let (updates, _) = make(server)
         _ = updates.checkIfDue()
         now += day
         await updates.checkIfDue()?.value
         #expect(updates.state == .idle)
+        await updates.checkNow()
+        #expect(updates.state == .failed)
         await server.set("v1.1.0")
+        #expect(updates.checkIfDue() == nil)
+        now += day
         await updates.checkIfDue()?.value
         #expect(updates.available != nil)
+        #expect(updates.state == .idle)
+    }
+
+    @Test func askingDuringAnAutomaticCheckWaitsForItsAnswer() async {
+        let server = Server("v1.0.0")
+        let (updates, _) = make(server)
+        _ = updates.checkIfDue()
+        now += day
+        let automatic = updates.checkIfDue()
+        await updates.checkNow()
+        await automatic?.value
+        #expect(updates.state == .upToDate)
+        #expect(await server.requests == 1)
     }
 
     @Test func reportsWhatTheUserAskedFor() async {

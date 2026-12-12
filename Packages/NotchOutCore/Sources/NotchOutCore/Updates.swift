@@ -26,6 +26,8 @@ public enum UpdateSchedule {
     /// The first look waits a day, so there is time to turn it off before anything is sent.
     public static let firstDelay: TimeInterval = 24 * 60 * 60
 
+    public static let retryDelay: TimeInterval = 24 * 60 * 60
+
     public static func isDue(next: Date, now: Date) -> Bool {
         // A date further away than one interval means the clock was changed.
         now >= next || next.timeIntervalSince(now) > interval

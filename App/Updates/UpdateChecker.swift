@@ -22,7 +22,7 @@ final class UpdateChecker {
     @ObservationIgnored private let now: @MainActor () -> Date
     @ObservationIgnored private let latestTag: @Sendable () async throws -> String
     @ObservationIgnored private var timer: Timer?
-    @ObservationIgnored private var isRunning = false
+    @ObservationIgnored private var running: Task<Bool, Never>?
 
     private static let nextKey = "nextUpdateCheck", latestKey = "latestVersion"
 
@@ -51,7 +51,7 @@ final class UpdateChecker {
         checkIfDue()
     }
 
-    /// Fails silently, and tries again an hour later.
+    /// Fails silently, and tries again a day later.
     @discardableResult
     func checkIfDue() -> Task<Void, Never>? {
         guard settings.values.checksForUpdates else { return nil }
@@ -60,24 +60,32 @@ final class UpdateChecker {
             return nil
         }
         guard UpdateSchedule.isDue(next: next, now: now()) else { return nil }
+        defaults.set(now().addingTimeInterval(UpdateSchedule.retryDelay), forKey: Self.nextKey)
         return Task { _ = await check() }
     }
 
     func checkNow() async {
-        guard !isRunning else { return }
+        guard state != .checking else { return }
         state = .checking
         state = await check() ? .upToDate : .failed
     }
 
+    /// Joins a check that is already running.
     /// - Returns: whether GitHub gave a usable answer.
     private func check() async -> Bool {
-        guard !isRunning else { return false }
-        isRunning = true
-        defer { isRunning = false }
+        if let running { return await running.value }
+        let task = Task { await ask() }
+        running = task
+        defer { running = nil }
+        return await task.value
+    }
+
+    private func ask() async -> Bool {
         guard let latest = (try? await latestTag()).flatMap(AppVersion.init) else { return false }
         defaults.set(now().addingTimeInterval(UpdateSchedule.interval), forKey: Self.nextKey)
         defaults.set(latest.description, forKey: Self.latestKey)
         offer(latest)
+        if state == .failed { state = .idle }
         return true
     }
 
@@ -94,6 +102,8 @@ final class UpdateChecker {
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         // The default would also tell the version of the app and of macOS.
         request.setValue("NotchOut", forHTTPHeaderField: "User-Agent")
+        // The default would tell the languages of the Mac.
+        request.setValue("en", forHTTPHeaderField: "Accept-Language")
         // No cookies and nothing on disk.
         let session = URLSession(configuration: .ephemeral)
         defer { session.finishTasksAndInvalidate() }
