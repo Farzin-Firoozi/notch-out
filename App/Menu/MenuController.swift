@@ -62,6 +62,7 @@ final class MenuController {
         self.panel = panel
         // Key without activating the app, so Escape works and the active app stays in front.
         panel.makeKeyAndOrderFront(nil)
+        panel.showShadow(isPill: layout.style == .pill) { [model] in model.isOpen }
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.15)) {
             model.isOpen = true
         }

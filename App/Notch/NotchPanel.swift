@@ -17,9 +17,17 @@ final class NotchPanel: OverlayPanel {
     func apply(_ newLayout: NotchLayout) {
         // macOS may have moved the panel itself while its display was away, so check the real frame.
         if frame != newLayout.panelFrame { setFrame(newLayout.panelFrame, display: true) }
-        guard newLayout != layout else { return }
+        guard newLayout != layout else {
+            shadowPanel?.setFrame(ShadowPanel.frame(for: frame), display: true)
+            return
+        }
         layout = newLayout
         setRootView(NotchRootView(model: model, layout: layout))
+        showShadow()
+    }
+
+    func showShadow() {
+        showShadow(isPill: layout.style == .pill) { [model] in model.isOpen }
     }
 
     override var canBecomeKey: Bool { false }

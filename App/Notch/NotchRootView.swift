@@ -28,6 +28,7 @@ struct NotchRootView: View {
             .frame(width: isExpanded ? nil : size.width, height: isExpanded ? nil : size.height, alignment: .top)
             .background(.black)
             .clipShape(NotchShape(flare: isExpanded ? 10 : 0, bottomRadius: isExpanded ? 18 : 8))
+            .castsSurfaceShadow()
             .opacity(reduceMotion && !model.isOpen ? 0 : 1)
     }
 
@@ -35,6 +36,7 @@ struct NotchRootView: View {
         line
             .background(.black, in: .capsule)
             .overlay { Capsule().strokeBorder(.white.opacity(0.12)) }
+            .castsSurfaceShadow()
             .padding(.top, layout.rowOffset)
             .offset(y: isExpanded ? 0 : -(layout.rowOffset + NotchLayout.rowHeight))
             .opacity(model.isOpen ? 1 : 0)

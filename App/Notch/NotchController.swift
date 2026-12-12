@@ -105,6 +105,7 @@ final class NotchController {
                 let panel = NotchPanel(layout: layout, model: model)
                 panels[display.id] = panel
                 panel.orderFrontRegardless()
+                panel.showShadow()
             }
         }
     }

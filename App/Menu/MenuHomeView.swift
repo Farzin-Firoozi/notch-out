@@ -66,7 +66,7 @@ struct MenuHomeView: View {
                 Text("Pause").font(.system(size: 11.5)).foregroundStyle(.white.opacity(0.6)).padding(.leading, 6)
                 button("30 min") { breaks.pause(for: 30 * 60) }.accessibilityLabel("Pause for 30 minutes")
                 button("1 hour") { breaks.pause(for: 60 * 60) }.accessibilityLabel("Pause for 1 hour")
-                button("Until tomorrow") { breaks.pauseUntilTomorrow() }.accessibilityLabel("Pause until tomorrow")
+                button("Tomorrow") { breaks.pauseUntilTomorrow() }.accessibilityLabel("Pause until tomorrow")
             }
             Spacer()
             Text("\(breaks.stats.today.completed) taken, \(breaks.stats.today.skipped) skipped")

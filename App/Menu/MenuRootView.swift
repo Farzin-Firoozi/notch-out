@@ -18,11 +18,13 @@ struct MenuRootView: View {
                     .frame(width: isExpanded ? nil : size.width, height: isExpanded ? nil : size.height, alignment: .top)
                     .background(.black)
                     .clipShape(NotchShape(flare: isExpanded ? 10 : 0, bottomRadius: isExpanded ? 26 : 8))
+                    .castsSurfaceShadow()
                     .opacity(reduceMotion && !model.isOpen ? 0 : 1)
             case .pill:
                 content(headerHeight: 40, gap: 0)
                     .background(.black, in: .rect(cornerRadius: 24, style: .continuous))
                     .overlay { RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.white.opacity(0.12)) }
+                    .castsSurfaceShadow()
                     .scaleEffect(isExpanded ? 1 : 0.9, anchor: .top)
                     .padding(.top, layout.rowOffset)
                     .opacity(model.isOpen ? 1 : 0)

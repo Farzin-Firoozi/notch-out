@@ -115,6 +115,28 @@ import Testing
         try await closeNow(controller)
     }
 
+    @Test func theShadowLetsClicksThroughAndGoesWithThePanel() async throws {
+        let controller = makeController()
+        controller.show(Self.nudge)
+        let panel = try #require(controller.panels[1])
+        let shadow = try #require(panel.shadowPanel)
+        #expect(shadow.isVisible)
+        #expect(shadow.ignoresMouseEvents)
+        #expect(!shadow.canBecomeKey)
+        #expect(shadow.frame.maxY == panel.frame.maxY)
+        #expect(shadow.frame.midX == panel.frame.midX)
+
+        var moved = Self.laptop
+        moved.frame.origin.x = 300
+        displays.list = [moved]
+        controller.reconcile()
+        #expect(!shadow.isVisible)
+        #expect(panel.shadowPanel?.frame.midX == moved.frame.midX)
+        let newShadow = panel.shadowPanel
+        try await closeNow(controller)
+        #expect(newShadow?.isVisible == false)
+    }
+
     @Test func panelNeverTakesFocus() async throws {
         let controller = makeController()
         controller.show(Self.nudge)
