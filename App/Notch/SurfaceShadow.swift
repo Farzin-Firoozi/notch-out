@@ -51,7 +51,7 @@ struct SurfaceShadow: View {
 
     private static let shade = stops(.black, strength: 0.7)
     /// Softer, as bright light is harder on the eyes.
-    private static let glow = stops(.white, strength: 0.5)
+    private static let glow = stops(.white, strength: 0.25)
 
     /// Fades out along a smooth curve, so no edge shows.
     private static func stops(_ color: Color, strength: Double) -> [Gradient.Stop] {
