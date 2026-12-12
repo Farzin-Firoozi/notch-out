@@ -48,7 +48,7 @@ struct NotchLineView: View {
     private func label(_ emoji: String, _ message: String) -> some View {
         HStack(spacing: 7) {
             Text(emoji).accessibilityHidden(true)
-            Text(message)
+            Text(message).fixedSize()
         }
     }
 
@@ -81,6 +81,9 @@ struct NotchButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(size: 11.5, weight: .semibold))
+            // Never shortened to "Snoo…", however little room the row is offered.
+            .lineLimit(1)
+            .fixedSize()
             .foregroundStyle(isProminent ? .black : .white)
             .padding(.horizontal, 10)
             .frame(height: 21)
