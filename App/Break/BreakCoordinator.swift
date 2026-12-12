@@ -76,9 +76,6 @@ final class BreakCoordinator {
     #endif
 
     @ObservationIgnored private var scheduler: BreakScheduler
-    /// In English.
-    @ObservationIgnored private let tips: [Tip]
-    @ObservationIgnored private var language: Language
     @ObservationIgnored private let notch: NotchController
     @ObservationIgnored private let system: System
     @ObservationIgnored private var timer: Timer?
@@ -104,11 +101,7 @@ final class BreakCoordinator {
         }
         self.settings = settings
         self.stats = stats
-        self.tips = tips
-        language = settings.strings.language
-        scheduler = BreakScheduler(
-            settings: schedulerSettings(settings.values), tips: TipsProvider(tips: settings.strings.tips(tips))
-        )
+        scheduler = BreakScheduler(settings: schedulerSettings(settings.values), tips: TipsProvider(tips: tips))
         self.notch = notch
         self.system = system
         notch.preference = settings.values.display
@@ -124,10 +117,6 @@ final class BreakCoordinator {
         settings.onChange = { [weak self] values in
             guard let self else { return }
             scheduler.apply(schedulerSettings(values))
-            if language != settings.strings.language {
-                language = settings.strings.language
-                scheduler.replaceTips(TipsProvider(tips: settings.strings.tips(tips)))
-            }
             if self.notch.preference != values.display { self.notch.preference = values.display }
             render()
         }
@@ -287,22 +276,26 @@ final class BreakCoordinator {
 }
 
 extension NotchContent {
-    /// `nil` when the notch should be closed.
+    /// `nil` when the notch should be closed. The scheduler keeps its tips in English.
     init?(_ scheduler: BreakScheduler, now: TimeInterval, strings: Strings) {
         switch scheduler.phase {
         case .working:
             return nil
-        case .tip(let tip, _):
+        case .tip(let english, _):
+            let tip = strings.tip(english)
             self = .tip(emoji: tip.emoji, message: tip.text)
-        case .nudge(let kind, let tip, _):
+        case .nudge(let kind, let english, _):
+            let tip = strings.tip(english)
             let duration = kind == .eye ? scheduler.settings.eyeDuration : scheduler.settings.movementDuration
             self = .nudge(emoji: tip.emoji, message: tip.message(duration: strings.duration(duration)))
-        case .onBreak(_, let tip, _, let duration):
+        case .onBreak(_, let english, _, let duration):
+            let tip = strings.tip(english)
             self = .countdown(
                 emoji: tip.emoji, message: tip.short ?? tip.text,
                 remaining: scheduler.remaining(now: now), total: Int(duration)
             )
-        case .done(let tip, _):
+        case .done(let english, _):
+            let tip = english.map(strings.tip)
             self = .done(emoji: tip?.emoji ?? "✓", message: tip?.text ?? "")
         case .starRequest:
             self = .starRequest

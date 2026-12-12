@@ -1,4 +1,5 @@
 import AppKit
+import NotchOutCore
 import SwiftUI
 
 /// Leads to the new version the way this copy was installed: with Homebrew or from the website.

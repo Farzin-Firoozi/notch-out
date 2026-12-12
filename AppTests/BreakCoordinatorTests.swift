@@ -197,6 +197,18 @@ import Testing
         #expect(AppSettings(defaults: defaults).values.language == nil)
     }
 
+    @Test func changingTheLanguageTranslatesTheNudgeOnScreen() throws {
+        let coordinator = try makeCoordinator()
+        run(coordinator, 62)
+        guard case .nudge(let emoji, let english) = coordinator.shown else { Issue.record("no nudge"); return }
+        coordinator.settings.values.language = .persian
+        guard case .nudge(_, let persian) = coordinator.shown else { Issue.record("no nudge"); return }
+        #expect(persian != english)
+        #expect(!persian.contains { $0.isASCII && $0.isLetter })
+        coordinator.settings.values.language = .english
+        #expect(coordinator.shown == .nudge(emoji: emoji, message: english))
+    }
+
     @Test func breaksAreCountedAndSurviveARestart() throws {
         let coordinator = try makeCoordinator()
         coordinator.startBreak()

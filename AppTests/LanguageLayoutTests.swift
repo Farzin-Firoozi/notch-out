@@ -18,7 +18,7 @@ import Testing
             let width = width(NotchLineView(content: content, actions: NotchActions()), strings)
             #expect(width <= limit, "\(language.rawValue) \(id)")
         }
-        for tip in strings.tips(try TipsProvider.bundledTips()) {
+        for tip in try TipsProvider.bundledTips().map(strings.tip) {
             switch tip.type {
             case .micro: check(.tip(emoji: tip.emoji, message: tip.text), tip.id)
             case .done: check(.done(emoji: tip.emoji, message: tip.text), tip.id)

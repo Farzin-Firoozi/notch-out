@@ -30,8 +30,15 @@ public enum Language: String, CaseIterable, Sendable {
 
     public var isRightToLeft: Bool { self == .persian || self == .arabic }
 
-    /// For dates. Plain Arabic would use Latin digits.
-    public var locale: Locale { Locale(identifier: self == .arabic ? "ar@numbers=arab" : rawValue) }
+    /// For dates. English keeps the order of the user's own region.
+    public var locale: Locale {
+        switch self {
+        case .english where Locale.current.language.languageCode == .english: .current
+        // Plain Arabic would use Latin digits.
+        case .arabic: Locale(identifier: "ar@numbers=arab")
+        default: Locale(identifier: rawValue)
+        }
+    }
 
     /// `nil` for the system font.
     public var fontName: String? { isRightToLeft ? "Vazirmatn" : nil }
@@ -100,10 +107,10 @@ public struct Strings: Sendable {
         return parts.compactMap { $0 }.joined(separator: " ")
     }
 
-    public func tips(_ english: [Tip]) -> [Tip] {
-        english.map { tip in
-            guard let translated = translatedTips[tip.id] else { return tip }
-            return Tip(id: tip.id, type: tip.type, emoji: tip.emoji, text: translated.text, short: translated.short)
-        }
+    public func tip(_ english: Tip) -> Tip {
+        guard let translated = translatedTips[english.id] else { return english }
+        return Tip(
+            id: english.id, type: english.type, emoji: english.emoji, text: translated.text, short: translated.short
+        )
     }
 }
