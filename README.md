@@ -6,6 +6,8 @@
 
 <p align="center"><b>Look out for your eyes, with Notch Out.</b></p>
 
+<p align="center"><a href="https://notch-out.vercel.app">notch-out.vercel.app</a></p>
+
 A tiny native macOS menu bar app that nudges you to rest your eyes, right from the MacBook notch. One line, no full-screen takeovers, no accounts, no network calls.
 
 ![The notch grows into a one-line nudge, counts down a break, then opens into the menu and the settings](docs/demo.gif)

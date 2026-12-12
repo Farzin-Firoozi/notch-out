@@ -12,3 +12,6 @@ xcuserdata/
 
 # Local build plan (not part of the app)
 /PLAN.md
+
+# Link to the Vercel project
+.vercel
