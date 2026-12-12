@@ -7,6 +7,17 @@
 <meta name="description" content="A tiny, free Mac app that lives in the notch and nudges you to rest your eyes. No account, no tracking, no special permissions.">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="https://notch-out.vercel.app/">
+<link rel="alternate" hreflang="x-default" href="https://notch-out.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://notch-out.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://notch-out.vercel.app/?lang=es">
+<link rel="alternate" hreflang="pt-BR" href="https://notch-out.vercel.app/?lang=pt-BR">
+<link rel="alternate" hreflang="tr" href="https://notch-out.vercel.app/?lang=tr">
+<link rel="alternate" hreflang="ru" href="https://notch-out.vercel.app/?lang=ru">
+<link rel="alternate" hreflang="fa" href="https://notch-out.vercel.app/?lang=fa">
+<link rel="alternate" hreflang="ar" href="https://notch-out.vercel.app/?lang=ar">
+<link rel="alternate" hreflang="hi" href="https://notch-out.vercel.app/?lang=hi">
+<link rel="alternate" hreflang="zh-Hans" href="https://notch-out.vercel.app/?lang=zh-Hans">
+<link rel="alternate" hreflang="ja" href="https://notch-out.vercel.app/?lang=ja">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://notch-out.vercel.app/">
 <meta property="og:title" content="Notch Out. Look out for your eyes.">
@@ -16,6 +27,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="language.js"></script>
 <script>
   // The page reads as a normal document until this says motion is welcome.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')
@@ -32,10 +44,14 @@
   <nav aria-label="Main">
     <a class="brand" href="#top">Notch Out</a>
     <a href="#hour">Breaks</a>
-    <a href="#manners">Smart pause</a>
+    <a href="#manners">Smart Pause</a>
     <a href="#privacy">Privacy</a>
   </nav>
   <div class="right">
+    <label class="language">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5.2 5.4 5.2 13 0 18.4M12 2.8c-5.2 5.4-5.2 13 0 18.4"/></svg>
+      <select id="language" aria-label="Language"></select>
+    </label>
     <a class="gh" href="https://github.com/Farzin-Firoozi/notch-out">GitHub</a>
     <button id="eye-button" type="button" aria-label="Open the Notch Out menu" aria-expanded="false" aria-controls="notch">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.1" fill="currentColor" stroke="none"/></svg>
@@ -120,7 +136,7 @@ print(blinks) <s>// 4</s></code></pre></div>
         <p data-cap="again"><b>And another.</b> Busy? Snooze it for 5&nbsp;minutes.</p>
         <p data-cap="long"><b>Long break.</b> Every hour, 2 minutes for the rest of&nbsp;you.</p>
       </div>
-      <div class="track" aria-hidden="true"><i></i><span style="left:33.333%"></span><span style="left:66.666%"></span><span class="long" style="left:100%"></span></div>
+      <div class="track" aria-hidden="true"><i></i><span style="inset-inline-start:33.333%"></span><span style="inset-inline-start:66.666%"></span><span class="long" style="inset-inline-start:100%"></span></div>
     </div>
   </section>
 
@@ -183,7 +199,7 @@ print(blinks) <s>// 4</s></code></pre></div>
         <path class="lashes" d="M70 176l-17 23M134 196l-9 27M200 203v29M266 196l9 27M330 176l17 23"/>
       </svg>
       <h2>Give your eyes a&nbsp;break.</h2>
-      <p class="lede">Free and open source. For macOS 14 or later, on Apple silicon and Intel. No notch? A small pill does the same&nbsp;job.</p>
+      <p class="lede">Free and open source, in 10 languages. For macOS 14 or later, on Apple silicon and Intel. No notch? A small pill does the same&nbsp;job.</p>
       <div class="brew"><code>brew install --cask farzin-firoozi/tap/notch-out</code><button class="cap light" type="button" data-act="copy">Copy</button></div>
       <p class="alt"><a href="https://github.com/Farzin-Firoozi/notch-out/releases/latest">Or download the zip</a></p>
       <p class="fine">Notch Out isn’t notarized by Apple, so macOS blocks the first launch of the zip. Open it once, then choose Open Anyway in System Settings, under Privacy &amp; Security. Homebrew takes care of this for&nbsp;you.</p>
@@ -197,6 +213,6 @@ print(blinks) <s>// 4</s></code></pre></div>
 <script src="vendor/SplitText.min.js" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="world.js" defer></script>
-<script src="site.js" defer></script>
+<script src="site.js" type="module"></script>
 </body>
 </html>

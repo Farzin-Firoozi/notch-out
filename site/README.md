@@ -25,7 +25,14 @@ The page is a Mac screen and the notch tells the story. Scrolling takes your eye
 ## Files
 
 - `site.js`: the notch, and what it and the view do at each point of the scroll (`SCENES`).
+- `language.js` and `languages/`: the translations. See below.
 - `world.js`: the view, drawn by one WebGL shader. `focus`, `day`, `zoom` and `shade` control it.
 - `vendor/`: GSAP with ScrollTrigger and SplitText ([license](https://gsap.com/standard-license)), and Lenis (MIT).
 
 Everything moves with one ease, and only the notch springs. With Reduce Motion the page is a normal, still document. Keep the text in step with what the app does.
+
+## Languages
+
+The page is written in English, in `index.html` and `site.js`. `languages/<code>.json` holds the other languages, with the English text as the key, so whatever is missing stays in English. A visitor gets the language of their browser, the one they picked in the menu bar, or the one in the address (`/?lang=fa`).
+
+After changing any text, change the key in every file too. `python3 scripts/check-site-languages.py` (part of `make test`) lists what is missing. The menu and the tips use the same words as the app. Persian and Arabic run from right to left in Vazirmatn ([license](assets/Vazirmatn-OFL.txt)).

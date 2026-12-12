@@ -1,3 +1,5 @@
+await Language.ready
+const { t, digits } = Language
 gsap.registerPlugin(ScrollTrigger, SplitText)
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const moving = document.documentElement.classList.contains('motion')
@@ -30,13 +32,13 @@ const Notch = (() => {
   const closed = () => ({ width: narrow.matches ? 120 : 190, height: 36 })
 
   function fill([emoji, long, short], kind) {
-    const text = kind === 'nudge' && narrow.matches && short || long
+    const text = t(kind === 'nudge' && narrow.matches && short || long)
     line.replaceChildren()
     const add = (tag, cls, content) => { const e = document.createElement(tag); if (cls) e.className = cls; if (content) e.textContent = content; line.append(e); return e }
     add('span', '', emoji).setAttribute('aria-hidden', 'true'); add('span', 'text', text)
     if (kind === 'nudge') {
       for (const [label, act, light] of [['Start', 'start', true], ['Snooze', 'snooze', false]]) {
-        const b = add('button', 'cap' + (light ? ' light' : ''), label); b.type = 'button'; b.dataset.act = act
+        const b = add('button', 'cap' + (light ? ' light' : ''), t(label)); b.type = 'button'; b.dataset.act = act
       }
     }
     if (kind === 'count') { add('span', 'meter').append(document.createElement('i')); add('span', 'sec') }
@@ -58,22 +60,22 @@ const Notch = (() => {
     if (view === line) fill(message, kind)
     if (view) view.hidden = false
     const size = view ? { width: view.offsetWidth, height: view.offsetHeight } : closed()
-    const open = !!view, t = moving ? 1 : 0
-    gsap.to(surface, { ...size, duration: t * (open ? .95 : .55), ease: open ? 'elastic.out(1, .82)' : EASE, overwrite: true })
-    gsap.to(clip, { '--r': open ? (page ? '28px' : '20px') : '9px', duration: t * .4, overwrite: true })
-    gsap.to(glow, { opacity: open ? 1 : 0, duration: t * .7, ease: EASE, overwrite: true })
+    const open = !!view, pace = moving ? 1 : 0
+    gsap.to(surface, { ...size, duration: pace * (open ? .95 : .55), ease: open ? 'elastic.out(1, .82)' : EASE, overwrite: true })
+    gsap.to(clip, { '--r': open ? (page ? '28px' : '20px') : '9px', duration: pace * .4, overwrite: true })
+    gsap.to(glow, { opacity: open ? 1 : 0, duration: pace * .7, ease: EASE, overwrite: true })
     const out = ghost || (before !== view ? before : null)
-    if (out) gsap.to(out, { opacity: 0, duration: t * .18, overwrite: true, onComplete() { if (ghost) ghost.remove(); else if (view !== out) out.hidden = true } })
-    if (view) gsap.fromTo(view, { opacity: 0 }, { opacity: 1, duration: t * .35, delay: t * .12, overwrite: true })
+    if (out) gsap.to(out, { opacity: 0, duration: pace * .18, overwrite: true, onComplete() { if (ghost) ghost.remove(); else if (view !== out) out.hidden = true } })
+    if (view) gsap.fromTo(view, { opacity: 0 }, { opacity: 1, duration: pace * .35, delay: pace * .12, overwrite: true })
     const isMenu = !!page
     document.body.classList.toggle('notch-open', open)
     eye.setAttribute('aria-expanded', isMenu)
-    eye.setAttribute('aria-label', isMenu ? 'Close the Notch Out menu' : 'Open the Notch Out menu')
+    eye.setAttribute('aria-label', t(isMenu ? 'Close the Notch Out menu' : 'Open the Notch Out menu'))
   }
   function count(left, total) {
     const bar = $('.meter i', line), sec = $('.sec', line); if (!bar) return
     bar.style.transform = `scaleX(${left / total})`
-    sec.textContent = Math.ceil(left) + 's'
+    sec.textContent = t('{seconds}s', { seconds: digits(Math.ceil(left)) })
   }
   return { show, count, get key() { return key }, get isMenu() { return view === views.home || view === views.settings } }
 })()
@@ -173,13 +175,13 @@ const actions = {
   start: () => startBreak(),
   'start-long': () => startBreak('Stretch, or just wander…'),
   snooze: () => note(['💤', 'Snoozed. See you in 5 minutes'], 3),
-  pause: b => note(['⏸️', `Paused for ${b.textContent}`], 3),
+  pause: b => note(['⏸️', t('Paused for {time}', { time: b.textContent })], 3),
   tip: () => note(gsap.utils.random(TIPS)),
   settings: () => { take('menu'); say.menu('settings') },
   home: () => { take('menu'); say.menu('home') },
   async copy(button) {
-    try { await navigator.clipboard.writeText($('.brew code').textContent); button.textContent = 'Copied' } catch { getSelection().selectAllChildren($('.brew code')); button.textContent = 'Press ⌘C' }
-    gsap.delayedCall(2, () => { button.textContent = 'Copy' })
+    try { await navigator.clipboard.writeText($('.brew code').textContent); button.textContent = t('Copied') } catch { getSelection().selectAllChildren($('.brew code')); button.textContent = t('Press ⌘C') }
+    gsap.delayedCall(2, () => { button.textContent = t('Copy') })
   },
 }
 document.addEventListener('click', e => {
@@ -191,12 +193,14 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && (hold || Notch.isMe
 addEventListener('pointermove', e => { if (moving && e.pointerType === 'mouse') pointer = e.clientX / innerWidth * 2 - 1 }, { passive: true })
 
 for (const [name, rgb] of Object.entries(GLOWS)) {
-  const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', rgb); b.ariaLabel = name; b.setAttribute('aria-pressed', name === 'White')
+  const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', rgb); b.ariaLabel = t(name); b.setAttribute('aria-pressed', name === 'White')
   b.onclick = () => { take('menu'); $$('.swatches button').forEach(o => o.setAttribute('aria-pressed', o === b)); $('#notch').style.setProperty('--glow', rgb) }
   $('.swatches').append(b)
 }
-for (const [id, unit] of [['strength', v => v / 100], ['size', v => v / 100]]) {
-  $('#' + id).addEventListener('input', e => { take('menu'); $('#notch').style.setProperty('--' + id, unit(e.target.value)); e.target.nextElementSibling.textContent = +e.target.value ? e.target.value + '%' : 'Off' })
+for (const id of ['strength', 'size']) {
+  const slider = $('#' + id), write = () => { slider.nextElementSibling.textContent = +slider.value ? t('{percent}%', { percent: digits(slider.value) }) : t('Off') }
+  slider.addEventListener('input', () => { take('menu'); $('#notch').style.setProperty('--' + id, slider.value / 100); write() })
+  write()
 }
 // The timers in the menu really run.
 const began = Date.now()
@@ -204,7 +208,7 @@ function timers() {
   const gone = (Date.now() - began) / 1000
   for (const [n, total, at] of [['small', 1200, 768], ['long', 3600, 1968]]) {
     const left = ((at - gone) % total + total) % total
-    $(`[data-timer=${n}]`).textContent = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`
+    $(`[data-timer=${n}]`).textContent = digits(`${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`)
     $(`[data-bar=${n}]`).style.transform = `scaleX(${left / total})`
   }
 }
@@ -217,7 +221,7 @@ for (let r = 0; r < 3; r++) {
   const row = document.createElement('div')
   for (const copy of [0, 1]) for (const tip of TIPS.slice(r * 7, r * 7 + 7)) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'tip'
-    b.innerHTML = '<span aria-hidden="true"></span><span></span>'; b.children[0].textContent = tip[0]; b.children[1].textContent = tip[1]
+    b.innerHTML = '<span aria-hidden="true"></span><span></span>'; b.children[0].textContent = tip[0]; b.children[1].textContent = t(tip[1])
     if (copy) { b.tabIndex = -1; b.ariaHidden = 'true' }
     b.onclick = () => note(tip)
     row.append(b)
@@ -275,22 +279,23 @@ function animate() {
   })
 
   // Hour: the scroll is the clock.
-  const clock = $('.clock')
+  const clock = $('.clock'); clock.textContent = digits('9:00')
   scene('hour', tl => {
     tl.fromTo(clock, { scale: .8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .05, ease: 'power2.out' }, 0)
     tl.fromTo('.track i', { scaleX: 0 }, { scaleX: 0, duration: .001 }, 0)
     for (let i = 1; i < HOUR.length; i++) tl.to('.track i', { scaleX: HOUR[i][1] / 60, duration: HOUR[i][0] - HOUR[i - 1][0] }, HOUR[i - 1][0])
     ;[[.24, 1], [.5, 2], [.78, 3]].forEach(([at, i]) => tl.fromTo($$('.track span')[i - 1], { scale: .7, opacity: .45 }, { scale: 1.35, opacity: 1, duration: .02 }, at - .01))
     beat(tl, '[data-cap=work]', .03, .23, .03); beat(tl, '[data-cap=small]', .24, .42, .03); beat(tl, '[data-cap=again]', .5, .7, .03); beat(tl, '[data-cap=long]', .78, 0, .03)
-    tl.eventCallback('onUpdate', () => { const m = Math.round(minuteAt(tl.progress())); const t = m === 60 ? '10:00' : `9:${String(m).padStart(2, '0')}`; if (clock.textContent !== t) clock.textContent = t })
+    tl.eventCallback('onUpdate', () => { const m = Math.round(minuteAt(tl.progress())); const now = digits(m === 60 ? '10:00' : `9:${String(m).padStart(2, '0')}`); if (clock.textContent !== now) clock.textContent = now })
   })
 
   // Manners: three times it holds back, then one good moment.
-  const typed = $('.typed'), words = typed.textContent
+  // Whole characters, so no accent or vowel sign is cut off from its letter.
+  const typed = $('.typed'), letters = [...new Intl.Segmenter(Language.code).segment(typed.textContent)].map(s => s.segment)
   scene('manners', tl => {
     const n = { c: 0 }
     tl.fromTo('[data-m=type]', enter, { ...rest, duration: .04 }, .01)
-    tl.to(n, { c: words.length, duration: .19, onUpdate: () => { typed.textContent = words.slice(0, Math.round(n.c)) + '|' } }, .03)
+    tl.to(n, { c: letters.length, duration: .19, onUpdate: () => { typed.textContent = letters.slice(0, Math.round(n.c)).join('') + '|' } }, .03)
     tl.to('[data-m=type]', { ...leave, duration: .035 }, .235)
     tl.fromTo('.bars', { '--bars': 0 }, { '--bars': 1, duration: .05, ease: 'power2.inOut' }, .26)
     beat(tl, '[data-m=film]', .28, .49, .04)

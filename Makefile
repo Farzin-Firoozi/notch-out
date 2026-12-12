@@ -6,6 +6,7 @@ generate:
 	xcodegen generate
 
 test: generate
+	python3 scripts/check-site-languages.py
 	cd Packages/NotchOutCore && swift test
 	$(XCODEBUILD) test
 
