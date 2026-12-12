@@ -108,7 +108,7 @@ private struct TimerCard: View {
                 Text("Waiting for a good moment").font(.system(size: 11)).foregroundStyle(.white.opacity(0.6))
                     .frame(height: 4)
             } else {
-                ProgressLine(fraction: timer.fraction, width: 206).frame(height: 4)
+                ProgressLine(fraction: timer.fraction, width: 238).frame(height: 4)
             }
         }
         .padding(14)

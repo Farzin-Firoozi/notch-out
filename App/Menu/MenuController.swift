@@ -147,7 +147,8 @@ struct MenuActions {
 }
 
 final class MenuPanel: OverlayPanel {
-    static let contentWidth: CGFloat = 520
+    /// Wide enough for the settings tabs at their natural width. Any narrower and they can push the page past the edges.
+    static let contentWidth: CGFloat = 584
     private static let height: CGFloat = 580
     /// Room for the flared corners and the spring overshoot.
     private static let margin: CGFloat = 40

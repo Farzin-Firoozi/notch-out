@@ -19,8 +19,10 @@ struct MenuSettingsView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            .padding(.horizontal, 10)
-            .padding(.top, 8)
+            // In line with the cards of the form below.
+            .padding(.horizontal, 20)
+            .padding(.top, 22)
+            .padding(.bottom, 14)
             Group {
                 switch tab {
                 case .general: GeneralSettings(values: $settings.values)
@@ -33,6 +35,7 @@ struct MenuSettingsView: View {
             .scrollContentBackground(.hidden)
             .frame(height: 420)
         }
+        .padding(.horizontal, 10)
         .padding(.bottom, 12)
     }
 }

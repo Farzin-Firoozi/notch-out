@@ -80,4 +80,23 @@ import Testing
         #expect(!notch.model.isOpen)
         try await waitForClose(menu)
     }
+
+    @Test func settingsTabsFitInsideTheMenu() async throws {
+        let (_, _, menu) = try make()
+        menu.open(on: Self.laptop, page: .settings)
+        try await Task.sleep(for: .milliseconds(700))
+        let panel = try #require(menu.panel)
+        let tabs = try #require(panel.contentView.flatMap(Self.findTabs))
+        let frame = tabs.convert(tabs.bounds, to: nil)
+        #expect(tabs.fittingSize.width <= frame.width)
+        let edge = (panel.frame.width - MenuPanel.contentWidth) / 2
+        #expect(frame.minX >= edge + 30)
+        #expect(frame.maxX <= panel.frame.width - edge - 30)
+        menu.close()
+        try await waitForClose(menu)
+    }
+
+    private static func findTabs(in view: NSView) -> NSSegmentedControl? {
+        (view as? NSSegmentedControl) ?? view.subviews.lazy.compactMap(findTabs).first
+    }
 }
