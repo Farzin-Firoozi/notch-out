@@ -1,4 +1,4 @@
-.PHONY: generate test build run hooks
+.PHONY: generate test build run hooks release
 
 XCODEBUILD = xcodebuild -project NotchOut.xcodeproj -scheme NotchOut -configuration Debug -derivedDataPath build
 
@@ -18,3 +18,6 @@ run: build
 
 hooks:
 	git config core.hooksPath .githooks
+
+release:
+	./scripts/release.sh
