@@ -42,6 +42,11 @@ ARCHS="$(lipo -archs "$OUT/Contents/MacOS/NotchOut")"
 for file in AppIcon.icns tip.m4a nudge.m4a success.m4a NotchOutCore_NotchOutCore.bundle; do
   [[ -e "$OUT/Contents/Resources/$file" ]] || die "missing $file"
 done
+# The app would fall back to English or the system font without a word.
+for file in Vazirmatn.ttf $(cd Packages/NotchOutCore/Sources/NotchOutCore/Resources/Languages && ls -- *.json); do
+  [[ -e "$OUT/Contents/Resources/NotchOutCore_NotchOutCore.bundle/Contents/Resources/$file" ]] || die "missing $file"
+done
+[[ -z "$(find "$OUT" -name '.*')" ]] || die "hidden files left in the app"
 
 mv "$CHECK/$ZIP" dist/
 (cd dist && shasum -a 256 "$ZIP" > "$ZIP.sha256")
