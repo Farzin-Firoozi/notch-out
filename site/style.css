@@ -84,7 +84,7 @@ h2 { font-size: clamp(36px, 5.4vw, 80px); }
 .rows { margin: 64px -24px 0; display: grid; gap: 14px; overflow: hidden; } .rows > div { display: flex; gap: 14px; width: max-content; will-change: transform; }
 .tip { display: flex; gap: 12px; align-items: center; height: 62px; padding: 0 24px 0 20px; border-radius: 99px; background: #000; font-size: 18px; font-weight: 500; white-space: nowrap; transition: background .2s; } .tip:hover { background: #22283a; }
 .nos { list-style: none; padding: 0; font-size: clamp(38px, 8.2vw, 126px); letter-spacing: -.042em; line-height: 1.1; }
-#privacy { padding-block: 24vh; } #privacy .lede { margin-top: 56px; }
+#friends { padding-block: 24vh 8vh; } #privacy { padding-block: 24vh; } #privacy .lede { margin-top: 56px; }
 .end { min-height: 100svh; align-content: center; gap: 20px; padding-bottom: 110px; } #big-eye { width: min(330px, 62vw); overflow: visible; } #big-eye .white { fill: #fff; } #big-eye .lashes { stroke: #fff; stroke-width: 9; stroke-linecap: round; opacity: 0; }
 #big-eye .lid { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
 .brew { display: flex; align-items: center; gap: 14px; max-width: 100%; background: #000; border-radius: 99px; padding: 10px 12px 10px 24px; margin-top: 12px; } .brew code { font: 500 16px/1.4 ui-monospace, "SF Mono", Menlo, monospace; overflow-x: auto; white-space: nowrap; scrollbar-width: none; } .brew .cap { height: 36px; min-width: 78px; font-size: 14.5px; flex: none; }

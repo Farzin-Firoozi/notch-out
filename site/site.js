@@ -115,6 +115,7 @@ const SCENES = {
     notch: p => p < .06 || p > .95 ? say.closed() : say.menu(p < .5 ? 'home' : 'settings'),
   },
   tips: { world: p => ({ focus: .2, day: .77 + .05 * p, zoom: 1.25, shade: .45 }), notch: say.closed },
+  friends: { world: p => ({ focus: .2, day: .82 + .02 * p, zoom: 1.22, shade: .48 }), notch: say.closed },
   privacy: { world: p => ({ focus: .2 + .5 * p, day: .84 + .1 * p, zoom: 1.2, shade: .5 }), notch: say.closed },
   get: {
     world: p => ({ focus: 1, day: 1, zoom: 1.15, shade: .3 }),
@@ -310,7 +311,7 @@ function animate() {
     speed += ((over ? .15 : 1) - speed) * .08
     for (const d of drift) { const half = (d.row.scrollWidth + 14) / 2; d.x += d.dir * (dt * .035 * speed + Math.abs(lenis.velocity) * .35); d.x = gsap.utils.wrap(-half, 0, d.x); d.row.style.transform = `translate3d(${d.x}px,0,0)` }
   })
-  for (const el of ['#tips h2', '#tips .lede', '#privacy .lede']) gsap.from(el, { y: 60, autoAlpha: 0, filter: 'blur(14px)', duration: 1, ease: EASE, scrollTrigger: { trigger: el, start: 'top 86%' } })
+  for (const el of ['#tips h2', '#tips .lede', '#friends h2', '#friends .lede', '#privacy .lede']) gsap.from(el, { y: 60, autoAlpha: 0, filter: 'blur(14px)', duration: 1, ease: EASE, scrollTrigger: { trigger: el, start: 'top 86%' } })
   $$('.nos li').forEach(li => gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 78%', end: 'top 34%', scrub: true } }).fromTo(li, { opacity: .16, scale: .94 }, { opacity: 1, scale: 1, ease: 'none' }))
 
   // The end: the eye follows you, blinks, and finally rests.

@@ -31,6 +31,8 @@ A tiny native macOS menu bar app that nudges you to rest your eyes, right from t
 
 🔒 It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
 
+🤝 It works alongside other notch apps: it shows one line just below the notch for a few seconds, then it is gone.
+
 🔄 Once a week it asks GitHub whether there is a new version, and tells you in the menu. It sends nothing about you or your breaks, installs nothing by itself, and makes no other network request. Turn it off under Settings → About.
 
 ## 📦 Install

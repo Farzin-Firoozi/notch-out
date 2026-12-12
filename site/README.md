@@ -18,6 +18,7 @@ The page is a Mac screen and the notch tells the story. Scrolling takes your eye
 | `manners` | It waits while you type, watch and talk. |
 | `menu` | The notch opens into the app's menu. The controls work. |
 | `tips` | Rows of real tips. |
+| `friends` | It shares the notch with other notch apps. |
 | `privacy` | Four things it does not do. |
 | `get` | Night. The eye follows you, then falls asleep. |
 
