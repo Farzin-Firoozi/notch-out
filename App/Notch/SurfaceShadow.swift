@@ -22,8 +22,8 @@ private struct SurfaceReporter: ViewModifier {
     }
 }
 
-/// A large soft shadow that spreads from the top centre of the surface and lifts it off the screen.
-/// It glows white in Dark Mode, where a black one would not show.
+/// A large soft glow that spreads from the top centre of the surface and lifts it off the screen.
+/// Always white, as the surface is always black.
 struct SurfaceShadow: View {
     static let sideSpread: CGFloat = 280
     static let bottomSpread: CGFloat = 240
@@ -31,14 +31,13 @@ struct SurfaceShadow: View {
     let surface: SurfaceState
     let isPill: Bool
     let isOpen: () -> Bool
-    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         GeometryReader { proxy in
             let frame = surface.frame
             // The notch casts its shadow from the edge of the screen, the pill from its own middle.
             let centerY = isPill ? frame.midY : 0
-            EllipticalGradient(stops: colorScheme == .dark ? Self.glow : Self.shade, center: .center, startRadiusFraction: 0, endRadiusFraction: 0.5)
+            EllipticalGradient(stops: Self.stops, center: .center, startRadiusFraction: 0, endRadiusFraction: 0.5)
                 .frame(
                     width: frame.width + Self.sideSpread * 2,
                     height: (frame.maxY - centerY + Self.bottomSpread) * 2
@@ -49,17 +48,13 @@ struct SurfaceShadow: View {
         .accessibilityHidden(true)
     }
 
-    private static let shade = stops(.black, strength: 0.7)
-    /// Softer, as bright light is harder on the eyes.
-    private static let glow = stops(.white, strength: 0.12)
+    private static let strength = 0.12
 
     /// Fades out along a smooth curve, so no edge shows.
-    private static func stops(_ color: Color, strength: Double) -> [Gradient.Stop] {
-        (0...16).map { step in
-            let distance = Double(step) / 16
-            let fade = (1 + cos(.pi * distance)) / 2
-            return .init(color: color.opacity(strength * fade), location: distance)
-        }
+    private static let stops: [Gradient.Stop] = (0...16).map { step in
+        let distance = Double(step) / 16
+        let fade = (1 + cos(.pi * distance)) / 2
+        return .init(color: .white.opacity(strength * fade), location: distance)
     }
 }
 
