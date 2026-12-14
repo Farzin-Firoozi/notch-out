@@ -34,6 +34,8 @@ struct MenuRootView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .environment(\.colorScheme, .dark)
+        // The menu leaves the keyboard to the active app, but should not look inactive.
+        .environment(\.controlActiveState, .key)
         .localized(t)
     }
 
@@ -52,19 +54,8 @@ struct MenuRootView: View {
                         openGitHub: { breaks.openGitHub(); actions.close() }
                     )
                     .transition(.opacity)
-                case .welcome:
-                    MenuLanguagesView(selected: t.language) { language in
-                        breaks.settings.values.language = language
-                        breaks.greet()
-                        actions.close()
-                    }
-                    .transition(.opacity)
-                case .languages:
-                    MenuLanguagesView(selected: t.language) { language in
-                        breaks.settings.values.language = language
-                        model.go(to: .settings)
-                    }
-                    .transition(.opacity)
+                case .welcome, .languages:
+                    MenuLanguagesView(selected: t.language, choose: choose).transition(.opacity)
                 }
             }
         }
@@ -72,6 +63,15 @@ struct MenuRootView: View {
         .frame(width: MenuPanel.contentWidth)
         .fixedSize()
         .opacity(model.isOpen ? 1 : 0)
+    }
+
+    private func choose(_ language: Language) {
+        let isChange = language != t.language
+        breaks.settings.values.language = language
+        if model.page == .languages, !isChange { return model.go(to: .settings) }
+        // The hello takes the place of the menu.
+        breaks.greet()
+        actions.close()
     }
 
     private var title: String {

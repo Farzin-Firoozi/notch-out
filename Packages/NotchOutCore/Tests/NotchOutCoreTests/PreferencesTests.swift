@@ -29,12 +29,16 @@ import Testing
         changed.meetingApp = .off
         changed.meetingApps = ["com.example.call"]
         changed.display = .all
+        changed.showsAsPill = true
         changed.showsTimeInMenuBar = true
         changed.sound = false
         changed.glow.strength = 0
         changed.glow.size = 130
         changed.glow.color = .pink
         changed.checksForUpdates = false
+        changed.timerMinutes = 45
+        changed.opensFromNotch = false
+        changed.hapticFeedback = false
         changed.language = .persian
         // Fails when a new setting is added without being covered here.
         for (new, old) in zip(Mirror(reflecting: changed).children, Mirror(reflecting: Preferences()).children) {

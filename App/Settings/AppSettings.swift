@@ -10,7 +10,7 @@ final class AppSettings {
             guard values != oldValue else { return }
             values.save(to: defaults)
             if values.language != oldValue.language { strings = Self.strings(for: values) }
-            onChange?(values)
+            observers.forEach { $0(values) }
         }
     }
 
@@ -31,7 +31,7 @@ final class AppSettings {
 
     func rememberLanguagesWereOffered() { defaults.set(true, forKey: "hasOfferedLanguages") }
 
-    @ObservationIgnored var onChange: (@MainActor (Preferences) -> Void)?
+    @ObservationIgnored private var observers: [@MainActor (Preferences) -> Void] = []
     @ObservationIgnored private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -40,6 +40,8 @@ final class AppSettings {
         self.values = values
         strings = Self.strings(for: values)
     }
+
+    func onChange(_ observer: @escaping @MainActor (Preferences) -> Void) { observers.append(observer) }
 
     private static func strings(for values: Preferences) -> Strings { Strings(values.language ?? .best()) }
 }

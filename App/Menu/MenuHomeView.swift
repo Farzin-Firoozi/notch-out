@@ -19,6 +19,10 @@ struct MenuHomeView: View {
                     TimerCard(title: t("Long break"), symbol: "figure.walk", timer: breaks.status.long) { take(.movement) }
                 }
             }
+            TimerRow(
+                minutes: Bindable(breaks.settings).values.timerMinutes, timer: breaks.status.timer,
+                start: { breaks.startTimer(minutes: breaks.settings.values.timerMinutes) }, cancel: breaks.cancelTimer, close: close
+            )
             footer
             if let version = updates.available {
                 HStack(spacing: 6) {
@@ -128,5 +132,67 @@ private struct TimerCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.white.opacity(0.09), in: .rect(cornerRadius: 14, style: .continuous))
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// A timer for anything: set the minutes, start it, and it counts down here.
+private struct TimerRow: View {
+    @Binding var minutes: Int
+    let timer: BreakCoordinator.Status.Countdown?
+    let start: () -> Void
+    let cancel: () -> Void
+    let close: () -> Void
+    @State private var text = ""
+    @FocusState private var isTyping: Bool
+    @Environment(\.strings) private var t
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Label(t("Timer"), systemImage: "timer")
+                .appFont(12, .medium)
+                .foregroundStyle(.white.opacity(0.7))
+            Spacer()
+            if let timer {
+                ProgressLine(fraction: timer.fraction, width: 120)
+                Text(timer.text).appFont(14, .semibold, design: .rounded).monospacedDigit()
+                Button(t("Cancel"), action: cancel).buttonStyle(NotchButtonStyle(isProminent: false))
+            } else {
+                TextField(t("Timer"), text: $text)
+                    .textFieldStyle(.plain)
+                    .multilineTextAlignment(.center)
+                    .appFont(13, .semibold)
+                    .monospacedDigit()
+                    .frame(width: 40, height: 21)
+                    .background(.white.opacity(isTyping ? 0.2 : 0.1), in: .rect(cornerRadius: 6))
+                    .focused($isTyping)
+                    .onSubmit { begin() }
+                    .onExitCommand(perform: close)
+                    .onChange(of: isTyping) { if !isTyping { commit() } }
+                Text(unit).appFont(12).foregroundStyle(.white.opacity(0.7))
+                Stepper(t("Timer"), value: $minutes, in: Preferences.timerMinutesRange, step: 5).labelsHidden()
+                Button(t("Start"), action: begin)
+                    .buttonStyle(NotchButtonStyle(isProminent: true))
+                    .accessibilityLabel("\(t("Timer")): \(t("Start"))")
+            }
+        }
+        .frame(height: 22)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(.white.opacity(0.09), in: .rect(cornerRadius: 14, style: .continuous))
+        .onAppear { text = t.number(minutes) }
+        .onChange(of: minutes) { text = t.number(minutes) }
+    }
+
+    private var unit: String { t("{minutes} min", ["minutes": ""]).trimmingCharacters(in: .whitespaces) }
+
+    /// Takes over what was typed, or puts the last number back.
+    private func commit() {
+        if let typed = OneOffTimer.minutes(from: text) { minutes = typed }
+        text = t.number(minutes)
+    }
+
+    private func begin() {
+        commit()
+        start()
     }
 }

@@ -29,6 +29,8 @@ import Testing
         }
         check(.starRequest, "star")
         check(.tip(emoji: "👋", message: strings("Hello! I'll look out for your eyes")), "hello")
+        let timer = strings("Your {duration} timer is done", ["duration": strings.duration(720 * 60)])
+        check(.tip(emoji: "⏰", message: timer), "timer")
     }
 
     @Test(arguments: Language.allCases) func theMenuFits(_ language: Language) throws {
@@ -48,6 +50,9 @@ import Testing
         let limit = MenuPanel.contentWidth - 20
         breaks.tick()
         #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) home")
+        breaks.startTimer(minutes: 720)
+        #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) timer")
+        breaks.cancelTimer()
         breaks.pause(for: 12 * 60 * 60)
         #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) paused")
         breaks.resume()

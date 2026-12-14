@@ -69,7 +69,7 @@ public struct BreakScheduler {
     }
 
     static let nudgeTimeout: TimeInterval = 8
-    static let tipTimeout: TimeInterval = 6
+    public static let tipTimeout: TimeInterval = 6
     static let doneTimeout: TimeInterval = 2
     static let starRequestTimeout: TimeInterval = 12
     static let retryAfterIgnore: TimeInterval = 5 * 60
@@ -259,15 +259,18 @@ public struct BreakScheduler {
 
     /// Shows a tip on request, or swaps the one on screen. Ignored during a nudge or break.
     /// - Parameter tip: a random one when `nil`.
-    public mutating func showTip(_ tip: Tip? = nil, now: TimeInterval) {
+    /// - Returns: whether it is shown now.
+    @discardableResult
+    public mutating func showTip(_ tip: Tip? = nil, for duration: TimeInterval = tipTimeout, now: TimeInterval) -> Bool {
         switch phase {
         case .working, .tip, .done, .starRequest: break
-        case .nudge, .onBreak: return
+        case .nudge, .onBreak: return false
         }
-        guard let shown = tip ?? tips.next(.micro) else { return }
+        guard let shown = tip ?? tips.next(.micro) else { return false }
         // A given line is no tip, so it does not hold back the next one.
         if tip == nil { lastTipTime = now }
-        phase = .tip(shown, until: now + Self.tipTimeout)
+        phase = .tip(shown, until: now + duration)
+        return true
     }
 
     /// Asks for a star on GitHub. Only when nothing else is on screen.

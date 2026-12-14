@@ -29,6 +29,14 @@ final class StatusItemController: NSObject {
         menu.open(on: display(screen), page: isWaiting ? .welcome : page)
     }
 
+    /// Draws the open menu again, after a change to the look of the display.
+    func refreshMenu() {
+        guard menu.model.isOpen else { return }
+        let current = NSScreen.screens.map(display).first { $0.id == menu.displayID }
+        guard let current else { return menu.close() }
+        menu.open(on: current, page: menu.model.page)
+    }
+
     @objc private func click() {
         // With several displays every menu bar has the icon, so go by the pointer.
         let pointer = NSEvent.mouseLocation

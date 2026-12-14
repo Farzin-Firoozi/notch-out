@@ -12,6 +12,8 @@ final class BreakCoordinator {
         var resumesIn: String?
         var small = Countdown()
         var long = Countdown()
+        /// The timer the user started, if any.
+        var timer: Countdown?
 
         struct Countdown: Equatable {
             var text = ""
@@ -54,6 +56,9 @@ final class BreakCoordinator {
     static let gitHubPage = URL(string: "https://github.com/Farzin-Firoozi/notch-out")!
     /// Taken breaks before the app asks for a star, so only people who use it are asked.
     static let breaksBeforeStarRequest = 10
+    static let greetingTimeout: TimeInterval = 4
+    /// Longer than a tip, because the user is waiting for it.
+    static let timerDoneTimeout: TimeInterval = 15
     /// How long after a break it may still ask.
     private static let starRequestWindow: TimeInterval = 5 * 60
     /// Input this recent means someone is there. Longer than the pause that ends typing, shorter than any break.
@@ -79,6 +84,7 @@ final class BreakCoordinator {
     @ObservationIgnored private let notch: NotchController
     @ObservationIgnored private let system: System
     @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var oneOffTimer: OneOffTimer?
     /// Keeps App Nap from stretching the timer, which would look like sleep. The Mac may still sleep.
     @ObservationIgnored private var noAppNap: NSObjectProtocol?
     @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
@@ -114,7 +120,7 @@ final class BreakCoordinator {
             openGitHub: { [weak self] in self?.openGitHub() },
             closeStarRequest: { [weak self] in self?.closeStarRequest() }
         )
-        settings.onChange = { [weak self] values in
+        settings.onChange { [weak self] values in
             guard let self else { return }
             scheduler.apply(schedulerSettings(values))
             if self.notch.preference != values.display { self.notch.preference = values.display }
@@ -156,10 +162,20 @@ final class BreakCoordinator {
         render()
     }
 
-    /// Says hello in the chosen language, once it is picked on the very first launch.
+    /// Says hello in the language that was just chosen.
     func greet() {
         let text = settings.strings("Hello! I'll look out for your eyes")
-        scheduler.showTip(Tip(id: "hello", type: .micro, emoji: "👋", text: text), now: system.now())
+        scheduler.showTip(Tip(id: "hello", type: .micro, emoji: "👋", text: text), for: Self.greetingTimeout, now: system.now())
+        render()
+    }
+
+    func startTimer(minutes: Int) {
+        oneOffTimer = OneOffTimer(duration: TimeInterval(minutes * 60), now: system.now())
+        render()
+    }
+
+    func cancelTimer() {
+        oneOffTimer = nil
         render()
     }
 
@@ -219,12 +235,22 @@ final class BreakCoordinator {
             return found
         }
         stats.record(events)
+        announceTimer(isAway: activity.isAway)
         requestStarIfEarned(events, idle: activity.isAway ? .infinity : activity.idle)
         #if DEBUG
         let held = reasons ?? (scheduler.nextBreakIn > 0 ? [] : heldBackBy)
         if held != heldBackBy { heldBackBy = held }
         #endif
         render()
+    }
+
+    /// The user asked for it, so smart pause does not hold it back. It only waits for a nudge or break
+    /// to end, the menu to close, or someone to be there to see it.
+    private func announceTimer(isAway: Bool) {
+        guard let oneOffTimer, oneOffTimer.isDone(now: system.now()), !isAway, !isMenuOpen, !isContextMenuOpen else { return }
+        let text = settings.strings("Your {duration} timer is done", ["duration": settings.strings.duration(oneOffTimer.duration)])
+        let line = Tip(id: "timer", type: .micro, emoji: "⏰", text: text)
+        if scheduler.showTip(line, for: Self.timerDoneTimeout, now: system.now()) { self.oneOffTimer = nil }
     }
 
     /// Soon after a break, once the user is back and nothing would be interrupted. Otherwise the
@@ -270,7 +296,10 @@ final class BreakCoordinator {
             shown = visible
             if let visible { notch.show(visible) } else { notch.hide() }
         }
-        let newStatus = Status(scheduler, now: system.now(), strings: strings)
+        var newStatus = Status(scheduler, now: system.now(), strings: strings)
+        newStatus.timer = oneOffTimer.map {
+            .init(left: $0.remaining(now: system.now()), of: $0.duration, strings: strings)
+        }
         if newStatus != status { status = newStatus }
         let showsTime = settings.values.showsTimeInMenuBar && newStatus.mode == .working
         let newIcon = Icon(

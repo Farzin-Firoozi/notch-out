@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var breaks: BreakCoordinator?
     private var statusItem: StatusItemController?
     private var updates: UpdateChecker?
+    private var notchClicks: NotchClickArea?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let tips: [Tip]
@@ -15,29 +16,53 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             fatalError("The bundled tips are missing or broken: \(error)")
         }
         #if DEBUG
-        let display = DebugOptions.display
+        let realDisplay = DebugOptions.display
         let adjust = DebugOptions.adjust
         #else
-        let display: @MainActor (NSScreen) -> Display = { Display($0) }
+        let realDisplay: @MainActor (NSScreen) -> Display = { Display($0) }
         let adjust: @MainActor (inout SchedulerSettings) -> Void = { _ in }
         #endif
 
+        let settings = AppSettings()
+        let display: @MainActor (NSScreen) -> Display = { realDisplay($0).shown(asPill: settings.values.showsAsPill) }
+        let notch = NotchController(displays: { NSScreen.screens.map(display) })
         let breaks = BreakCoordinator(
-            settings: AppSettings(), stats: StatsRecorder(), tips: tips,
-            notch: NotchController(displays: { NSScreen.screens.map(display) }), system: .live(), adjust: adjust
+            settings: settings, stats: StatsRecorder(), tips: tips, notch: notch, system: .live(), adjust: adjust
         )
         let updates = UpdateChecker(settings: breaks.settings)
-        let statusItem = StatusItemController(
-            breaks: breaks, menu: MenuController(breaks: breaks, updates: updates), display: display
+        let menu = MenuController(breaks: breaks, updates: updates)
+        let statusItem = StatusItemController(breaks: breaks, menu: menu, display: display)
+        let notchClicks = NotchClickArea(
+            // The notch itself stays clickable, also when the menu opens as a pill below it.
+            displays: { NSScreen.screens.map(realDisplay) },
+            actions: .init(
+                click: { [weak menu] in menu?.toggle(on: $0.shown(asPill: settings.values.showsAsPill)) }, isMenuOpen: { [weak menu] in menu?.model.isOpen ?? false },
+                wantsTap: { [settings = breaks.settings] in settings.values.hapticFeedback }
+            )
         )
+        notchClicks.isEnabled = breaks.settings.values.opensFromNotch
+        breaks.settings.onChange { [weak notchClicks] in notchClicks?.isEnabled = $0.opensFromNotch }
+        var isPill = settings.values.showsAsPill
+        settings.onChange { [weak statusItem] values in
+            guard values.showsAsPill != isPill else { return }
+            isPill = values.showsAsPill
+            notch.reconcile()
+            // After the click on the switch, which is part of the menu being replaced.
+            Task { statusItem?.refreshMenu() }
+        }
         self.breaks = breaks
         self.statusItem = statusItem
         self.updates = updates
+        self.notchClicks = notchClicks
         let isFirstLaunch = breaks.settings.shouldOfferLanguages()
         breaks.start()
         updates.start()
         if isFirstLaunch {
             breaks.settings.rememberLanguagesWereOffered()
+            #if !DEBUG
+            // Reminders only help while the app runs. macOS tells the user, and the settings can turn it off.
+            LaunchAtLogin().isOn = true
+            #endif
             statusItem.openMenu(page: .welcome)
         }
 

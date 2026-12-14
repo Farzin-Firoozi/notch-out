@@ -46,6 +46,9 @@ struct NotchLineView: View {
                     .fixedSize()
                     .foregroundStyle(.white.opacity(0.7))
                     .frame(minWidth: 28, alignment: .trailing)
+                Button(t("Finish"), action: actions.skip)
+                    .buttonStyle(NotchButtonStyle(isProminent: false))
+                    .padding(.leading, 2)
             }
         }
         .appFont(12.5, .medium)
@@ -58,8 +61,8 @@ struct NotchLineView: View {
     /// Buttons are capsules, so they sit closer to the rounded edge than text does.
     private var trailingPadding: CGFloat {
         switch content {
-        case .nudge, .starRequest: 7
-        case .tip, .countdown, .done: 14
+        case .nudge, .countdown, .starRequest: 7
+        case .tip, .done: 14
         }
     }
 

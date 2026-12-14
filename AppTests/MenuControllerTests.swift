@@ -47,6 +47,64 @@ import Testing
         try await waitForClose(menu)
     }
 
+    @Test func onlyAClickOnTheMinutesTakesTheKeyboard() async throws {
+        let (breaks, _, menu) = try make()
+        menu.open(on: Self.laptop)
+        try await Task.sleep(for: .milliseconds(700))
+        let panel = try #require(menu.panel)
+        #expect(!panel.isKeyWindow)
+        #expect(!(panel.firstResponder is NSText))
+
+        let field = try #require(panel.contentView.flatMap(Self.findField))
+        let spot = field.convert(CGPoint(x: field.bounds.midX, y: field.bounds.midY), to: nil)
+        try Self.click(spot, in: panel)
+        #expect(panel.isKeyWindow)
+        let editor = try #require(panel.firstResponder as? NSTextView)
+        editor.selectAll(nil)
+        editor.insertText("7", replacementRange: editor.selectedRange())
+        editor.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+        try await Task.sleep(for: .milliseconds(200))
+        #expect(breaks.settings.values.timerMinutes == 7)
+        #expect(breaks.status.timer?.text == "07:00")
+        menu.close()
+        try await waitForClose(menu)
+    }
+
+    @Test func escapeClosesWhileTyping() async throws {
+        let (_, _, menu) = try make()
+        menu.open(on: Self.laptop)
+        try await Task.sleep(for: .milliseconds(700))
+        let panel = try #require(menu.panel)
+        let field = try #require(panel.contentView.flatMap(Self.findField))
+        try Self.click(field.convert(CGPoint(x: field.bounds.midX, y: field.bounds.midY), to: nil), in: panel)
+        try #require(panel.firstResponder as? NSText).doCommand(by: #selector(NSResponder.cancelOperation(_:)))
+        try await waitForClose(menu)
+    }
+
+    private static func click(_ spot: CGPoint, in window: NSWindow) throws {
+        func event(_ type: NSEvent.EventType) throws -> NSEvent {
+            try #require(NSEvent.mouseEvent(
+                with: type, location: spot, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1
+            ))
+        }
+        // Waiting in the queue for controls that follow the mouse until it is let go.
+        NSApp.postEvent(try event(.leftMouseUp), atStart: false)
+        window.sendEvent(try event(.leftMouseDown))
+        if let up = NSApp.nextEvent(matching: .leftMouseUp, until: nil, inMode: .default, dequeue: true) { window.sendEvent(up) }
+    }
+
+    @Test func switchingToAnotherAppClosesIt() async throws {
+        let (_, _, menu) = try make()
+        menu.open(on: Self.laptop)
+        menu.appActivated(NSWorkspace.shared.frontmostApplication?.processIdentifier)
+        menu.appActivated(ProcessInfo.processInfo.processIdentifier)
+        #expect(menu.model.isOpen)
+        menu.appActivated(-1)
+        #expect(!menu.model.isOpen)
+        try await waitForClose(menu)
+    }
+
     @Test func losingTheKeyboardClosesItAndTheSameClickDoesNotReopenIt() async throws {
         let (_, _, menu) = try make()
         menu.open(on: Self.laptop)
@@ -151,6 +209,29 @@ import Testing
         try await waitForClose(menu)
     }
 
+    @Test func theOpenMenuTurnsIntoAPill() async throws {
+        @MainActor final class Look { var isPill = false }
+        let look = Look()
+        let (breaks, _, menu) = try make()
+        let statusItem = StatusItemController(breaks: breaks, menu: menu, display: { screen in
+            var display = Self.laptop
+            display.id = Display(screen).id
+            return display.shown(asPill: look.isPill)
+        })
+        statusItem.refreshMenu()
+        #expect(!menu.model.isOpen)
+        statusItem.openMenu(page: .settings)
+        let height = try #require(menu.panel?.frame.height)
+        look.isPill = true
+        statusItem.refreshMenu()
+        #expect(menu.model.isOpen)
+        #expect(menu.model.page == .settings)
+        // The pill starts below the menu bar, with a gap.
+        #expect(menu.panel?.frame.height == height + 1 + NotchLayout.pillGap)
+        menu.close()
+        try await waitForClose(menu)
+    }
+
     @Test(arguments: ["nextUpdateCheck", "eyeMinutes", nil]) func offersLanguagesOnlyToNewUsers(leftBehind key: String?) throws {
         let defaults = UserDefaults(suiteName: "NotchOutMenuTests")!
         defaults.removePersistentDomain(forName: "NotchOutMenuTests")
@@ -164,6 +245,62 @@ import Testing
         try FileManager.default.removeItem(at: file)
         settings.rememberLanguagesWereOffered()
         #expect(!AppSettings(defaults: defaults).shouldOfferLanguages(statsFile: file))
+    }
+
+    @Test func theNotchIsClickableOnlyWhereThereIsOneAndWhenWanted() throws {
+        var plain = Self.laptop
+        plain.notchSize = nil
+        var clicked: [Display] = []
+        let area = NotchClickArea(displays: { [Self.laptop, plain] }, actions: .init(click: { clicked.append($0) }))
+        #expect(area.panels.isEmpty)
+        area.isEnabled = true
+        let panel = try #require(area.panels.first)
+        #expect(area.panels.count == 1)
+        #expect(panel.frame == CGRect(x: 664, y: 950, width: 185, height: 32))
+        #expect(!panel.canBecomeKey)
+        let event = try #require(NSEvent.mouseEvent(
+            with: .leftMouseDown, location: CGPoint(x: 90, y: 16), modifierFlags: [], timestamp: 0,
+            windowNumber: panel.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1
+        ))
+        panel.sendEvent(event)
+        #expect(clicked == [Self.laptop])
+        area.isEnabled = false
+        #expect(area.panels.isEmpty)
+    }
+
+    @Test func hoveringTapsOnceAndNotWhileTheMenuIsOpen() throws {
+        @MainActor final class Log { var taps = 0, isMenuOpen = false, wantsTap = true }
+        let log = Log()
+        let area = NotchClickArea(
+            displays: { [Self.laptop] }, actions: .init(
+                click: { _ in }, isMenuOpen: { log.isMenuOpen }, wantsTap: { log.wantsTap }, tap: { log.taps += 1 }
+            )
+        )
+        area.isEnabled = true
+        defer { area.isEnabled = false }
+        let view = try #require(area.panels.first?.contentView), hover = try #require(area.hovers.first)
+        #expect(view.trackingAreas.count == 1)
+        let event = NSEvent()
+        view.mouseEntered(with: event)
+        view.mouseEntered(with: event)
+        #expect(hover.isOver)
+        #expect(log.taps == 1)
+        view.mouseExited(with: event)
+        #expect(!hover.isOver)
+        log.wantsTap = false
+        view.mouseEntered(with: event)
+        #expect(hover.isOver)
+        #expect(log.taps == 1)
+        view.mouseExited(with: event)
+        log.isMenuOpen = true
+        view.mouseEntered(with: event)
+        #expect(!hover.isOver)
+        #expect(log.taps == 1)
+    }
+
+    private static func findField(in view: NSView) -> NSTextField? {
+        if let field = view as? NSTextField, field.isEditable { return field }
+        return view.subviews.lazy.compactMap(findField).first
     }
 
     private static func findTabs(in view: NSView) -> NSSegmentedControl? {

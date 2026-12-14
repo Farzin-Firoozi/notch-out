@@ -197,6 +197,51 @@ import Testing
         #expect(AppSettings(defaults: defaults).values.language == nil)
     }
 
+    @Test func theTimerCountsDownAndTellsWhenItIsDone() throws {
+        let coordinator = try makeCoordinator { $0.eyeMinutes = 20 }
+        coordinator.pause(for: 3600)
+        coordinator.startTimer(minutes: 2)
+        #expect(coordinator.status.timer?.text == "02:00")
+        run(coordinator, 119)
+        #expect(coordinator.shown == nil)
+        run(coordinator, 1)
+        #expect(coordinator.shown == .tip(emoji: "⏰", message: "Your 2 min timer is done"))
+        #expect(coordinator.status.timer == nil)
+        #expect(chimes == [.tip])
+        run(coordinator, 15)
+        #expect(coordinator.shown == nil)
+    }
+
+    @Test func theTimerWaitsForABreakTheMenuAndTheUser() throws {
+        let coordinator = try makeCoordinator()
+        coordinator.startTimer(minutes: 1)
+        run(coordinator, 55)
+        coordinator.startBreak()
+        run(coordinator, 8)
+        #expect(coordinator.status.mode == .onBreak)
+        #expect(coordinator.status.timer?.text == "00:00")
+        coordinator.isMenuOpen = true
+        run(coordinator, 10)
+        #expect(coordinator.status.timer != nil)
+        coordinator.isMenuOpen = false
+        activity.isAway = true
+        run(coordinator, 5)
+        #expect(coordinator.status.timer != nil)
+        activity.isAway = false
+        run(coordinator, 1)
+        #expect(coordinator.shown == .tip(emoji: "⏰", message: "Your 1 min timer is done"))
+    }
+
+    @Test func aCancelledTimerStaysSilent() throws {
+        let coordinator = try makeCoordinator()
+        coordinator.startTimer(minutes: 1)
+        coordinator.cancelTimer()
+        #expect(coordinator.status.timer == nil)
+        coordinator.pause(for: 3600)
+        run(coordinator, 70)
+        #expect(coordinator.shown == nil)
+    }
+
     @Test func saysHelloInTheChosenLanguageOnceTheMenuCloses() throws {
         let coordinator = try makeCoordinator()
         coordinator.isMenuOpen = true
@@ -205,7 +250,9 @@ import Testing
         #expect(coordinator.shown == nil)
         coordinator.isMenuOpen = false
         #expect(coordinator.shown == .tip(emoji: "👋", message: "¡Hola! Yo cuido de tus ojos"))
-        run(coordinator, 7)
+        run(coordinator, 3)
+        #expect(coordinator.shown != nil)
+        run(coordinator, 1)
         #expect(coordinator.shown == nil)
     }
 

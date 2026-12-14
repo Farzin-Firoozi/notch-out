@@ -29,12 +29,17 @@ final class MenuController {
     /// Opens the page again on a display that is still there.
     var reopen: (@MainActor (MenuPage) -> Void)?
     private(set) var panel: MenuPanel?
+    /// The display the menu was last opened on.
+    private(set) var displayID: Display.ID?
     private let breaks: BreakCoordinator
     private let updates: UpdateChecker
     private var closeTask: Task<Void, Never>?
     private var clickMonitor: Any?
     private var observers: [NSObjectProtocol] = []
+    private var workspaceObserver: NSObjectProtocol?
     private var lastOutsideClose: ContinuousClock.Instant?
+    /// The app the user was in when the menu opened. Coming back to it does not close the menu.
+    private var appInFront: pid_t?
 
     init(breaks: BreakCoordinator, updates: UpdateChecker) {
         self.breaks = breaks
@@ -57,6 +62,7 @@ final class MenuController {
         stopWatching()
         panel?.close()
         model.page = page
+        displayID = display.id
         // The menu takes the place of the line.
         breaks.isMenuOpen = true
 
@@ -68,8 +74,8 @@ final class MenuController {
             chooseApp: { [weak self] in self?.chooseApp(returningTo: display) }
         )))
         self.panel = panel
-        // Key without activating the app, so Escape works and the active app stays in front.
-        panel.makeKeyAndOrderFront(nil)
+        // Not key, so typing still goes to the active app.
+        panel.orderFrontRegardless()
         panel.showShadow(
             isPill: layout.style == .pill, isOpen: { [model] in model.isOpen },
             glow: { [settings = breaks.settings] in settings.values.glow }
@@ -107,14 +113,23 @@ final class MenuController {
     }
 
     private func startWatching(_ panel: MenuPanel) {
+        appInFront = NSWorkspace.shared.frontmostApplication?.processIdentifier
         // Sees only clicks in other apps. Needs no permission, unlike watching the keyboard.
         clickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.closeFromOutside()
             }
         }
+        // Switching apps without a click, as with Cmd-Tab.
+        workspaceObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+        ) { [weak self] notification in
+            let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            let id = app?.processIdentifier
+            MainActor.assumeIsolated { self?.appActivated(id) }
+        }
         observers = [
-            // Losing the keyboard means another app took over, as with Cmd-Tab.
+            // After typing the minutes of the timer.
             NotificationCenter.default.addObserver(
                 forName: NSWindow.didResignKeyNotification, object: panel, queue: .main
             ) { [weak self] _ in
@@ -128,6 +143,11 @@ final class MenuController {
         ]
     }
 
+    func appActivated(_ id: pid_t?) {
+        guard id != appInFront, id != ProcessInfo.processInfo.processIdentifier else { return }
+        closeFromOutside()
+    }
+
     private func screensChanged() {
         if model.page == .welcome, let reopen { reopen(.welcome) } else { close() }
     }
@@ -135,8 +155,10 @@ final class MenuController {
     private func stopWatching() {
         if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
         observers.forEach(NotificationCenter.default.removeObserver)
+        if let workspaceObserver { NSWorkspace.shared.notificationCenter.removeObserver(workspaceObserver) }
         clickMonitor = nil
         observers = []
+        workspaceObserver = nil
     }
 
     /// The menu floats above normal windows, so it makes room for the file dialog.
@@ -155,6 +177,7 @@ final class MenuController {
         // Otherwise typing would go nowhere once the menu closes.
         if let previousApp, previousApp != .current { previousApp.activate() }
         open(on: display, page: .settings)
+        appInFront = previousApp?.processIdentifier
     }
 }
 
@@ -178,9 +201,29 @@ final class MenuPanel: OverlayPanel {
         super.init(frame: CGRect(
             x: (display.frame.midX - width / 2).rounded(), y: display.frame.maxY - height, width: width, height: height
         ))
+        becomesKeyOnlyIfNeeded = true
     }
 
     override var canBecomeKey: Bool { true }
+
+    private var isHandlingClick = false
+
+    /// Takes the keyboard only for a click into a text field. AppKit would do this by itself for its own
+    /// fields, but not for those of SwiftUI.
+    override func sendEvent(_ event: NSEvent) {
+        guard event.type == .leftMouseDown else { return super.sendEvent(event) }
+        isHandlingClick = true
+        super.sendEvent(event)
+        isHandlingClick = false
+        if !isKeyWindow, firstResponder is NSText { makeKey() }
+    }
+
+    /// SwiftUI selects the first text field as soon as the menu opens. Only a click may do that.
+    override func makeFirstResponder(_ responder: NSResponder?) -> Bool {
+        if !isKeyWindow, !isHandlingClick, responder is NSTextField || responder is NSText { return false }
+        return super.makeFirstResponder(responder)
+    }
+
     override var canBecomeMain: Bool { false }
     override func cancelOperation(_ sender: Any?) { onCancel?() }
 }

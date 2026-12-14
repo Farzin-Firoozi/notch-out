@@ -39,6 +39,7 @@ struct MenuSettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
+            .toggleStyle(MenuSwitchStyle())
             .frame(height: 420)
         }
         .padding(.horizontal, 10)
@@ -60,6 +61,8 @@ struct GeneralSettings: View {
     @Binding var values: Preferences
     let chooseLanguage: () -> Void
     @State private var launchAtLogin = LaunchAtLogin()
+    /// Without one, everything is a pill already.
+    private let hasNotch = NSScreen.screens.contains { Display($0).notchSize != nil }
     @Environment(\.strings) private var t
 
     var body: some View {
@@ -93,7 +96,14 @@ struct GeneralSettings: View {
                     Text(t("Main display")).tag(DisplayPreference.main)
                     Text(t("All displays")).tag(DisplayPreference.all)
                 }
+                if hasNotch {
+                    Toggle(t("Show as a pill below the menu bar"), isOn: $values.showsAsPill)
+                }
                 Toggle(t("Show minutes left in the menu bar"), isOn: $values.showsTimeInMenuBar)
+                Toggle(t("Open with a click on the notch"), isOn: $values.opensFromNotch)
+                if values.opensFromNotch {
+                    Toggle(t("Haptic feedback"), isOn: $values.hapticFeedback)
+                }
                 Toggle(t("Sounds"), isOn: $values.sound)
             } footer: {
                 Text(t("Sounds stay off during calls and in full screen.")).foregroundStyle(.secondary)

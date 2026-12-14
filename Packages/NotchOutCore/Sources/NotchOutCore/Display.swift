@@ -17,6 +17,13 @@ public struct Display: Equatable, Identifiable, Sendable {
         self.menuBarHeight = menuBarHeight
         self.isBuiltIn = isBuiltIn
     }
+
+    /// The same display, with its notch left out when the user prefers the pill.
+    public func shown(asPill: Bool) -> Display {
+        var result = self
+        if asPill { result.notchSize = nil }
+        return result
+    }
 }
 
 /// Which displays show the nudge.
