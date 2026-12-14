@@ -28,6 +28,7 @@ final class MenuController {
     let model = MenuModel()
     /// Opens the page again on a display that is still there.
     var reopen: (@MainActor (MenuPage) -> Void)?
+    var isAppActive: @MainActor () -> Bool = { NSApp.isActive }
     private(set) var panel: MenuPanel?
     /// The display the menu was last opened on.
     private(set) var displayID: Display.ID?
@@ -74,8 +75,9 @@ final class MenuController {
             chooseApp: { [weak self] in self?.chooseApp(returningTo: display) }
         )))
         self.panel = panel
-        // Not key, so typing still goes to the active app.
+        // Not key, so typing still goes to the active app. Unless that is this one, after opening it from the Finder.
         panel.orderFrontRegardless()
+        if isAppActive() { panel.makeKey() }
         panel.showShadow(
             isPill: layout.style == .pill, isOpen: { [model] in model.isOpen },
             glow: { [settings = breaks.settings] in settings.values.glow }

@@ -85,6 +85,8 @@ final class BreakCoordinator {
     @ObservationIgnored private let system: System
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var oneOffTimer: OneOffTimer?
+    /// It is done and was announced, but nobody seemed to be there.
+    @ObservationIgnored private var hasTimerRung = false
     /// Keeps App Nap from stretching the timer, which would look like sleep. The Mac may still sleep.
     @ObservationIgnored private var noAppNap: NSObjectProtocol?
     @ObservationIgnored private var menuObservers: [NSObjectProtocol] = []
@@ -171,6 +173,7 @@ final class BreakCoordinator {
 
     func startTimer(minutes: Int) {
         oneOffTimer = OneOffTimer(duration: TimeInterval(minutes * 60), now: system.now())
+        hasTimerRung = false
         render()
     }
 
@@ -235,7 +238,7 @@ final class BreakCoordinator {
             return found
         }
         stats.record(events)
-        announceTimer(isAway: activity.isAway)
+        announceTimer(activity)
         requestStarIfEarned(events, idle: activity.isAway ? .infinity : activity.idle)
         #if DEBUG
         let held = reasons ?? (scheduler.nextBreakIn > 0 ? [] : heldBackBy)
@@ -244,14 +247,22 @@ final class BreakCoordinator {
         render()
     }
 
-    /// The user asked for it, so smart pause does not hold it back. It only waits for a nudge or break
-    /// to end, the menu to close, or someone to be there to see it.
-    private func announceTimer(isAway: Bool) {
-        guard let oneOffTimer, oneOffTimer.isDone(now: system.now()), !isAway, !isMenuOpen, !isContextMenuOpen else { return }
+    /// The user asked for it, so smart pause does not hold it back. It only waits for another line or break
+    /// to end, the menu to close, or the screen to be unlocked. It rings on time even if nobody touches the Mac,
+    /// as they may hear it, and shows once more when they are back.
+    private func announceTimer(_ activity: Activity) {
+        guard let oneOffTimer, oneOffTimer.isDone(now: system.now()) else { return }
+        guard !activity.isAway, !isMenuOpen, !isContextMenuOpen, !isAskingForStar else { return }
+        let isSeen = activity.idle < Self.presentIdle || activity.isDisplayKeptAwake
+        guard isSeen || !hasTimerRung else { return }
         let text = settings.strings("Your {duration} timer is done", ["duration": settings.strings.duration(oneOffTimer.duration)])
         let line = Tip(id: "timer", type: .micro, emoji: "⏰", text: text)
-        if scheduler.showTip(line, for: Self.timerDoneTimeout, now: system.now()) { self.oneOffTimer = nil }
+        guard scheduler.showTip(line, for: Self.timerDoneTimeout, now: system.now()) else { return }
+        hasTimerRung = true
+        if isSeen { self.oneOffTimer = nil }
     }
+
+    private var isAskingForStar: Bool { if case .starRequest = scheduler.phase { true } else { false } }
 
     /// Soon after a break, once the user is back and nothing would be interrupted. Otherwise the
     /// next break gives another chance.

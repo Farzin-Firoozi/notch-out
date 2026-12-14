@@ -20,8 +20,11 @@ public struct Display: Equatable, Identifiable, Sendable {
 
     /// The same display, with its notch left out when the user prefers the pill.
     public func shown(asPill: Bool) -> Display {
+        guard asPill, let notchSize else { return self }
         var result = self
-        if asPill { result.notchSize = nil }
+        result.notchSize = nil
+        // A menu bar that hides itself has no height, but the pill still has to clear the notch.
+        result.menuBarHeight = max(menuBarHeight, notchSize.height)
         return result
     }
 }

@@ -169,7 +169,7 @@ private struct TimerRow: View {
                     .onExitCommand(perform: close)
                     .onChange(of: isTyping) { if !isTyping { commit() } }
                 Text(unit).appFont(12).foregroundStyle(.white.opacity(0.7))
-                Stepper(t("Timer"), value: $minutes, in: Preferences.timerMinutesRange, step: 5).labelsHidden()
+                Stepper(t("Timer"), onIncrement: { step(5) }, onDecrement: { step(-5) }).labelsHidden()
                 Button(t("Start"), action: begin)
                     .buttonStyle(NotchButtonStyle(isProminent: true))
                     .accessibilityLabel("\(t("Timer")): \(t("Start"))")
@@ -189,6 +189,13 @@ private struct TimerRow: View {
     private func commit() {
         if let typed = OneOffTimer.minutes(from: text) { minutes = typed }
         text = t.number(minutes)
+    }
+
+    /// From what is in the field now, also while it is still being typed.
+    private func step(_ change: Int) {
+        commit()
+        let range = Preferences.timerMinutesRange
+        minutes = min(max(minutes + change, range.lowerBound), range.upperBound)
     }
 
     private func begin() {

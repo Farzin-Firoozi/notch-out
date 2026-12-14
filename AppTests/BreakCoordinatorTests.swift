@@ -232,6 +232,40 @@ import Testing
         #expect(coordinator.shown == .tip(emoji: "⏰", message: "Your 1 min timer is done"))
     }
 
+    @Test func theTimerShowsAgainForWhoWasNotThere() throws {
+        let coordinator = try makeCoordinator()
+        let line = NotchContent.tip(emoji: "⏰", message: "Your 1 min timer is done")
+        coordinator.pause(for: 3600)
+        coordinator.startTimer(minutes: 1)
+        activity.idle = 40
+        run(coordinator, 60)
+        #expect(coordinator.shown == line)
+        run(coordinator, 15)
+        #expect(coordinator.shown == nil)
+        run(coordinator, 120)
+        #expect(coordinator.shown == nil)
+        #expect(coordinator.status.timer != nil)
+        activity.idle = 0
+        run(coordinator, 1)
+        #expect(coordinator.shown == line)
+        #expect(coordinator.status.timer == nil)
+        run(coordinator, 20)
+        #expect(coordinator.shown == nil)
+    }
+
+    @Test func theTimerWaitsForTheStarRequest() throws {
+        let coordinator = try makeCoordinator()
+        // Nobody is working, so no break comes due in between.
+        activity.idle = 100
+        coordinator.startTimer(minutes: 1)
+        run(coordinator, 59)
+        coordinator.requestStar()
+        run(coordinator, 5)
+        #expect(coordinator.shown == .starRequest)
+        run(coordinator, 10)
+        #expect(coordinator.shown == .tip(emoji: "⏰", message: "Your 1 min timer is done"))
+    }
+
     @Test func aCancelledTimerStaysSilent() throws {
         let coordinator = try makeCoordinator()
         coordinator.startTimer(minutes: 1)

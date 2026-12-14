@@ -31,6 +31,17 @@ private let external = Display(
 }
 
 @Suite struct NotchLayoutTests {
+    @Test func thePillClearsTheNotchWhenTheMenuBarHides() {
+        #expect(laptop.shown(asPill: false) == laptop)
+        #expect(external.shown(asPill: true) == external)
+        var hidden = laptop
+        hidden.menuBarHeight = 0
+        let layout = NotchLayout(display: hidden.shown(asPill: true))
+        #expect(layout.style == .pill)
+        #expect(layout.rowOffset == 32 + NotchLayout.pillGap)
+        #expect(NotchLayout(display: laptop.shown(asPill: true)).rowOffset == 33 + NotchLayout.pillGap)
+    }
+
     @Test func notchRowSitsRightBelowTheNotch() {
         let layout = NotchLayout(display: laptop)
         #expect(layout.style == .notch(CGSize(width: 185, height: 32)))

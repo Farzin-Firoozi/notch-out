@@ -23,7 +23,9 @@ import Testing
             system: .init(now: { 1000 }, activity: { Activity() }, interruptions: { _, _ in [] }, play: { _ in }, open: { _ in })
         )
         let updates = UpdateChecker(settings: breaks.settings, defaults: defaults, latestTag: { throw URLError(.notConnectedToInternet) })
-        return (breaks, notch, MenuController(breaks: breaks, updates: updates))
+        let menu = MenuController(breaks: breaks, updates: updates)
+        menu.isAppActive = { false }
+        return (breaks, notch, menu)
     }
 
     private func waitForClose(_ menu: MenuController) async throws {
@@ -205,6 +207,15 @@ import Testing
         try await waitForClose(menu)
         statusItem.openMenu()
         #expect(menu.model.page == .home)
+        menu.close()
+        try await waitForClose(menu)
+    }
+
+    @Test func theMenuTakesTheKeyboardOfItsOwnApp() async throws {
+        let (_, _, menu) = try make()
+        menu.isAppActive = { true }
+        menu.open(on: Self.laptop)
+        #expect(menu.panel?.isKeyWindow == true)
         menu.close()
         try await waitForClose(menu)
     }

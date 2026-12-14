@@ -100,9 +100,11 @@ struct GeneralSettings: View {
                     Toggle(t("Show as a pill below the menu bar"), isOn: $values.showsAsPill)
                 }
                 Toggle(t("Show minutes left in the menu bar"), isOn: $values.showsTimeInMenuBar)
-                Toggle(t("Open with a click on the notch"), isOn: $values.opensFromNotch)
-                if values.opensFromNotch {
-                    Toggle(t("Haptic feedback"), isOn: $values.hapticFeedback)
+                if hasNotch {
+                    Toggle(t("Open with a click on the notch"), isOn: $values.opensFromNotch)
+                    if values.opensFromNotch {
+                        Toggle(t("Haptic feedback"), isOn: $values.hapticFeedback)
+                    }
                 }
                 Toggle(t("Sounds"), isOn: $values.sound)
             } footer: {

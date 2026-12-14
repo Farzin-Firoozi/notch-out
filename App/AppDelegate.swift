@@ -61,7 +61,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             breaks.settings.rememberLanguagesWereOffered()
             #if !DEBUG
             // Reminders only help while the app runs. macOS tells the user, and the settings can turn it off.
-            LaunchAtLogin().isOn = true
+            // Not from the Downloads folder, where the app will not stay.
+            if Bundle.main.bundleURL.deletingLastPathComponent().lastPathComponent == "Applications" {
+                LaunchAtLogin().isOn = true
+            }
             #endif
             statusItem.openMenu(page: .welcome)
         }
