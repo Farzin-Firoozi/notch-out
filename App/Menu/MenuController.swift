@@ -201,6 +201,7 @@ final class MenuPanel: OverlayPanel {
         super.init(frame: CGRect(
             x: (display.frame.midX - width / 2).rounded(), y: display.frame.maxY - height, width: width, height: height
         ))
+        level = .notchMenu
         becomesKeyOnlyIfNeeded = true
     }
 

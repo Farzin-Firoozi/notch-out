@@ -5,7 +5,8 @@ import SwiftUI
 
 /// Makes the notch itself clickable. Under the pointer it swells a little and taps the finger on the trackpad.
 ///
-/// A window rather than a watch on all clicks, so when another notch app lies on top, only that app gets the click.
+/// It lies above the windows of other notch apps, so a click opens only this menu. Whoever prefers the other app
+/// there turns the setting off.
 @MainActor
 final class NotchClickArea {
     private struct Area {
@@ -67,13 +68,14 @@ final class NotchClickArea {
         ))
         swell.setRootView(NotchSwell(hover: hover, size: notch))
         swell.ignoresMouseEvents = true
+        swell.level = .notchClick
         swell.orderFrontRegardless()
 
         let click = OverlayPanel(frame: frame)
         // Set on purpose: this makes the transparent window take clicks.
         click.ignoresMouseEvents = false
         // Above the line and the menu, which leave this spot empty.
-        click.level = NSWindow.Level(NSWindow.Level.statusBar.rawValue + 1)
+        click.level = .notchClick
         click.contentView = ClickView(
             click: { [actions] in
                 hover.isOver = false

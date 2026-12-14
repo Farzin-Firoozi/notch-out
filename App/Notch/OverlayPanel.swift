@@ -2,6 +2,13 @@ import AppKit
 import NotchOutCore
 import SwiftUI
 
+extension NSWindow.Level {
+    /// Other notch apps keep a window over the notch at up to 27, such as Boring Notch. This one gets the click.
+    static let notchClick = NSWindow.Level(28)
+    /// Below the click area, so the notch can close the menu again. Opening puts it in front of others at 27.
+    static let notchMenu = NSWindow.Level(27)
+}
+
 /// A transparent panel at the top of a display, above the menu bar, that never activates the app.
 class OverlayPanel: NSPanel {
     let surface = SurfaceState()

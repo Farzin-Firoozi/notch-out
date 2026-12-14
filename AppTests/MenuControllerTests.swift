@@ -258,6 +258,9 @@ import Testing
         #expect(area.panels.count == 1)
         #expect(panel.frame == CGRect(x: 664, y: 950, width: 185, height: 32))
         #expect(!panel.canBecomeKey)
+        // Boring Notch lies at 27, and the notch has to close the menu too.
+        #expect(panel.level.rawValue == 28)
+        #expect(NSWindow.Level.notchMenu < panel.level)
         let event = try #require(NSEvent.mouseEvent(
             with: .leftMouseDown, location: CGPoint(x: 90, y: 16), modifierFlags: [], timestamp: 0,
             windowNumber: panel.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1

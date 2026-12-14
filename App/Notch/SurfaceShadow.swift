@@ -68,6 +68,7 @@ struct SurfaceShadow: View {
 final class ShadowPanel: OverlayPanel {
     init(below panel: OverlayPanel, surface: SurfaceState, isPill: Bool, isOpen: @escaping () -> Bool, glow: @escaping () -> Glow) {
         super.init(frame: Self.frame(for: panel.frame))
+        level = panel.level
         ignoresMouseEvents = true
         setRootView(SurfaceShadow(surface: surface, isPill: isPill, isOpen: isOpen, glow: glow))
     }
