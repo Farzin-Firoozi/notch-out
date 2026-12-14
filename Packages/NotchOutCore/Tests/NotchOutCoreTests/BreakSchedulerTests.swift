@@ -319,6 +319,17 @@ private let minute = 60
         #expect(sim.isWorking)
     }
 
+    @Test func aGivenLineDoesNotHoldBackTheNextTip() throws {
+        let sim = try Simulation { $0.microTips = true }
+        sim.scheduler.showTip(Tip(id: "hello", type: .micro, emoji: "", text: ""), now: sim.now)
+        var tips: Set<String> = []
+        for _ in 0..<Int(15 * minute) {
+            sim.run(1)
+            if case .tip(let tip, _) = sim.scheduler.phase { tips.insert(tip.id) }
+        }
+        #expect(tips.subtracting(["hello"]).count == 1)
+    }
+
     @Test func aTipDuringAPauseEndsAndThePauseGoesOn() throws {
         let sim = try Simulation()
         sim.scheduler.pause(until: sim.now + 1800)

@@ -12,4 +12,4 @@
 - Conventional Commits, one commit per finished piece of work. Don't push unless asked.
 - Ask before adding a dependency, permission or entitlement. No Accessibility or Screen Recording.
 - Pure logic goes in `Packages/NotchOutCore` with tests; `App` holds UI and system monitors.
-- Nudges, tips and countdowns never grow beyond one line and never take keyboard focus. Only the menu, which the user opens from the menu bar icon, may do both.
+- Nudges, tips and countdowns never grow beyond one line and never take keyboard focus. Only the menu may do both. The user opens it from the menu bar icon or by opening the app; it opens by itself only on the very first launch, to offer the languages.

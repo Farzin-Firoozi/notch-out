@@ -47,9 +47,23 @@ struct MenuRootView: View {
                     MenuHomeView(breaks: breaks, updates: updates, close: actions.close).transition(.opacity)
                 case .settings:
                     MenuSettingsView(
-                        settings: breaks.settings, stats: breaks.stats, updates: updates, chooseApp: actions.chooseApp,
+                        settings: breaks.settings, stats: breaks.stats, updates: updates,
+                        chooseLanguage: { model.go(to: .languages) }, chooseApp: actions.chooseApp,
                         openGitHub: { breaks.openGitHub(); actions.close() }
                     )
+                    .transition(.opacity)
+                case .welcome:
+                    MenuLanguagesView(selected: t.language) { language in
+                        breaks.settings.values.language = language
+                        breaks.greet()
+                        actions.close()
+                    }
+                    .transition(.opacity)
+                case .languages:
+                    MenuLanguagesView(selected: t.language) { language in
+                        breaks.settings.values.language = language
+                        model.go(to: .settings)
+                    }
                     .transition(.opacity)
                 }
             }
@@ -60,14 +74,31 @@ struct MenuRootView: View {
         .opacity(model.isOpen ? 1 : 0)
     }
 
+    private var title: String {
+        switch model.page {
+        case .home, .welcome: "Notch Out"
+        case .settings: t("Settings")
+        case .languages: t("Language")
+        }
+    }
+
+    /// The page the back button leads to.
+    private var previousPage: MenuPage? {
+        switch model.page {
+        case .home, .welcome: nil
+        case .settings: .home
+        case .languages: .settings
+        }
+    }
+
     private func header(gap: CGFloat) -> some View {
         HStack(spacing: 4) {
-            if model.page == .settings {
-                HeaderButton(title: t("Back"), symbol: "chevron.backward") { model.go(to: .home) }
+            if let previousPage {
+                HeaderButton(title: t("Back"), symbol: "chevron.backward") { model.go(to: previousPage) }
             }
-            Text(model.page == .home ? "Notch Out" : t("Settings"))
+            Text(title)
                 .appFont(12.5, .semibold)
-                .padding(.leading, model.page == .home ? 8 : 0)
+                .padding(.leading, previousPage == nil ? 8 : 0)
             Spacer(minLength: gap)
             if model.page == .home {
                 HeaderButton(title: t("Settings"), symbol: "gearshape.fill") { model.go(to: .settings) }

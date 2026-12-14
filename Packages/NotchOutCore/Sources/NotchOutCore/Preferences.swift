@@ -38,7 +38,7 @@ public struct Preferences: Equatable, Sendable {
     public var sound = true
     public var glow = Glow()
     public var checksForUpdates = true
-    /// `nil` follows the Mac.
+    /// `nil` follows the Mac, until the user picks one.
     public var language: Language?
 
     public init() {}

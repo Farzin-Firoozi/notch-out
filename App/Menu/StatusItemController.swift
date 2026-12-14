@@ -18,12 +18,15 @@ final class StatusItemController: NSObject {
         item.button?.imagePosition = .imageLeading
         breaks.onIconChange = { [weak self] in self?.update($0) }
         update(breaks.icon)
+        menu.reopen = { [weak self] in self?.openMenu(page: $0) }
     }
 
     /// Opens the menu without a click, on the display with the menu bar icon.
     func openMenu(page: MenuPage = .home) {
         guard let screen = item.button?.window?.screen ?? NSScreen.screens.first else { return }
-        menu.open(on: display(screen), page: page)
+        // Opening the app again must not skip the question of the very first launch.
+        let isWaiting = menu.model.isOpen && menu.model.page == .welcome
+        menu.open(on: display(screen), page: isWaiting ? .welcome : page)
     }
 
     @objc private func click() {

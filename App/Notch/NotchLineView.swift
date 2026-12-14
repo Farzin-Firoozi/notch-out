@@ -100,6 +100,7 @@ struct NotchButtonStyle: ButtonStyle {
     let isProminent: Bool
     /// The fill of a prominent button.
     var tint = Color.white
+    var height: CGFloat = 21
     @State private var isHovering = false
 
     func makeBody(configuration: Configuration) -> some View {
@@ -110,7 +111,7 @@ struct NotchButtonStyle: ButtonStyle {
             .fixedSize()
             .foregroundStyle(isProminent ? .black : .white)
             .padding(.horizontal, 10)
-            .frame(height: 21)
+            .frame(height: height)
             .background(isProminent ? tint : .white.opacity(isHovering ? 0.28 : 0.18), in: .capsule)
             .opacity(configuration.isPressed ? 0.7 : (isProminent && isHovering ? 0.88 : 1))
             .contentShape(.capsule)

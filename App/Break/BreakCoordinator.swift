@@ -156,6 +156,13 @@ final class BreakCoordinator {
         render()
     }
 
+    /// Says hello in the chosen language, once it is picked on the very first launch.
+    func greet() {
+        let text = settings.strings("Hello! I'll look out for your eyes")
+        scheduler.showTip(Tip(id: "hello", type: .micro, emoji: "👋", text: text), now: system.now())
+        render()
+    }
+
     func snooze(minutes: Int) {
         stats.record(scheduler.snooze(for: TimeInterval(minutes * 60)))
         render()

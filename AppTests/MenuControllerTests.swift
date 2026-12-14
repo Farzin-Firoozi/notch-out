@@ -1,5 +1,6 @@
 import AppKit
 import NotchOutCore
+import SwiftUI
 import Testing
 
 @MainActor
@@ -97,6 +98,72 @@ import Testing
         #expect(frame.maxX <= panel.frame.width - edge - 30)
         menu.close()
         try await waitForClose(menu)
+    }
+
+    @Test(arguments: Language.allCases) func languagePillsFitInsideTheMenu(_ language: Language) {
+        #expect(MenuLanguagesView.rows.flatMap(\.self) == Language.allCases)
+        let view = NSHostingView(rootView: MenuLanguagesView(selected: language) { _ in }.localized(Strings(language)).fixedSize())
+        // The page has the width of the menu minus its padding.
+        #expect(view.fittingSize.width <= MenuPanel.contentWidth - 40, "\(language.rawValue)")
+    }
+
+    @Test func theWelcomePageWaitsForAnAnswer() async throws {
+        let (_, _, menu) = try make()
+        menu.open(on: Self.laptop, page: .welcome)
+        NotificationCenter.default.post(name: NSWindow.didResignKeyNotification, object: menu.panel)
+        #expect(menu.model.isOpen)
+        menu.model.go(to: .home)
+        NotificationCenter.default.post(name: NSWindow.didResignKeyNotification, object: menu.panel)
+        #expect(!menu.model.isOpen)
+        try await waitForClose(menu)
+
+        menu.open(on: Self.laptop, page: .welcome)
+        menu.panel?.cancelOperation(nil)
+        #expect(!menu.model.isOpen)
+        try await waitForClose(menu)
+    }
+
+    @Test func theWelcomePageFollowsTheDisplays() async throws {
+        let (_, _, menu) = try make()
+        var reopened: [MenuPage] = []
+        menu.reopen = { reopened.append($0) }
+        menu.open(on: Self.laptop, page: .welcome)
+        NotificationCenter.default.post(name: NSApplication.didChangeScreenParametersNotification, object: nil)
+        #expect(reopened == [.welcome])
+        menu.open(on: Self.laptop)
+        NotificationCenter.default.post(name: NSApplication.didChangeScreenParametersNotification, object: nil)
+        #expect(reopened == [.welcome])
+        #expect(!menu.model.isOpen)
+        try await waitForClose(menu)
+    }
+
+    @Test func openingTheAppAgainKeepsTheWelcomePage() async throws {
+        let (breaks, _, menu) = try make()
+        let statusItem = StatusItemController(breaks: breaks, menu: menu, display: { _ in Self.laptop })
+        statusItem.openMenu(page: .welcome)
+        statusItem.openMenu()
+        #expect(menu.model.page == .welcome)
+        menu.close()
+        try await waitForClose(menu)
+        statusItem.openMenu()
+        #expect(menu.model.page == .home)
+        menu.close()
+        try await waitForClose(menu)
+    }
+
+    @Test(arguments: ["nextUpdateCheck", "eyeMinutes", nil]) func offersLanguagesOnlyToNewUsers(leftBehind key: String?) throws {
+        let defaults = UserDefaults(suiteName: "NotchOutMenuTests")!
+        defaults.removePersistentDomain(forName: "NotchOutMenuTests")
+        if let key { defaults.set(1, forKey: key) }
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.shouldOfferLanguages(statsFile: file) == (key == nil))
+        // Version 1.0 with its settings untouched left only its stats.
+        try Data().write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        #expect(!settings.shouldOfferLanguages(statsFile: file))
+        try FileManager.default.removeItem(at: file)
+        settings.rememberLanguagesWereOffered()
+        #expect(!AppSettings(defaults: defaults).shouldOfferLanguages(statsFile: file))
     }
 
     private static func findTabs(in view: NSView) -> NSSegmentedControl? {

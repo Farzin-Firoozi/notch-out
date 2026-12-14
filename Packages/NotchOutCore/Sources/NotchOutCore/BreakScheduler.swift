@@ -258,14 +258,16 @@ public struct BreakScheduler {
     }
 
     /// Shows a tip on request, or swaps the one on screen. Ignored during a nudge or break.
-    public mutating func showTip(now: TimeInterval) {
+    /// - Parameter tip: a random one when `nil`.
+    public mutating func showTip(_ tip: Tip? = nil, now: TimeInterval) {
         switch phase {
         case .working, .tip, .done, .starRequest: break
         case .nudge, .onBreak: return
         }
-        guard let tip = tips.next(.micro) else { return }
-        lastTipTime = now
-        phase = .tip(tip, until: now + Self.tipTimeout)
+        guard let shown = tip ?? tips.next(.micro) else { return }
+        // A given line is no tip, so it does not hold back the next one.
+        if tip == nil { lastTipTime = now }
+        phase = .tip(shown, until: now + Self.tipTimeout)
     }
 
     /// Asks for a star on GitHub. Only when nothing else is on screen.

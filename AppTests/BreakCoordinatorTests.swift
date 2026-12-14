@@ -197,6 +197,18 @@ import Testing
         #expect(AppSettings(defaults: defaults).values.language == nil)
     }
 
+    @Test func saysHelloInTheChosenLanguageOnceTheMenuCloses() throws {
+        let coordinator = try makeCoordinator()
+        coordinator.isMenuOpen = true
+        coordinator.settings.values.language = .spanish
+        coordinator.greet()
+        #expect(coordinator.shown == nil)
+        coordinator.isMenuOpen = false
+        #expect(coordinator.shown == .tip(emoji: "👋", message: "¡Hola! Yo cuido de tus ojos"))
+        run(coordinator, 7)
+        #expect(coordinator.shown == nil)
+    }
+
     @Test func changingTheLanguageTranslatesTheNudgeOnScreen() throws {
         let coordinator = try makeCoordinator()
         run(coordinator, 62)

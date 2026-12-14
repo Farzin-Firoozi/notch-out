@@ -28,6 +28,22 @@ public enum Language: String, CaseIterable, Sendable {
         }
     }
 
+    /// The flag people most often look for. A language has no flag of its own, so never show it without the name.
+    public var flag: String {
+        switch self {
+        case .english: "🇺🇸"
+        case .spanish: "🇪🇸"
+        case .portuguese: "🇧🇷"
+        case .turkish: "🇹🇷"
+        case .russian: "🇷🇺"
+        case .persian: "🇮🇷"
+        case .arabic: "🇸🇦"
+        case .hindi: "🇮🇳"
+        case .chinese: "🇨🇳"
+        case .japanese: "🇯🇵"
+        }
+    }
+
     public var isRightToLeft: Bool { self == .persian || self == .arabic }
 
     /// For dates. English keeps the order of the user's own region.

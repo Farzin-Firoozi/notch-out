@@ -28,6 +28,7 @@ import Testing
             }
         }
         check(.starRequest, "star")
+        check(.tip(emoji: "👋", message: strings("Hello! I'll look out for your eyes")), "hello")
     }
 
     @Test(arguments: Language.allCases) func theMenuFits(_ language: Language) throws {

@@ -8,6 +8,7 @@ struct MenuSettingsView: View {
     @Bindable var settings: AppSettings
     let stats: StatsRecorder
     let updates: UpdateChecker
+    let chooseLanguage: () -> Void
     let chooseApp: () -> Void
     let openGitHub: () -> Void
     @State private var tab = Tab.general
@@ -27,7 +28,7 @@ struct MenuSettingsView: View {
             .padding(.bottom, 14)
             Group {
                 switch tab {
-                case .general: GeneralSettings(values: $settings.values)
+                case .general: GeneralSettings(values: $settings.values, chooseLanguage: chooseLanguage)
                 case .breaks: BreakSettings(values: $settings.values)
                 case .smartPause: SmartPauseSettings(values: $settings.values, chooseApp: chooseApp)
                 case .stats: StatsView(stats: stats)
@@ -57,6 +58,7 @@ struct MenuSettingsView: View {
 
 struct GeneralSettings: View {
     @Binding var values: Preferences
+    let chooseLanguage: () -> Void
     @State private var launchAtLogin = LaunchAtLogin()
     @Environment(\.strings) private var t
 
@@ -74,11 +76,16 @@ struct GeneralSettings: View {
                 }
             }
             Section {
-                Picker(t("Language"), selection: $values.language) {
-                    Text(t("Same as the Mac")).tag(Language?.none)
-                    Divider()
-                    ForEach(Language.allCases, id: \.self) { Text(verbatim: $0.name).tag(Optional($0)) }
+                Button(action: chooseLanguage) {
+                    LabeledContent(t("Language")) {
+                        HStack(spacing: 6) {
+                            Text(verbatim: "\(t.language.flag) \(t.language.name)")
+                            Image(systemName: "chevron.forward").imageScale(.small).accessibilityHidden(true)
+                        }
+                    }
+                    .contentShape(.rect)
                 }
+                .buttonStyle(.plain)
             }
             Section {
                 Picker(t("Show on"), selection: $values.display) {

@@ -4,7 +4,11 @@ import Observation
 import SwiftUI
 import UniformTypeIdentifiers
 
-enum MenuPage { case home, settings }
+enum MenuPage {
+    case home, settings
+    /// The languages to choose from: once on the very first launch, and from the settings.
+    case welcome, languages
+}
 
 @MainActor @Observable
 final class MenuModel {
@@ -22,6 +26,8 @@ final class MenuModel {
 @MainActor
 final class MenuController {
     let model = MenuModel()
+    /// Opens the page again on a display that is still there.
+    var reopen: (@MainActor (MenuPage) -> Void)?
     private(set) var panel: MenuPanel?
     private let breaks: BreakCoordinator
     private let updates: UpdateChecker
@@ -94,7 +100,8 @@ final class MenuController {
     private var reduceMotion: Bool { NSWorkspace.shared.accessibilityDisplayShouldReduceMotion }
 
     private func closeFromOutside() {
-        guard model.isOpen else { return }
+        // The very first page waits for an answer. Opening the app often moves the focus right after.
+        guard model.isOpen, model.page != .welcome else { return }
         lastOutsideClose = .now
         close()
     }
@@ -106,15 +113,23 @@ final class MenuController {
                 self?.closeFromOutside()
             }
         }
-        // Losing the keyboard means another app took over, as with Cmd-Tab.
-        let names: [(Notification.Name, AnyObject?)] = [
-            (NSWindow.didResignKeyNotification, panel), (NSApplication.didChangeScreenParametersNotification, nil),
-        ]
-        observers = names.map { name, object in
-            NotificationCenter.default.addObserver(forName: name, object: object, queue: .main) { [weak self] _ in
+        observers = [
+            // Losing the keyboard means another app took over, as with Cmd-Tab.
+            NotificationCenter.default.addObserver(
+                forName: NSWindow.didResignKeyNotification, object: panel, queue: .main
+            ) { [weak self] _ in
                 MainActor.assumeIsolated { self?.closeFromOutside() }
-            }
-        }
+            },
+            NotificationCenter.default.addObserver(
+                forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.screensChanged() }
+            },
+        ]
+    }
+
+    private func screensChanged() {
+        if model.page == .welcome, let reopen { reopen(.welcome) } else { close() }
     }
 
     private func stopWatching() {

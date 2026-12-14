@@ -51,6 +51,11 @@ import Testing
         #expect(Language.best(for: preferred) == expected)
     }
 
+    @Test func everyLanguageHasItsOwnFlag() {
+        #expect(Set(Language.allCases.map(\.flag)).count == Language.allCases.count)
+        #expect(Language.allCases.allSatisfy { $0.flag.count == 1 })
+    }
+
     @Test func digitsAndFallback() {
         #expect(Strings(.persian).digits("12:34") == "۱۲:۳۴")
         #expect(Strings(.arabic).number(20) == "٢٠")

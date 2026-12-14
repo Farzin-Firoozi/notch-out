@@ -22,6 +22,15 @@ final class AppSettings {
         set { defaults.set(newValue, forKey: "hasAskedForStar") }
     }
 
+    /// Whether to ask for a language: once, the first time the app is opened. Ask before anything
+    /// else starts, because older versions, whose users are not asked, are known by what they left behind.
+    func shouldOfferLanguages(statsFile: URL = StatsRecorder.defaultFile) -> Bool {
+        !["hasOfferedLanguages", "nextUpdateCheck", "eyeMinutes"].contains { defaults.object(forKey: $0) != nil }
+            && !FileManager.default.fileExists(atPath: statsFile.path(percentEncoded: false))
+    }
+
+    func rememberLanguagesWereOffered() { defaults.set(true, forKey: "hasOfferedLanguages") }
+
     @ObservationIgnored var onChange: (@MainActor (Preferences) -> Void)?
     @ObservationIgnored private let defaults: UserDefaults
 

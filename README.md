@@ -29,7 +29,7 @@ A tiny native macOS menu bar app that nudges you to rest your eyes, right from t
 - 🖤 **Notch menu:** click the eye in the menu bar and the notch opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
 - 🎨 **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
 
-🌍 **10 languages:** English, Español, Português (Brasil), Türkçe, Русский, فارسی, العربية, हिन्दी, 简体中文 and 日本語. It follows your Mac, or pick one under Settings → General.
+🌍 **10 languages:** English, Español, Português (Brasil), Türkçe, Русский, فارسی, العربية, हिन्दी, 简体中文 and 日本語. Pick yours the first time you open the app, or later under Settings → General.
 
 🔒 It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
 

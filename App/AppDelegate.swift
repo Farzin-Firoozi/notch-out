@@ -33,8 +33,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.breaks = breaks
         self.statusItem = statusItem
         self.updates = updates
+        let isFirstLaunch = breaks.settings.shouldOfferLanguages()
         breaks.start()
         updates.start()
+        if isFirstLaunch {
+            breaks.settings.rememberLanguagesWereOffered()
+            statusItem.openMenu(page: .welcome)
+        }
 
         #if DEBUG
         if DebugOptions.asksForStar { breaks.requestStar() }
