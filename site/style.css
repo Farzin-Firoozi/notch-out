@@ -93,6 +93,7 @@ h2 { font-size: clamp(36px, 5.4vw, 80px); }
 /* Scenes. This first block is the still version of the page. */
 .scene { position: relative; } .stage, .flow { padding: 130px 24px; } .stage { max-width: 1180px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: center; text-align: center; }
 .hero { min-height: 100svh; align-content: center; } .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.hunt, .hunt img { display: block; border-radius: 10px; }
 .hint { display: none; font-size: 15px; color: var(--soft); }
 .say { font-size: clamp(38px, 6.6vw, 100px); } .say.small { font-size: clamp(26px, 3.4vw, 50px); letter-spacing: -.02em; line-height: 1.16; max-width: 20em; }
 .desk { display: none; }

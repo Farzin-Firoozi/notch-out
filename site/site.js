@@ -304,7 +304,7 @@ function animate() {
     .from('#notch', { yPercent: -110, duration: .9 }, .2)
     .from('.menubar', { autoAlpha: 0, duration: 1 }, .4)
     .from(h1.words, { autoAlpha: 0, y: 70, filter: 'blur(22px)', duration: 1.3, stagger: .1 }, .5)
-    .from('.hero .lede, .hero .actions, .hero .hint', { autoAlpha: 0, y: 30, duration: 1, stagger: .12 }, 1.1)
+    .from('.hero .lede, .hero .actions, .hero .hunt, .hero .hint', { autoAlpha: 0, y: 30, duration: 1, stagger: .12 }, 1.1)
   scene('top', tl => tl.fromTo('.hero', { scale: 1, opacity: 1 }, { scale: .86, opacity: 0, duration: .8 }, .1))
 
   // Look: fly through the windows on the desk to the view behind them.
