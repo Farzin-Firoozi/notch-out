@@ -26,16 +26,25 @@ A tiny native macOS menu bar app that nudges you to rest your eyes, right from t
 
 - 👁️ **Small breaks** for your eyes every 20 minutes and **long breaks** to move every hour, each with its own timer. Only active screen time counts.
 - 🤫 **Smart pause:** waits while you type, are in full screen, or are in a call. Up to 10 minutes by default, or for as long as it lasts if you choose.
-- 🖤 **Notch menu:** click the eye in the menu bar and the notch opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
+- ⏰ **A timer for anything:** set the minutes in the menu, and the notch tells you when they are up.
+- 🖤 **Notch menu:** click the notch, or the eye in the menu bar, and it opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
 - 🎨 **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
 
 🌍 **10 languages:** English, Español, Português (Brasil), Türkçe, Русский, فارسی, العربية, हिन्दी, 简体中文 and 日本語. Pick yours the first time you open the app, or later under Settings → General.
 
-🔒 It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place.
+🔒 It needs no Accessibility, Screen Recording or microphone permission. On a Mac or display without a notch, a small pill at the top of the screen takes its place. Prefer the pill on a Mac with a notch? Turn it on under Settings → General.
 
-🤝 It works alongside other notch apps: it shows one line just below the notch for a few seconds, then it is gone.
+🤝 It works alongside other notch apps: it shows one line just below the notch for a few seconds, then it is gone. If another notch app should get your clicks, turn off "Open with a click on the notch" under Settings → General.
+
+🚪 It opens when you log in, so the reminders keep coming. You can turn that off under Settings → General.
 
 🔄 Once a week it asks GitHub whether there is a new version, and tells you in the menu. It sends nothing about you or your breaks, installs nothing by itself, and makes no other network request. Turn it off under Settings → About.
+
+## ⭐ Like it? Give it a star
+
+Notch Out is free, with no ads, no accounts and nothing to upsell. I build it in my own time, and a star is how other people with tired eyes find it. It takes two seconds, less than one eye break.
+
+**[⭐ Star Notch Out on GitHub](https://github.com/Farzin-Firoozi/notch-out)**
 
 ## 📦 Install
 
@@ -56,9 +65,18 @@ Notch Out is signed ad hoc and **not notarized** by Apple, because that needs a 
 - With both the menu bar and the Dock set to hide, a maximised window looks like full screen.
 - "In a call" means the default microphone is in use or a listed meeting app is in front.
 
+## 🤝 Contribute
+
+Contributions are welcome, and you don't have to write code:
+
+- 🐛 **Found a bug or have an idea?** [Open an issue](https://github.com/Farzin-Firoozi/notch-out/issues).
+- 🌍 **Does a line sound off in your language?** Fix it, or suggest a better one.
+- 💬 **Got a good eye-break tip?** Add it to the list.
+- 🛠️ **Want to code?** Run `make hooks` once after cloning, then `make test` before you open a pull request. For anything big, open an issue first so we can agree on it.
+
 💬 Tips and messages live in [`Tips.json`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Tips.json). Sounds live in [`App/Resources/Sounds`](App/Resources/Sounds).
 
-🌍 Does a line sound off in your language? Each one is a single file in [`Languages`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Languages), and fixes are welcome. Rewrite rather than translate, keep the `{placeholders}`, and run `make test`, which checks that everything is there and fits the notch. Persian and Arabic use [Vazirmatn](https://github.com/rastikerdar/vazirmatn) ([OFL](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Fonts/Vazirmatn-OFL.txt)).
+🌍 Each language is a single file in [`Languages`](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Languages). Rewrite rather than translate, keep the `{placeholders}`, and run `make test`, which checks that everything is there and fits the notch. Persian and Arabic use [Vazirmatn](https://github.com/rastikerdar/vazirmatn) ([OFL](Packages/NotchOutCore/Sources/NotchOutCore/Resources/Fonts/Vazirmatn-OFL.txt)).
 
 ## 🛠️ Build
 
