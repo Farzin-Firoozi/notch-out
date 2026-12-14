@@ -31,7 +31,8 @@
   // The page reads as a normal document until this says motion is welcome.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion')
   // If a script fails before site.js is done, go back to that document.
-  addEventListener('error', e => { if (!window.started && (e.target === window || e.target.tagName === 'SCRIPT')) document.documentElement.classList.remove('motion', 'translating') }, true)
+  // Ad blockers stop the analytics script, and the page does not need it.
+  addEventListener('error', e => { if (!window.started && (e.target === window || (e.target.tagName === 'SCRIPT' && !('optional' in e.target.dataset)))) document.documentElement.classList.remove('motion', 'translating') }, true)
 </script>
 </head>
 <body>
@@ -222,5 +223,9 @@ print(blinks) <s>// 4</s></code></pre></div>
 <script src="vendor/lenis.min.js" defer></script>
 <script src="world.js" defer></script>
 <script src="site.js" type="module"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments) }
+</script>
+<script src="/_vercel/insights/script.js" defer data-optional></script>
 </body>
 </html>
