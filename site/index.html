@@ -63,16 +63,23 @@
 <!-- The notch. site.js fills in the lines; the two menu pages live here. -->
 <div id="notch" role="region" aria-label="Notch Out demo">
   <div class="glow" aria-hidden="true"></div>
+  <!-- Exactly over the notch, like in the app. The keyboard has the eye in the menu bar. -->
+  <div class="door" data-act="toggle" aria-hidden="true"></div>
   <div class="surface"><div class="clip">
     <div class="view line" data-view="line" hidden></div>
     <div class="view menu" data-view="home" hidden>
       <div class="menu-head"><b>Notch Out</b><span class="spring"></span>
         <button type="button" data-act="settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path fill-rule="evenodd" d="M9.8 4.7L10.3 1.9L13.7 1.9L14.2 4.7L15.5 5.3L17.9 3.7L20.3 6.1L18.7 8.5L19.3 9.8L22.1 10.3L22.1 13.7L19.3 14.2L18.7 15.5L20.3 17.9L17.9 20.3L15.5 18.7L14.2 19.3L13.7 22.1L10.3 22.1L9.8 19.3L8.5 18.7L6.1 20.3L3.7 17.9L5.3 15.5L4.7 14.2L1.9 13.7L1.9 10.3L4.7 9.8L5.3 8.5L3.7 6.1L6.1 3.7L8.5 5.3ZM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/></svg>
         </button></div>
       <div class="cards">
-        <div class="card"><span>Small break</span><div><strong data-timer="small">12:48</strong><button class="cap light" type="button" data-act="start">Start</button></div><i><em data-bar="small"></em></i></div>
-        <div class="card"><span>Long break</span><div><strong data-timer="long">32:48</strong><button class="cap light" type="button" data-act="start-long">Start</button></div><i><em data-bar="long"></em></i></div>
+        <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5 5.5 12 5.5 22.5 12 22.5 12 19 18.5 12 18.5 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.4"/></svg><span>Small break</span><div><strong data-timer="small">12:48</strong><button class="cap light" type="button" data-act="start">Start</button></div><i><em data-bar="small"></em></i></div>
+        <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12.5" cy="3.6" r="1.9" fill="currentColor" stroke="none"/><path d="m12 8-1 6.5 3.5 3L16 22M11 14.5 9.8 18 7 22M12 8 8.5 10 7.5 13M12.5 8.5l2 3 3 1"/></svg><span>Long break</span><div><strong data-timer="long">32:48</strong><button class="cap light" type="button" data-act="start-long">Start</button></div><i><em data-bar="long"></em></i></div>
+      </div>
+      <div class="timer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1-7.6 4.2M12 3v3.4M12 12 7.8 7.8"/></svg><span>Timer</span>
+        <div class="set"><input id="minutes" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Timer"><small class="unit"></small><span class="stepper"><button type="button" data-act="more" aria-label="+5"><svg viewBox="0 0 12 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 5.5 4.5-4 4.5 4"/></svg></button><button type="button" data-act="less" aria-label="−5"><svg viewBox="0 0 12 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 4.5 4 4.5-4"/></svg></button></span><button class="cap light" type="button" data-act="start-timer">Start</button></div>
+        <div class="run" hidden><i><em data-bar="own"></em></i><strong data-timer="own"></strong><button class="cap" type="button" data-act="cancel-timer">Cancel</button></div>
       </div>
       <div class="menu-foot"><button class="cap" type="button" data-act="tip">Show a Tip</button><small>Pause</small><button class="cap" type="button" data-act="pause">30 min</button><button class="cap" type="button" data-act="pause">1 hour</button><span class="spring"></span><small>3 taken, 1 skipped</small></div>
     </div>
@@ -96,33 +103,6 @@
       <p class="lede">Notch Out is a tiny Mac app that lives in the notch and nudges you to look away from your screen.</p>
       <p class="actions"><a class="cap light big" href="#get">Get it free</a><button class="cap big" type="button" data-act="start">Try a 20-second break</button></p>
       <p class="hint" aria-hidden="true">Scroll to look further</p>
-    </div>
-  </section>
-
-  <section id="look" class="scene">
-    <div class="stage">
-      <div class="desk" aria-hidden="true">
-        <div class="win mail"><header><i></i><i></i><i></i><b>Inbox (214)</b></header>
-          <ul><li><b>Quick question</b><span>It is not quick, and there are nine of them</span></li><li><b>Re: Re: Fwd: Re: Logo</b><span>Can we see it slightly more to the left</span></li><li><b>Meeting about the meeting</b><span>Moved to when you were going to have lunch</span></li><li><b>Following up</b><span>Just following up on my last follow-up</span></li><li><b>Your weekly report</b><span>You looked at this screen for 51 hours</span></li></ul></div>
-        <div class="win cal"><header><i></i><i></i><i></i><b>Thursday</b></header>
-          <div class="slots"><p style="--a:0;--b:2">Standup</p><p style="--a:2;--b:5" class="c2">Planning</p><p style="--a:5;--b:7" class="c3">Sync</p><p style="--a:7;--b:10">Sync about the sync</p><p style="--a:10;--b:12" class="c2">Focus time (cancelled)</p></div></div>
-        <div class="win code"><header><i></i><i></i><i></i><b>day.swift</b></header>
-<pre><code><u>func</u> today() {
-    <u>while</u> screen.isOn {
-        stare(at: screen)
-        squint()
-        <s>// TODO: look out of a window</s>
-    }
-}
-
-<u>let</u> blinks = count(<em>"since lunch"</em>)
-print(blinks) <s>// 4</s></code></pre></div>
-      </div>
-      <p class="say" data-say="a">Your screen is an arm’s length&nbsp;away.</p>
-      <p class="say" data-say="b">So is everything you’ve looked at&nbsp;today.</p>
-      <p class="say" data-say="c">Look further.</p>
-      <p class="say small" data-say="d">Something far away, for 20&nbsp;seconds. Your eyes let go of the screen and&nbsp;rest.</p>
-      <p class="say" data-say="e">That’s a&nbsp;break.</p>
     </div>
   </section>
 
@@ -166,7 +146,7 @@ print(blinks) <s>// 4</s></code></pre></div>
   <section id="menu" class="scene">
     <div class="stage">
       <div class="under">
-        <div data-u="home"><h2>Click the eye. The notch&nbsp;opens.</h2><p>Both timers, a tip when you want one, and a pause for when you don’t. Go on, it&nbsp;works.</p></div>
+        <div data-u="home"><h2>Click the notch. It&nbsp;opens.</h2><p>Both break timers, a custom one for your tea or a meeting, a tip when you want one, and a pause for when you don’t. Go on, it&nbsp;works.</p></div>
         <div data-u="settings"><h2>Make it glow your&nbsp;way.</h2><p>Pick a color and drag the sliders. This page’s notch is&nbsp;yours.</p></div>
       </div>
     </div>

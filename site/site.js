@@ -100,10 +100,6 @@ const SCENES = {
     world: p => ({ focus: .04, day: .17, zoom: 1.05 + p * .1, shade: .34 }),
     notch: p => intro.done && p < .5 ? say.nudge() : say.closed(),
   },
-  look: {
-    world: p => ({ focus: ramp(p, .4, .6), day: .17 + .08 * ramp(p, .35, .9), zoom: 1.15 + .4 * ramp(p, .36, .62), shade: .5 - .36 * ramp(p, .4, .58) }),
-    notch: p => p < .3 ? say.closed() : p < .44 ? say.nudge() : p < .84 ? say.count(gsap.utils.mapRange(.44, .84, 20, 0, p)) : p < .97 ? say.done() : say.closed(),
-  },
   hour: {
     world: p => { const m = minuteAt(p) / 60; return { focus: inRest(p) === 'work' ? .3 : 1, day: .26 + .27 * m, zoom: 1.5 - .2 * m, shade: inRest(p) === 'work' ? .4 : .3 } },
     notch: p => ({ work: say.closed, small: say.nudge, again: () => say.nudge(TIPS[0], 'again'), long: () => p < .96 ? say.nudge(WALK, 'walk') : say.closed() })[inRest(p)](),
@@ -177,16 +173,60 @@ const actions = {
   snooze: () => note(['💤', 'Snoozed. See you in 5 minutes'], 3),
   pause: b => note(['⏸️', t('Paused for {time}', { time: b.textContent })], 3),
   tip: () => note(gsap.utils.random(TIPS)),
+  toggle: () => { if (Notch.isMenu) { take('shut'); say.closed() } else actions.home() },
   settings: () => { take('menu'); say.menu('settings') },
   home: () => { take('menu'); say.menu('home') },
+  less: () => setMinutes(minutes - 5),
+  more: () => setMinutes(minutes + 5),
+  'start-timer': () => {
+    readMinutes()
+    own = { ends: Date.now() + minutes * 60000, minutes }
+    showTimer(); $('[data-act=cancel-timer]').focus({ preventScroll: true })
+  },
+  'cancel-timer': () => { own = null; showTimer(); $('[data-act=start-timer]').focus({ preventScroll: true }) },
   async copy(button) {
     try { await navigator.clipboard.writeText($('.brew code').textContent); button.textContent = t('Copied') } catch { getSelection().selectAllChildren($('.brew code')); button.textContent = t('Press ⌘C') }
     gsap.delayedCall(2, () => { button.textContent = t('Copy') })
   },
 }
+// A timer for anything. It keeps running while you scroll on, like the one in the app.
+let minutes = 25, own = null
+const field = $('#minutes')
+function setMinutes(value) { minutes = gsap.utils.clamp(1, 720, value); field.value = digits(minutes) }
+/** Takes over what was typed, in any of the page's digits, or puts the last number back. */
+function readMinutes() {
+  const typed = parseInt(field.value.replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15), 10)
+  setMinutes(typed > 0 ? typed : minutes)
+}
+const clock = seconds => {
+  const two = n => String(n).padStart(2, '0'), h = Math.floor(seconds / 3600), m = Math.floor(seconds / 60) % 60
+  return digits(h ? `${h}:${two(m)}:${two(seconds % 60)}` : `${two(m)}:${two(seconds % 60)}`)
+}
+function showTimer() {
+  $('.timer .set').hidden = !!own; $('.timer .run').hidden = !own
+  if (!own) return
+  const left = Math.max(0, (own.ends - Date.now()) / 1000)
+  $('[data-timer=own]').textContent = clock(Math.ceil(left))
+  $('[data-bar=own]').style.transform = `scaleX(${1 - left / own.minutes / 60})`
+  // A break that is going on finishes first.
+  if (left > 0 || hold?.mode === 'break') return
+  const duration = t('{minutes} min', { minutes: digits(own.minutes) })
+  own = null; showTimer()
+  note(['⏰', t('Your {duration} timer is done', { duration })], 6)
+}
+setMinutes(minutes)
+for (const act of ['less', 'more']) { const b = $(`[data-act=${act}]`); b.ariaLabel = digits(b.ariaLabel) }
+$('.timer .unit').textContent = t('{minutes} min', { minutes: '' }).trim()
+$('[data-act=start-timer]').ariaLabel = `${t('Timer')}: ${t('Start')}`
+field.addEventListener('focus', () => { take('menu'); field.select() })
+field.addEventListener('input', () => take('menu'))
+field.addEventListener('change', readMinutes)
+field.addEventListener('keydown', e => { if (e.key === 'Enter') actions['start-timer']() })
+
 document.addEventListener('click', e => {
+  if (e.target.closest('.timer')) take('menu')
   const b = e.target.closest('[data-act]'); if (b) return actions[b.dataset.act](b)
-  if (e.target.closest('#eye-button')) { if (Notch.isMenu) { take('shut'); say.closed() } else { take('menu'); say.menu('home') } return }
+  if (e.target.closest('#eye-button')) return actions.toggle()
   if (hold?.mode === 'menu' && !e.target.closest('#notch')) { take('shut'); say.closed() }
 })
 addEventListener('keydown', e => { if (e.key === 'Escape' && (hold || Notch.isMenu)) { take('shut'); say.closed() } })
@@ -212,7 +252,7 @@ function timers() {
     $(`[data-bar=${n}]`).style.transform = `scaleX(${left / total})`
   }
 }
-timers(); setInterval(timers, 1000)
+timers(); setInterval(() => { timers(); showTimer() }, 1000)
 
 /* ---------- Tips ---------- */
 
@@ -262,21 +302,6 @@ function animate() {
     .from(h1.words, { autoAlpha: 0, y: 70, filter: 'blur(22px)', duration: 1.3, stagger: .1 }, .5)
     .from('.hero .lede, .hero .actions, .hero .hint', { autoAlpha: 0, y: 30, duration: 1, stagger: .12 }, 1.1)
   scene('top', tl => tl.fromTo('.hero', { scale: 1, opacity: 1 }, { scale: .86, opacity: 0, duration: .8 }, .1))
-
-  // Look: fly through the windows on the desk to the view behind them.
-  scene('look', tl => {
-    const n = narrow.matches ? .45 : 1
-    const wins = [['.mail', -560 * n, -170, -520, -13], ['.cal', 560 * n, -90, -330, 13], ['.code', 0, 130, -60, 0]]
-    wins.forEach(([el, x, y, z, r], i) => {
-      tl.fromTo(el, { xPercent: -50, yPercent: -50, x: x * 1.5, y: y + 620, z: z - 500, rotationY: r, autoAlpha: 0 }, { x, y, z, autoAlpha: 1, duration: .12, ease: 'power2.out' }, i * .025)
-      tl.to(el, { z: z + 190, duration: .22 }, .16)
-      tl.to(el, { x: x * 2.1 + (i === 2 ? 60 : 0), y: y * 2.4, z: 1040, duration: .17 - i * .02, ease: 'power2.in' }, .385 + (2 - i) * .012)
-      tl.to(el, { autoAlpha: 0, duration: .035 }, .505 - i * .002)
-    })
-    beat(tl, '[data-say=a]', .1, .23); beat(tl, '[data-say=b]', .24, .38)
-    tl.to('.win', { opacity: .24, duration: .04 }, .1); tl.to('.win', { opacity: .9, duration: .04 }, .355)
-    beat(tl, '[data-say=c]', .52, .66); beat(tl, '[data-say=d]', .67, .84); beat(tl, '[data-say=e]', .86, .99)
-  })
 
   // Hour: the scroll is the clock.
   const clock = $('.clock'); clock.textContent = digits('9:00')
