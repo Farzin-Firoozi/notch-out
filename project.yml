@@ -33,8 +33,8 @@ targets:
       properties:
         CFBundleName: Notch Out
         CFBundleDisplayName: Notch Out
-        CFBundleShortVersionString: "1.2.0"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "1.3.0"
+        CFBundleVersion: "4"
         LSUIElement: true
         # Offers these in System Settings and translates the parts macOS draws.
         CFBundleDevelopmentRegion: en
