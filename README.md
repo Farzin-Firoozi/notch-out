@@ -20,7 +20,7 @@ A tiny native macOS menu bar app that nudges you to rest your eyes, right from t
 
 ## 🎬 See it in action
 
-![The notch grows into a one-line nudge, counts down a break, then opens into the menu and the settings](docs/demo.gif)
+![The notch grows into a one-line nudge, counts down a break, then opens into the menu, where a timer is set](docs/demo.gif)
 
 ## 💡 What it does
 
