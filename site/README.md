@@ -13,6 +13,7 @@ The page is a Mac screen and the notch tells the story. Scrolling takes your eye
 | Scene | What happens |
 |---|---|
 | `top` | Before dawn. The view is a blur of lights and the notch gives its first nudge. |
+| `look` | You fly between the windows on the desk and the mountains come into focus. The one big moment. |
 | `hour` | The scroll turns the clock from 9:00 to 10:00, with a nudge at every break. |
 | `manners` | It waits while you type, watch and talk. |
 | `menu` | The notch opens into the app's menu. The controls work, also the custom timer. A click on the notch or the eye opens it anywhere on the page. |

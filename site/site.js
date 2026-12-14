@@ -100,6 +100,10 @@ const SCENES = {
     world: p => ({ focus: .04, day: .17, zoom: 1.05 + p * .1, shade: .34 }),
     notch: p => intro.done && p < .5 ? say.nudge() : say.closed(),
   },
+  look: {
+    world: p => ({ focus: ramp(p, .4, .6), day: .17 + .08 * ramp(p, .35, .9), zoom: 1.15 + .4 * ramp(p, .36, .62), shade: .5 - .36 * ramp(p, .4, .58) }),
+    notch: p => p < .3 ? say.closed() : p < .44 ? say.nudge() : p < .84 ? say.count(gsap.utils.mapRange(.44, .84, 20, 0, p)) : p < .97 ? say.done() : say.closed(),
+  },
   hour: {
     world: p => { const m = minuteAt(p) / 60; return { focus: inRest(p) === 'work' ? .3 : 1, day: .26 + .27 * m, zoom: 1.5 - .2 * m, shade: inRest(p) === 'work' ? .4 : .3 } },
     notch: p => ({ work: say.closed, small: say.nudge, again: () => say.nudge(TIPS[0], 'again'), long: () => p < .96 ? say.nudge(WALK, 'walk') : say.closed() })[inRest(p)](),
@@ -302,6 +306,25 @@ function animate() {
     .from(h1.words, { autoAlpha: 0, y: 70, filter: 'blur(22px)', duration: 1.3, stagger: .1 }, .5)
     .from('.hero .lede, .hero .actions, .hero .hint', { autoAlpha: 0, y: 30, duration: 1, stagger: .12 }, 1.1)
   scene('top', tl => tl.fromTo('.hero', { scale: 1, opacity: 1 }, { scale: .86, opacity: 0, duration: .8 }, .1))
+
+  // Look: fly through the windows on the desk to the view behind them.
+  scene('look', tl => {
+    const n = narrow.matches ? .45 : 1
+    const wins = [['.mail', -560 * n, -170, -520, -13], ['.cal', 560 * n, -90, -330, 13], ['.code', 0, 130, -60, 0]]
+    wins.forEach(([el, x, y, z, r], i) => {
+      tl.fromTo(el, { xPercent: -50, yPercent: -50, x: x * 1.5, y: y + 620, z: z - 500, rotationY: r, autoAlpha: 0 }, { x, y, z, autoAlpha: 1, duration: .09, ease: 'power2.out' }, i * .02)
+      tl.to(el, { z: z + 190, duration: .25 }, .13)
+      tl.to(el, { x: x * 2.1 + (i === 2 ? 60 : 0), y: y * 2.4, z: 1040, duration: .17 - i * .02, ease: 'power2.in' }, .385 + (2 - i) * .012)
+      tl.to(el, { autoAlpha: 0, duration: .035 }, .505 - i * .002)
+    })
+    // The windows come first, then step back for the words. Those only fade and move: a blur on top of the windows drops frames.
+    tl.to('.win', { opacity: .14, duration: .04 }, .15); tl.to('.win', { opacity: .9, duration: .03 }, .365)
+    for (const [el, a, b] of [['[data-say=a]', .18, .275], ['[data-say=b]', .28, .375]]) {
+      tl.fromTo(el, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .025, ease: 'power2.out' }, a)
+      tl.to(el, { autoAlpha: 0, y: -40, duration: .025, ease: 'power2.in' }, b - .025)
+    }
+    beat(tl, '[data-say=c]', .52, .66); beat(tl, '[data-say=d]', .67, .84); beat(tl, '[data-say=e]', .86, .99)
+  })
 
   // Hour: the scroll is the clock.
   const clock = $('.clock'); clock.textContent = digits('9:00')

@@ -12,7 +12,7 @@ body { font: 400 19px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Se
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
 :focus-visible { outline: 2px solid #8fb4ff; outline-offset: 3px; border-radius: 8px; }
-h1, h2, .nos, .clock { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 600; letter-spacing: -.028em; line-height: 1.06; text-wrap: balance; }
+h1, h2, .say, .nos, .clock { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 600; letter-spacing: -.028em; line-height: 1.06; text-wrap: balance; }
 h1 { font-size: clamp(46px, 8.6vw, 132px); letter-spacing: -.04em; line-height: 1; }
 h2 { font-size: clamp(36px, 5.4vw, 80px); }
 .lede { font-size: clamp(18px, 1.75vw, 24px); color: var(--soft); max-width: 34em; text-wrap: balance; }
@@ -20,11 +20,11 @@ h2 { font-size: clamp(36px, 5.4vw, 80px); }
 .translating body { visibility: hidden; }
 
 /* Languages. Letter spacing breaks joined scripts apart, and tall ones need room between the lines. */
-:is(:lang(fa), :lang(ar)) :is(body, h1, h2, .nos, .clock, .paper, .timer strong) { font-family: Vazirmatn, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-:is(:lang(fa), :lang(ar), :lang(hi), :lang(zh), :lang(ja)) :is(h1, h2, .nos, .nos li) { letter-spacing: 0 !important; }
-:is(:lang(fa), :lang(ar), :lang(hi)) :is(h1, h2, .nos) { line-height: 1.32 !important; }
+:is(:lang(fa), :lang(ar)) :is(body, h1, h2, .say, .nos, .clock, .paper, .timer strong) { font-family: Vazirmatn, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+:is(:lang(fa), :lang(ar), :lang(hi), :lang(zh), :lang(ja)) :is(h1, h2, .say, .nos, .nos li) { letter-spacing: 0 !important; }
+:is(:lang(fa), :lang(ar), :lang(hi)) :is(h1, h2, .say, .nos) { line-height: 1.32 !important; }
 :is(:lang(fa), :lang(ar)) .clock { letter-spacing: 0; font-variant-numeric: normal; font-size: min(30vw, 50svh); }
-:is(:lang(zh), :lang(ja)) :is(h1, h2, .nos) { line-height: 1.2 !important; }
+:is(:lang(zh), :lang(ja)) :is(h1, h2, .say, .nos) { line-height: 1.2 !important; }
 :lang(ja) { word-break: auto-phrase; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -94,6 +94,8 @@ h2 { font-size: clamp(36px, 5.4vw, 80px); }
 .scene { position: relative; } .stage, .flow { padding: 130px 24px; } .stage { max-width: 1180px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; justify-items: center; text-align: center; }
 .hero { min-height: 100svh; align-content: center; } .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
 .hint { display: none; font-size: 15px; color: var(--soft); }
+.say { font-size: clamp(38px, 6.6vw, 100px); } .say.small { font-size: clamp(26px, 3.4vw, 50px); letter-spacing: -.02em; line-height: 1.16; max-width: 20em; }
+.desk { display: none; }
 .clock { font-size: min(33vw, 56svh); letter-spacing: -.055em; line-height: .86; font-variant-numeric: tabular-nums; }
 .says p, .under p, #manners article > p { font-size: clamp(19px, 2vw, 27px); line-height: 1.35; color: var(--soft); max-width: 30em; margin: 12px auto 0; text-wrap: balance; } .says b { color: #fff; font-weight: 600; }
 .track { position: relative; width: min(860px, 82vw); height: 3px; border-radius: 3px; background: rgb(255 255 255 / .25); } .track i { position: absolute; inset: 0; background: #fff; border-radius: 3px; transform-origin: 0 0; }
@@ -118,7 +120,7 @@ footer { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; ju
 /* Right to left: what fills up, fills from the right. */
 [dir=rtl] :is(.line .meter i, .card em, .timer em, .track i) { transform-origin: 100% 0; }
 [dir=rtl] [data-act=home] svg { transform: scaleX(-1); }
-.rows, .brew code { direction: ltr; } [dir=rtl] .tip { direction: rtl; }
+.rows, .brew code, .win.code { direction: ltr; } [dir=rtl] .tip { direction: rtl; }
 
 html:not(.motion) .rows { overflow-x: auto; }
 html:not(.motion) .track, html:not(.motion) .clock { display: none; }
@@ -126,10 +128,11 @@ html:not(.motion) .under { display: grid; gap: 90px; }
 
 /* The moving version: each scene is a tall track with a stage that stays put. */
 .motion .stage { max-width: none; }
-.motion #top { height: 150svh; } .motion #hour { height: 520svh; } .motion #manners { height: 560svh; } .motion #menu { height: 360svh; } .motion #get { height: 170svh; }
+.motion #top { height: 150svh; } .motion #look { height: 680svh; } .motion #hour { height: 520svh; } .motion #manners { height: 560svh; } .motion #menu { height: 360svh; } .motion #get { height: 170svh; }
 .motion .stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip; padding: 70px 24px 30px; }
-.motion #manners .stage, .motion #menu .stage { display: block; }
+.motion #look .stage, .motion #manners .stage, .motion #menu .stage { display: block; }
 .motion .hint { display: block; position: absolute; bottom: 34px; }
+.motion .say { position: absolute; inset: 0; margin: auto; height: max-content; width: min(90vw, 1150px); visibility: hidden; }
 .motion #hour .stage { align-content: center; gap: 3svh; } .motion #hour h2 { font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.015em; }
 .motion .says { position: relative; width: 100%; height: 4.4em; } .motion .says p { position: absolute; inset: 0; margin: 0 auto; visibility: hidden; }
 .motion #manners article { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; visibility: hidden; padding: 60px 24px; }
@@ -140,6 +143,12 @@ html:not(.motion) .under { display: grid; gap: 90px; }
 .motion .nos li { opacity: .16; }
 .motion .end { gap: 1.9svh; padding-bottom: 80px; } .motion #big-eye { width: min(330px, 62vw, 40svh); }
 
+.motion .desk { display: block; position: absolute; inset: 0; perspective: 1100px; transform-style: preserve-3d; }
+.win { will-change: transform, opacity; position: absolute; left: 50%; top: 50%; width: min(580px, 84vw); border-radius: 13px; overflow: hidden; text-align: start; background: #10131c; box-shadow: 0 40px 100px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .1); font-size: 15px; }
+.win header { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; background: rgb(255 255 255 / .06); } .win header i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .win header i:nth-child(2) { background: #febc2e; } .win header i:nth-child(3) { background: #28c840; } .win header b { margin: 0 auto; padding-inline-end: 52px; font-weight: 600; font-size: 14px; }
+.win pre { padding: 22px 26px 28px; font: 500 clamp(12px, 1.25vw, 17px)/1.65 ui-monospace, "SF Mono", Menlo, monospace; } .win u { text-decoration: none; color: #ff7ab2; } .win s { text-decoration: none; color: #7f8c9b; } .win em { font-style: normal; color: #ff8170; }
+.mail { background: #f6f7fa; color: #15171d; } .mail header { background: #e7e9ef; } .mail ul { list-style: none; padding: 0; } .mail li { padding: 12px 20px; border-top: 1px solid #dfe2ea; } .mail li span { display: block; color: #5d6472; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal { background: #fff; color: #15171d; } .cal header { background: #eef0f5; } .slots { position: relative; height: 340px; margin: 14px 16px; background: repeating-linear-gradient(#e6e8ee 0 1px, transparent 1px 28.3px); } .slots p { position: absolute; inset-inline: 34px 0; top: calc(var(--a) * 28.3px + 2px); height: calc((var(--b) - var(--a)) * 28.3px - 3px); border-radius: 7px; background: #d7e5ff; color: #173f85; padding: 5px 12px; font-weight: 600; font-size: 14px; } .slots .c2 { background: #ffe1d3; color: #86351a; } .slots .c3 { background: #dcf3e0; color: #1d5c30; }
 
 @media (max-width: 760px) {
   body { font-size: 17px; }
