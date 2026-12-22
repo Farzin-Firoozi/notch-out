@@ -245,6 +245,114 @@
       "text": "{duration} uzaklara bak. Şehirlerarası ama kontör yemez",
       "short": "Şehirlerarası bakış…"
     },
+    "clouds": {
+      "text": "Bir bulut bul, yoksa olabileceği yeri seyret, {duration}",
+      "short": "Bulut seyrediyoruz…"
+    },
+    "far-tree": {
+      "text": "En uzaktaki ağacı bul, {duration} ona arkadaşlık et",
+      "short": "Uzak bir ağaçla…"
+    },
+    "rooftops": {
+      "text": "Gözünün gördüğü yere kadar çatıları say",
+      "short": "Çatı sayıyoruz…"
+    },
+    "snail": {
+      "text": "Uzak duvarda hayali bir salyangozu gözlerinle izle",
+      "short": "Acele yok, salyangoz…"
+    },
+    "starry-sky": {
+      "text": "Gözlerini kapat, {duration} yıldızlı bir gökyüzü hayal et",
+      "short": "Yıldızlar, gözler kapalı…"
+    },
+    "hear-the-sea": {
+      "text": "Gözlerini kapat, {duration} denizi hayal et",
+      "short": "Dalgalar, gözler kapalı…"
+    },
+    "eyes-loading": {
+      "text": "Gözler yükleniyor. Lütfen {duration} uzaklara bak",
+      "short": "Uzaklardan yükleniyor…"
+    },
+    "i-spy": {
+      "text": "Çok uzakta bir şey görüyorum. Bil bakalım ne?",
+      "short": "Uzakları kolluyoruz…"
+    },
+    "eagle": {
+      "text": "{duration} kartal gözü ödünç al, uzaklara bak",
+      "short": "Kartal bakışı…"
+    },
+    "bird-watching": {
+      "text": "Dışarıda bir yerde bir kuş var. Bul onu",
+      "short": "Kuş gözlüyoruz…"
+    },
+    "now-showing": {
+      "text": "Vizyonda: odanın öbür ucu, {duration}",
+      "short": "Bu sahne güzelmiş…"
+    },
+    "hibernate": {
+      "text": "{duration} kış uykusuna yat. Gözler kapalı, ayı gibi",
+      "short": "Kış uykusu, gözler kapalı…"
+    },
+    "favorite-place": {
+      "text": "Gözlerini kapat, {duration} en sevdiğin yere git",
+      "short": "Oradayız, gözler kapalı…"
+    },
+    "ufo": {
+      "text": "{duration} uzaklarda UFO ara",
+      "short": "Henüz uzaylı yok…"
+    },
+    "pirate": {
+      "text": "Kara göründü! {duration} ufku tara",
+      "short": "Kara arıyoruz…"
+    },
+    "dragon": {
+      "text": "{duration} uzakları gözle, ejderha falan gelmesin",
+      "short": "Henüz ejderha yok…"
+    },
+    "vampire": {
+      "text": "Ekran ışığı! {duration} vampir gibi gözlerini kapat",
+      "short": "Tabutta, gözler kapalı…"
+    },
+    "wizard": {
+      "text": "Gözlerini kapat, {duration} ekranı yok et",
+      "short": "Ekran mı? Ne ekranı…"
+    },
+    "secret-agent": {
+      "text": "Ajan, {duration} odanın öbür ucunu gözetle",
+      "short": "Hedef uzakta…"
+    },
+    "time-travel": {
+      "text": "Gözlerini kapat, zamanda {duration} ileri git",
+      "short": "Zamanda, gözler kapalı…"
+    },
+    "boss-level": {
+      "text": "Son bölüm: {duration} ekran yok. Uzaklara bak",
+      "short": "Son bölüm canavarı…"
+    },
+    "airplane-mode": {
+      "text": "Gözlerin uçak modunda. {duration} kapalı tut",
+      "short": "Uçuştayız, gözler kapalı…"
+    },
+    "plot-twist": {
+      "text": "Ters köşe: en güzel manzara uzakta. {duration}",
+      "short": "İşler karışıyor…"
+    },
+    "moon-base": {
+      "text": "Ay üssünü görebiliyormuş gibi uzaklara bak",
+      "short": "Ay üssü, duyuyor musun?…"
+    },
+    "staring-contest": {
+      "text": "Uzak duvarla bakışma yarışı. Göz kırpmak serbest",
+      "short": "Duvar önde gidiyor…"
+    },
+    "cinema-dark": {
+      "text": "Gözlerini kapat. {duration} kendi filmin oynuyor",
+      "short": "Harika film, gözler kapalı…"
+    },
+    "cat-window": {
+      "text": "Her şeyi bilen bir kedi gibi uzaklara dal",
+      "short": "Bir bildiğimiz var…"
+    },
     "walk": {
       "text": "Kalk, {duration} yürü",
       "short": "Yürüyoruz…"
@@ -348,6 +456,126 @@
     "mirror-wave": {
       "text": "Bir aynaya kadar yürü, oradaki tatlı kişiye el salla",
       "short": "Karşılıklı el sallıyoruz…"
+    },
+    "fruit": {
+      "text": "Mutfağa yürü, bak bakalım meyve var mı",
+      "short": "Mutfak seferi…"
+    },
+    "moonwalk": {
+      "text": "Kapıya kadar moonwalk yap. Düz yürümek de olur",
+      "short": "Ne figür ama…"
+    },
+    "robot": {
+      "text": "Robot gibi ayağa kalk, sonra her eklemini gevşet",
+      "short": "Bip bop, gevşiyoruz…"
+    },
+    "flamingo": {
+      "text": "Flamingo ol: bir ayak havada, bir el duvarda",
+      "short": "Flamingo modu…"
+    },
+    "museum": {
+      "text": "{duration} etrafı müze gezer gibi gez",
+      "short": "Eserleri inceliyoruz…"
+    },
+    "elephant": {
+      "text": "Ayağa kalk, kollarını fil hortumu gibi salla",
+      "short": "Salına salına…"
+    },
+    "ninja": {
+      "text": "Odayı ninja gibi geç. Çıt çıkmasın",
+      "short": "Şşşt…"
+    },
+    "weather": {
+      "text": "Dışarı çık, havaya bizzat bak",
+      "short": "Hava durumu yerinde…"
+    },
+    "hip-circles": {
+      "text": "Ayağa kalk, kalçanla yavaş daireler çiz",
+      "short": "Döne döne…"
+    },
+    "say-hi": {
+      "text": "Git birine selam ver. Evcil hayvan ve çiçek de olur",
+      "short": "Selamlaşıyoruz…"
+    },
+    "unplug": {
+      "text": "{duration} sandalyeden fişini çek",
+      "short": "Fişten çıktık…"
+    },
+    "conductor": {
+      "text": "Ayağa kalk, {duration} bir orkestra yönet",
+      "short": "Kemanlar, daha yumuşak…"
+    },
+    "march": {
+      "text": "{duration} yerinde uygun adım yürü. Davul şart değil",
+      "short": "Sol, sağ, sol…"
+    },
+    "stairs": {
+      "text": "Yakında merdiven var mı? Bir kez çık in, acelesiz",
+      "short": "Merdivendeyiz…"
+    },
+    "mug-ride": {
+      "text": "Şu boş kupayı mutfağa kadar gezdir",
+      "short": "Kupa yolda…"
+    },
+    "zombie": {
+      "text": "Sandalyeden zombi gibi kalk, ağır ağır uzaklaş",
+      "short": "Beyiiin… geziyoruz…"
+    },
+    "side-quest": {
+      "text": "Yan görev açıldı: {duration} yürü",
+      "short": "Yan görev sürüyor…"
+    },
+    "floor-lava": {
+      "text": "Sandalye lav oldu. {duration} uzak dur",
+      "short": "Sandalye hâlâ lav…"
+    },
+    "t-rex": {
+      "text": "{duration} T. rex gibi yürü. Kollar minik",
+      "short": "Güm güm, minik kollar…"
+    },
+    "runway": {
+      "text": "Koridor artık podyum. {duration} yürü",
+      "short": "Poz ver…"
+    },
+    "moon-steps": {
+      "text": "{duration} Ay'daymışsın gibi yürü",
+      "short": "Küçük bir adım…"
+    },
+    "superhero": {
+      "text": "Ayağa kalk, süper kahraman pozu ver. Pelerin şart değil",
+      "short": "Günü kurtarıyoruz…"
+    },
+    "air-guitar": {
+      "text": "Ayağa kalk. Hayali gitarla {duration} solo",
+      "short": "Yüzyılın solosu…"
+    },
+    "npc": {
+      "text": "{duration} oyun karakteri gibi dolaş",
+      "short": "Haritayı geziyoruz…"
+    },
+    "crab": {
+      "text": "Yengeç gibi yan yan yürü. Mobilyalara dikkat",
+      "short": "Yan yan, hep yan yan…"
+    },
+    "treasure": {
+      "text": "Öbür odada hazine var. Muhtemelen atıştırmalık",
+      "short": "Hazine avındayız…"
+    },
+    "slow-motion": {
+      "text": "Film kahramanı gibi ağır çekimde sandalyeden kalk",
+      "short": "Görkemli çıkış…"
+    },
+    "kangaroo": {
+      "text": "Dizlerin de isterse birkaç minik zıplayış",
+      "short": "Hop, hop…"
+    },
+    "disco": {
+      "text": "Burası {duration} disko. Hadi kalk",
+      "short": "Herkes piste…"
+    },
+    "detective": {
+      "text": "Kayıp adımlar vakası: yürü ve onları bul",
+      "short": "Vaka inceleniyor…"
     },
     "blink": {
       "text": "On kez yavaşça göz kırp, uykulu bir kedi gibi"
@@ -490,6 +718,111 @@
     "tidy-one": {
       "text": "Küçücük bir şeyi topla. Sadece bir tane"
     },
+    "yes-blink": {
+      "text": "Bir kırpma evet demek, iki kırpma yine evet"
+    },
+    "goldfish": {
+      "text": "Japon balığı göz kırpamaz. Onun yerine sen kırp"
+    },
+    "wipers": {
+      "text": "Göz kırpmak silecek gibidir. Bir tur çalıştır"
+    },
+    "houseplant": {
+      "text": "Bitkiler suyu sever. Senin de pek farkın yok"
+    },
+    "cheeks": {
+      "text": "Yanaklarını şişir, sonra havasını bırak"
+    },
+    "tiny-smile": {
+      "text": "Minicik bir gülümse. Kimse bakmıyor"
+    },
+    "yawn": {
+      "text": "Esneme mi geliyor? Bırak, tadını çıkarsın"
+    },
+    "light-keys": {
+      "text": "Bilekler düz, parmaklar tuşlarda hafif"
+    },
+    "ankles": {
+      "text": "Ayaklarınla birkaç yavaş daire çiz"
+    },
+    "toes": {
+      "text": "Ayak parmaklarını oynat. Çok sabrettiler"
+    },
+    "wallet": {
+      "text": "Cüzdan arka cebinde mi? Çıkar onu"
+    },
+    "wings": {
+      "text": "Kürek kemiklerini birbirine yaklaştır, sonra bırak"
+    },
+    "puppy": {
+      "text": "Başını iki yana eğ, meraklı bir yavru köpek gibi"
+    },
+    "phone-shoulder": {
+      "text": "Telefonu omzunla mı tutuyorsun? Boynunu kurtar"
+    },
+    "small-lamp": {
+      "text": "Oda karardı mı? Küçük bir lamba yak"
+    },
+    "one-tab": {
+      "text": "İşi biten bir sekmeyi kapat. İyi geliyor"
+    },
+    "open-window": {
+      "text": "İçerisi havasız mı? Pencereyi biraz aç"
+    },
+    "lenses": {
+      "text": "Gözlük mü takıyorsun? Camlarını bir siliver"
+    },
+    "screen-winning": {
+      "text": "Ekran önde gidiyor. Göz kırp, sayı kazan"
+    },
+    "blink-combo": {
+      "text": "Kırpma kombosu: yavaş, yavaş, daha da yavaş"
+    },
+    "morse": {
+      "text": "Göz kırparak gizli bir mesaj yolla. Alıcısı yok"
+    },
+    "dragon-breath": {
+      "text": "Çok sakin bir ejderha gibi yavaşça nefes ver"
+    },
+    "low-hydration": {
+      "text": "Su seviyesi düşük. Bir yudumla şarj et"
+    },
+    "potion": {
+      "text": "Bir can iksiri iç. Su da iş görür"
+    },
+    "cactus": {
+      "text": "Sen kaktüs değilsin. Biraz su iç"
+    },
+    "croissant": {
+      "text": "Sırtın kruvasana mı döndü? Doğrul biraz"
+    },
+    "gargoyle": {
+      "text": "Çatı heykeli gibi mi büküldün? İn de bir gerin"
+    },
+    "giraffe": {
+      "text": "Zürafa gibi düşün: uzun, rahat bir boyun"
+    },
+    "jellyfish": {
+      "text": "Kollar gevşek, izinli bir denizanası gibi"
+    },
+    "sloth": {
+      "text": "Sıradaki işi tembel hayvan hızında yap"
+    },
+    "royal-wave": {
+      "text": "Kraliyet usulü el salla, bileğin gevşesin"
+    },
+    "rock-hands": {
+      "text": "Rock yap, sonra parmaklarını dinlendir"
+    },
+    "eyebrows": {
+      "text": "Kaşlarını kaldır. Şimdi yavaşça insinler"
+    },
+    "drum-roll": {
+      "text": "Omuzlar yukarı… trampet sesi… ve bırak"
+    },
+    "lion": {
+      "text": "Ağzını kocaman aç, sessiz bir aslan gibi"
+    },
     "nicely-rested": {
       "text": "Mis gibi dinlendin"
     },
@@ -552,6 +885,78 @@
     },
     "slow-clap": {
       "text": "Ağır ağır bir alkış"
+    },
+    "nothing-broke": {
+      "text": "Hiçbir şey bozulmadı"
+    },
+    "loafing": {
+      "text": "Ustaca bir tembellik"
+    },
+    "look-easy": {
+      "text": "Sen yapınca kolay"
+    },
+    "fresh-baked": {
+      "text": "Fırından yeni çıktın"
+    },
+    "proud-notch": {
+      "text": "Çentik gurur duyuyor"
+    },
+    "level-up": {
+      "text": "Seviye atladın"
+    },
+    "small-win": {
+      "text": "Küçük bir zafer"
+    },
+    "feather": {
+      "text": "Tüy gibi hafif"
+    },
+    "ready": {
+      "text": "Sen ne zaman istersen"
+    },
+    "rested-cat": {
+      "text": "Kedi gibi dinlendin"
+    },
+    "future-you": {
+      "text": "Gelecekteki sen memnun"
+    },
+    "ribbon": {
+      "text": "Dinlenmede birincilik"
+    },
+    "achievement": {
+      "text": "Başarım açıldı"
+    },
+    "legend": {
+      "text": "Efsanesin"
+    },
+    "xp": {
+      "text": "+10 dinlenme puanı"
+    },
+    "rebooted": {
+      "text": "İnsan yeniden başlatıldı"
+    },
+    "nailed-it": {
+      "text": "Döktürdün"
+    },
+    "smooth": {
+      "text": "Tereyağı gibi"
+    },
+    "main-character": {
+      "text": "Başrol geri döndü"
+    },
+    "hero": {
+      "text": "Kahraman geri döndü"
+    },
+    "mission": {
+      "text": "Görev tamamlandı"
+    },
+    "mic-drop": {
+      "text": "Söylenecek söz kalmadı"
+    },
+    "chill": {
+      "text": "Sertifikalı sakinlik"
+    },
+    "encore": {
+      "text": "Seyirci sakince coştu"
     }
   }
 }

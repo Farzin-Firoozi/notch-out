@@ -245,6 +245,114 @@
       "text": "Mirada de larga distancia, {duration}. La llamada es gratis",
       "short": "Larga distancia…"
     },
+    "clouds": {
+      "text": "Busca una nube, o el hueco donde iría, {duration}",
+      "short": "Mirando nubes…"
+    },
+    "far-tree": {
+      "text": "Busca el árbol más lejano y hazle compañía {duration}",
+      "short": "Con un árbol lejano…"
+    },
+    "rooftops": {
+      "text": "Cuenta los tejados hasta donde te alcance la vista",
+      "short": "Contando tejados…"
+    },
+    "snail": {
+      "text": "Sigue a un caracol imaginario por la pared del fondo",
+      "short": "Sin prisa, caracol…"
+    },
+    "starry-sky": {
+      "text": "Cierra los ojos e imagina un cielo estrellado {duration}",
+      "short": "Estrellas, ojos cerrados…"
+    },
+    "hear-the-sea": {
+      "text": "Cierra los ojos e imagina el mar {duration}",
+      "short": "Olas, ojos cerrados…"
+    },
+    "eyes-loading": {
+      "text": "Cargando ojos. Mira a lo lejos {duration}, por favor",
+      "short": "Cargando, a lo lejos…"
+    },
+    "i-spy": {
+      "text": "Veo, veo… algo muy, muy lejano. ¿Qué es?",
+      "short": "Veo, veo, a lo lejos…"
+    },
+    "eagle": {
+      "text": "Pide prestada la vista a un águila: mira a lo lejos {duration}",
+      "short": "Con vista de águila…"
+    },
+    "bird-watching": {
+      "text": "Ahí fuera, en algún sitio, hay un pájaro. Búscalo",
+      "short": "Buscando pájaros…"
+    },
+    "now-showing": {
+      "text": "En cartelera: el fondo de la habitación, {duration}",
+      "short": "Qué buena escena…"
+    },
+    "hibernate": {
+      "text": "Hiberna {duration}. Ojos cerrados, como un oso",
+      "short": "Hibernando, ojos cerrados…"
+    },
+    "favorite-place": {
+      "text": "Cierra los ojos y visita tu lugar favorito {duration}",
+      "short": "De visita, ojos cerrados…"
+    },
+    "ufo": {
+      "text": "Busca ovnis a lo lejos {duration}",
+      "short": "Sin marcianos por ahora…"
+    },
+    "pirate": {
+      "text": "¡Tierra a la vista! Escudriña el horizonte {duration}",
+      "short": "Buscando tierra…"
+    },
+    "dragon": {
+      "text": "Vigila a lo lejos {duration}, por si vienen dragones",
+      "short": "Aún no hay dragones…"
+    },
+    "vampire": {
+      "text": "¡Luz de pantalla! Ojos cerrados como un vampiro, {duration}",
+      "short": "En el ataúd, ojos cerrados…"
+    },
+    "wizard": {
+      "text": "Cierra los ojos y haz desaparecer la pantalla {duration}",
+      "short": "¿Pantalla? ¿Qué pantalla?…"
+    },
+    "secret-agent": {
+      "text": "Agente, vigila el fondo de la habitación {duration}",
+      "short": "Objetivo a lo lejos…"
+    },
+    "time-travel": {
+      "text": "Cierra los ojos y viaja {duration} al futuro",
+      "short": "Viaje temporal, ojos cerrados…"
+    },
+    "boss-level": {
+      "text": "Jefe final: {duration} sin pantalla. Mira a lo lejos",
+      "short": "Contra el jefe final…"
+    },
+    "airplane-mode": {
+      "text": "Modo avión para tus ojos. Ciérralos {duration}",
+      "short": "En vuelo, ojos cerrados…"
+    },
+    "plot-twist": {
+      "text": "Giro de guion: lo mejor está a lo lejos. {duration}",
+      "short": "La trama se complica…"
+    },
+    "moon-base": {
+      "text": "Mira a lo lejos como si vieras la base lunar",
+      "short": "Base lunar, ¿me recibes?…"
+    },
+    "staring-contest": {
+      "text": "Duelo de miradas con la pared del fondo. Vale parpadear",
+      "short": "Va ganando la pared…"
+    },
+    "cinema-dark": {
+      "text": "Cierra los ojos. Hoy ponen tu propia película, {duration}",
+      "short": "Peliculón, ojos cerrados…"
+    },
+    "cat-window": {
+      "text": "Mira a lo lejos como un gato que sabe cosas",
+      "short": "Sabiendo cosas…"
+    },
     "walk": {
       "text": "Levántate y camina {duration}",
       "short": "Caminando…"
@@ -348,6 +456,126 @@
     "mirror-wave": {
       "text": "Camina hasta un espejo y saluda a alguien genial",
       "short": "Devolviendo el saludo…"
+    },
+    "fruit": {
+      "text": "Ve a la cocina a ver si queda algo de fruta",
+      "short": "Expedición a la cocina…"
+    },
+    "moonwalk": {
+      "text": "Haz el moonwalk hasta la puerta. Caminar también vale",
+      "short": "Qué estilazo…"
+    },
+    "robot": {
+      "text": "Levántate como un robot y luego afloja cada articulación",
+      "short": "Bip, bop, soltando tuercas…"
+    },
+    "flamingo": {
+      "text": "Haz de flamenco: una pata arriba y una mano en la pared",
+      "short": "Modo flamenco…"
+    },
+    "museum": {
+      "text": "Recorre el lugar como si fuera un museo, {duration}",
+      "short": "Admirando las obras…"
+    },
+    "elephant": {
+      "text": "De pie, balancea los brazos como trompas de elefante",
+      "short": "Balanceo suave…"
+    },
+    "ninja": {
+      "text": "Cruza la habitación como un ninja. Ni un ruido",
+      "short": "Shhh…"
+    },
+    "weather": {
+      "text": "Sal a comprobar el tiempo en persona",
+      "short": "Consultando el cielo…"
+    },
+    "hip-circles": {
+      "text": "Levántate y dibuja círculos lentos con la cadera",
+      "short": "Vueltas y vueltas…"
+    },
+    "say-hi": {
+      "text": "Saluda a alguien. Mascotas y plantas también cuentan",
+      "short": "Saludando…"
+    },
+    "unplug": {
+      "text": "Desenchúfate de la silla {duration}",
+      "short": "Sin enchufar…"
+    },
+    "conductor": {
+      "text": "De pie, dirige una orquesta {duration}",
+      "short": "Más suave, violines…"
+    },
+    "march": {
+      "text": "Marcha sin moverte del sitio {duration}. Tambor opcional",
+      "short": "Izquierda, derecha…"
+    },
+    "stairs": {
+      "text": "¿Hay escaleras cerca? Sube y baja una vez, sin prisa",
+      "short": "Por las escaleras…"
+    },
+    "mug-ride": {
+      "text": "Lleva esa taza vacía de paseo a la cocina",
+      "short": "Taza en tránsito…"
+    },
+    "zombie": {
+      "text": "Levántate como un zombi y aléjate despacito",
+      "short": "Cerebrooos, de paseo…"
+    },
+    "side-quest": {
+      "text": "Misión secundaria desbloqueada: camina {duration}",
+      "short": "Misión en curso…"
+    },
+    "floor-lava": {
+      "text": "La silla es lava. No la toques en {duration}",
+      "short": "La silla sigue siendo lava…"
+    },
+    "t-rex": {
+      "text": "Camina como un T. rex {duration}. Con bracitos",
+      "short": "Pisotones y bracitos…"
+    },
+    "runway": {
+      "text": "El pasillo es una pasarela. Desfila {duration}",
+      "short": "Posa, posa…"
+    },
+    "moon-steps": {
+      "text": "Camina como si estuvieras en la Luna {duration}",
+      "short": "Un pequeño paso…"
+    },
+    "superhero": {
+      "text": "De pie, en pose de superhéroe. La capa es opcional",
+      "short": "Salvando el día…"
+    },
+    "air-guitar": {
+      "text": "De pie. Solo de guitarra imaginaria, {duration}",
+      "short": "El solo del siglo…"
+    },
+    "npc": {
+      "text": "Deambula como un personaje de videojuego {duration}",
+      "short": "Explorando el mapa…"
+    },
+    "crab": {
+      "text": "Camina de lado como un cangrejo. Ojo con los muebles",
+      "short": "De lado, siempre de lado…"
+    },
+    "treasure": {
+      "text": "Hay un tesoro en otra habitación. Seguramente comida",
+      "short": "En busca del tesoro…"
+    },
+    "slow-motion": {
+      "text": "Deja la silla a cámara lenta, como en las películas",
+      "short": "Salida dramática…"
+    },
+    "kangaroo": {
+      "text": "Unos saltitos, si a tus rodillas les apetece",
+      "short": "Salto, saltito…"
+    },
+    "disco": {
+      "text": "Esto es una discoteca durante {duration}. ¡Arriba!",
+      "short": "A la pista…"
+    },
+    "detective": {
+      "text": "El caso de los pasos perdidos: camina y encuéntralos",
+      "short": "Investigando el caso…"
     },
     "blink": {
       "text": "Parpadea despacio diez veces, como un gato con sueño"
@@ -490,6 +718,111 @@
     "tidy-one": {
       "text": "Ordena una cosita. Solo una"
     },
+    "yes-blink": {
+      "text": "Parpadea una vez para decir sí y dos para decir también sí"
+    },
+    "goldfish": {
+      "text": "Los peces no pueden parpadear. Hazlo tú por ellos"
+    },
+    "wipers": {
+      "text": "Los párpados son limpiaparabrisas. Dales una pasada"
+    },
+    "houseplant": {
+      "text": "A las plantas les encanta el agua. Tú no eres tan diferente"
+    },
+    "cheeks": {
+      "text": "Infla las mejillas y luego suelta el aire"
+    },
+    "tiny-smile": {
+      "text": "Prueba una sonrisa chiquita. Nadie está mirando"
+    },
+    "yawn": {
+      "text": "¿Viene un bostezo? Dale su momento de gloria"
+    },
+    "light-keys": {
+      "text": "Muñecas rectas, dedos ligeros sobre las teclas"
+    },
+    "ankles": {
+      "text": "Dibuja unos círculos lentos con los pies"
+    },
+    "toes": {
+      "text": "Mueve los dedos de los pies. Han tenido mucha paciencia"
+    },
+    "wallet": {
+      "text": "¿La cartera en el bolsillo de atrás? Sácala"
+    },
+    "wings": {
+      "text": "Junta los omóplatos y luego suelta"
+    },
+    "puppy": {
+      "text": "Ladea la cabeza a cada lado, como un cachorro curioso"
+    },
+    "phone-shoulder": {
+      "text": "¿El teléfono entre la oreja y el hombro? Libera el cuello"
+    },
+    "small-lamp": {
+      "text": "¿Se ha quedado oscuro? Enciende una lamparita"
+    },
+    "one-tab": {
+      "text": "Cierra una pestaña que ya no uses. Qué gusto da"
+    },
+    "open-window": {
+      "text": "¿Aire cargado? Abre la ventana un rato"
+    },
+    "lenses": {
+      "text": "¿Llevas gafas? Pásales un pañito"
+    },
+    "screen-winning": {
+      "text": "La pantalla va ganando. Parpadea para puntuar"
+    },
+    "blink-combo": {
+      "text": "Combo de parpadeos: lento, lento, lentísimo"
+    },
+    "morse": {
+      "text": "Parpadea un mensaje secreto para nadie"
+    },
+    "dragon-breath": {
+      "text": "Suelta el aire despacio, como un dragón muy tranquilo"
+    },
+    "low-hydration": {
+      "text": "Hidratación baja. Recarga con un sorbito"
+    },
+    "potion": {
+      "text": "Tómate una poción de vida. El agua sirve"
+    },
+    "cactus": {
+      "text": "No eres un cactus. Bebe un poco de agua"
+    },
+    "croissant": {
+      "text": "¿La espalda como un cruasán? Enderézate"
+    },
+    "gargoyle": {
+      "text": "¿Postura de gárgola? Baja y estírate un poco"
+    },
+    "giraffe": {
+      "text": "Piensa como una jirafa: cuello largo y relajado"
+    },
+    "jellyfish": {
+      "text": "Brazos sueltos, como una medusa en su día libre"
+    },
+    "sloth": {
+      "text": "Haz lo siguiente a velocidad de perezoso"
+    },
+    "royal-wave": {
+      "text": "Afloja la muñeca con un saludo de la realeza"
+    },
+    "rock-hands": {
+      "text": "Dale al rock y luego descansa esos dedos"
+    },
+    "eyebrows": {
+      "text": "Sube las cejas. Ahora déjalas aterrizar"
+    },
+    "drum-roll": {
+      "text": "Hombros arriba… redoble… y abajo"
+    },
+    "lion": {
+      "text": "Abre bien la boca, como un león en silencio"
+    },
     "nicely-rested": {
       "text": "Descanso del bueno"
     },
@@ -552,6 +885,78 @@
     },
     "slow-clap": {
       "text": "Un aplauso lento y con cariño"
+    },
+    "nothing-broke": {
+      "text": "Y no se rompió nada"
+    },
+    "loafing": {
+      "text": "Arte puro del descanso"
+    },
+    "look-easy": {
+      "text": "Haces que parezca fácil"
+    },
+    "fresh-baked": {
+      "text": "Como pan recién hecho"
+    },
+    "proud-notch": {
+      "text": "El notch presume de ti"
+    },
+    "level-up": {
+      "text": "Subes de nivel"
+    },
+    "small-win": {
+      "text": "Una pequeña victoria"
+    },
+    "feather": {
+      "text": "Ligereza de pluma"
+    },
+    "ready": {
+      "text": "Cuando quieras"
+    },
+    "rested-cat": {
+      "text": "Descanso de gato"
+    },
+    "future-you": {
+      "text": "Tu yo del futuro aprueba"
+    },
+    "ribbon": {
+      "text": "Primer premio al descanso"
+    },
+    "achievement": {
+      "text": "Logro desbloqueado"
+    },
+    "legend": {
+      "text": "Leyenda total"
+    },
+    "xp": {
+      "text": "+10 puntos de descanso"
+    },
+    "rebooted": {
+      "text": "Humano reiniciado"
+    },
+    "nailed-it": {
+      "text": "Te salió redondo"
+    },
+    "smooth": {
+      "text": "Suave como mantequilla"
+    },
+    "main-character": {
+      "text": "Vuelve la estrella"
+    },
+    "hero": {
+      "text": "Un regreso heroico"
+    },
+    "mission": {
+      "text": "Misión cumplida"
+    },
+    "mic-drop": {
+      "text": "Sin más que decir"
+    },
+    "chill": {
+      "text": "Calma certificada"
+    },
+    "encore": {
+      "text": "El público aplaude bajito"
     }
   }
 }

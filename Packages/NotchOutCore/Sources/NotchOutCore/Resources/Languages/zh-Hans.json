@@ -245,6 +245,114 @@
       "text": "给远方打个“长途眼神”，{duration}，不收话费",
       "short": "长途眼神接通中…"
     },
+    "clouds": {
+      "text": "找一朵云，没有就看看它该在的地方，{duration}",
+      "short": "看云中…"
+    },
+    "far-tree": {
+      "text": "找到最远的那棵树，陪它 {duration}",
+      "short": "陪着远处的树…"
+    },
+    "rooftops": {
+      "text": "数数屋顶，能看多远数多远",
+      "short": "数屋顶中…"
+    },
+    "snail": {
+      "text": "远处墙上有只想象中的蜗牛，用目光跟着它",
+      "short": "不急，蜗牛慢慢来…"
+    },
+    "starry-sky": {
+      "text": "闭上眼，想象满天繁星，{duration}",
+      "short": "星空，闭眼中…"
+    },
+    "hear-the-sea": {
+      "text": "闭上眼，想象大海，{duration}",
+      "short": "海浪声，闭眼中…"
+    },
+    "eyes-loading": {
+      "text": "眼睛加载中，请往远处看 {duration}",
+      "short": "远方加载中…"
+    },
+    "i-spy": {
+      "text": "我看到很远很远的地方有个东西，猜猜是什么？",
+      "short": "远处侦察中…"
+    },
+    "eagle": {
+      "text": "借老鹰的眼睛用 {duration}，看得又远又广",
+      "short": "鹰眼模式…"
+    },
+    "bird-watching": {
+      "text": "外面某处有只鸟，找找看",
+      "short": "找鸟中…"
+    },
+    "now-showing": {
+      "text": "正在上映：房间的另一头，片长 {duration}",
+      "short": "这段拍得不错…"
+    },
+    "hibernate": {
+      "text": "冬眠 {duration}，像熊一样闭上眼",
+      "short": "冬眠中，闭眼…"
+    },
+    "favorite-place": {
+      "text": "闭上眼，去最喜欢的地方待 {duration}",
+      "short": "神游中，闭眼…"
+    },
+    "ufo": {
+      "text": "往远处找找 UFO，{duration}",
+      "short": "暂无外星人…"
+    },
+    "pirate": {
+      "text": "船长，前方有陆地！搜索地平线 {duration}",
+      "short": "寻找陆地中…"
+    },
+    "dragon": {
+      "text": "盯着远处 {duration}，看看有没有龙",
+      "short": "龙还没来…"
+    },
+    "vampire": {
+      "text": "是屏幕的光！像吸血鬼一样闭眼 {duration}",
+      "short": "棺材里，闭眼中…"
+    },
+    "wizard": {
+      "text": "闭上眼，让屏幕消失 {duration}",
+      "short": "屏幕？什么屏幕…"
+    },
+    "secret-agent": {
+      "text": "特工，请监视房间另一头 {duration}",
+      "short": "目标在远处…"
+    },
+    "time-travel": {
+      "text": "闭上眼，穿越到 {duration}后",
+      "short": "穿越中，闭眼…"
+    },
+    "boss-level": {
+      "text": "Boss 关：{duration}不看屏幕，往远处看",
+      "short": "正在打 Boss…"
+    },
+    "airplane-mode": {
+      "text": "给眼睛开飞行模式，闭上 {duration}",
+      "short": "飞行中，闭眼…"
+    },
+    "plot-twist": {
+      "text": "剧情反转：最美的风景在远处，看 {duration}",
+      "short": "剧情越来越精彩…"
+    },
+    "moon-base": {
+      "text": "往远处看，假装能看到月球基地",
+      "short": "月球基地，收到请回答…"
+    },
+    "staring-contest": {
+      "text": "和远处的墙比瞪眼，可以眨眼",
+      "short": "墙暂时领先…"
+    },
+    "cinema-dark": {
+      "text": "闭上眼，你的专属电影放映 {duration}",
+      "short": "好片，闭眼中…"
+    },
+    "cat-window": {
+      "text": "像一只看透一切的猫，凝望远方",
+      "short": "看透一切中…"
+    },
     "walk": {
       "text": "站起来，走 {duration}",
       "short": "走一走…"
@@ -348,6 +456,126 @@
     "mirror-wave": {
       "text": "走到镜子前，跟里面那位可爱的人挥挥手",
       "short": "对方也在挥手…"
+    },
+    "fruit": {
+      "text": "去厨房看看有没有水果",
+      "short": "厨房探险中…"
+    },
+    "moonwalk": {
+      "text": "太空步走到门口，普通走也行",
+      "short": "舞步丝滑…"
+    },
+    "robot": {
+      "text": "像机器人一样站起来，再把关节一个个放松",
+      "short": "哔哔啵啵，放松中…"
+    },
+    "flamingo": {
+      "text": "当一只火烈鸟：抬一条腿，手扶着墙",
+      "short": "火烈鸟模式…"
+    },
+    "museum": {
+      "text": "把周围当博物馆，逛 {duration}",
+      "short": "欣赏展品中…"
+    },
+    "elephant": {
+      "text": "站起来，像大象甩鼻子一样甩甩手臂",
+      "short": "甩呀甩…"
+    },
+    "ninja": {
+      "text": "像忍者一样穿过房间，别出声",
+      "short": "嘘…"
+    },
+    "weather": {
+      "text": "出门亲自看看天气",
+      "short": "实地看天气…"
+    },
+    "hip-circles": {
+      "text": "站起来，慢慢转转胯",
+      "short": "转呀转…"
+    },
+    "say-hi": {
+      "text": "去跟谁打个招呼，宠物和植物也算",
+      "short": "打招呼中…"
+    },
+    "unplug": {
+      "text": "把自己从椅子上拔下来，{duration}",
+      "short": "已拔掉插头…"
+    },
+    "conductor": {
+      "text": "站起来，指挥乐队 {duration}",
+      "short": "小提琴，轻一点…"
+    },
+    "march": {
+      "text": "原地踏步 {duration}，打鼓随意",
+      "short": "一二一，一二一…"
+    },
+    "stairs": {
+      "text": "附近有楼梯吗？上下走一趟，不着急",
+      "short": "爬楼梯中…"
+    },
+    "mug-ride": {
+      "text": "送那个空杯子去厨房",
+      "short": "杯子运送中…"
+    },
+    "zombie": {
+      "text": "像僵尸一样站起来，慢慢晃走",
+      "short": "脑子……散步中…"
+    },
+    "side-quest": {
+      "text": "支线任务已解锁：走 {duration}",
+      "short": "支线任务进行中…"
+    },
+    "floor-lava": {
+      "text": "椅子变成岩浆了，{duration}内别碰",
+      "short": "椅子还是岩浆…"
+    },
+    "t-rex": {
+      "text": "学霸王龙走 {duration}，手要短",
+      "short": "咚咚咚，小短手…"
+    },
+    "runway": {
+      "text": "走廊就是 T 台，走秀 {duration}",
+      "short": "摆个造型…"
+    },
+    "moon-steps": {
+      "text": "假装在月球上走 {duration}",
+      "short": "一小步…"
+    },
+    "superhero": {
+      "text": "站起来，摆个超级英雄姿势，披风随意",
+      "short": "拯救世界中…"
+    },
+    "air-guitar": {
+      "text": "站起来，空气吉他独奏 {duration}",
+      "short": "世纪独奏…"
+    },
+    "npc": {
+      "text": "像游戏角色一样闲逛 {duration}",
+      "short": "探索地图中…"
+    },
+    "crab": {
+      "text": "学螃蟹横着走，小心家具",
+      "short": "横着走，还是横着走…"
+    },
+    "treasure": {
+      "text": "别的房间有宝藏，多半是零食",
+      "short": "寻宝中…"
+    },
+    "slow-motion": {
+      "text": "像电影主角一样，慢动作离开椅子",
+      "short": "华丽退场…"
+    },
+    "kangaroo": {
+      "text": "膝盖同意的话，轻轻蹦几下",
+      "short": "蹦蹦跳跳…"
+    },
+    "disco": {
+      "text": "这里变成迪厅 {duration}，起来吧",
+      "short": "蹦迪时间…"
+    },
+    "detective": {
+      "text": "步数失踪案：走一走，把它们找回来",
+      "short": "案件调查中…"
     },
     "blink": {
       "text": "像犯困的猫一样，慢慢眨眼十次"
@@ -490,6 +718,111 @@
     "tidy-one": {
       "text": "收拾一样小东西，就一样"
     },
+    "yes-blink": {
+      "text": "眨一下表示好，眨两下表示也好"
+    },
+    "goldfish": {
+      "text": "金鱼不会眨眼，你替它眨几下吧"
+    },
+    "wipers": {
+      "text": "眨眼就是眼睛的雨刷，来刷一下"
+    },
+    "houseplant": {
+      "text": "植物都爱喝水，你也差不多"
+    },
+    "cheeks": {
+      "text": "鼓起腮帮子，再把气放掉"
+    },
+    "tiny-smile": {
+      "text": "偷偷笑一下，没人在看"
+    },
+    "yawn": {
+      "text": "想打哈欠？让它好好发挥"
+    },
+    "light-keys": {
+      "text": "手腕放平，手指轻轻搭在键盘上"
+    },
+    "ankles": {
+      "text": "用脚慢慢画几个圈"
+    },
+    "toes": {
+      "text": "动动脚趾，它们忍很久了"
+    },
+    "wallet": {
+      "text": "钱包在后裤兜里？拿出来吧"
+    },
+    "wings": {
+      "text": "把肩胛骨往中间夹一夹，再松开"
+    },
+    "puppy": {
+      "text": "左右歪歪头，像只好奇的小狗"
+    },
+    "phone-shoulder": {
+      "text": "用肩膀夹着手机？放过脖子吧"
+    },
+    "small-lamp": {
+      "text": "房间变暗了？开盏小灯"
+    },
+    "one-tab": {
+      "text": "关掉一个用完的标签页，很爽的"
+    },
+    "open-window": {
+      "text": "屋里有点闷？开会儿窗"
+    },
+    "lenses": {
+      "text": "戴眼镜吗？擦擦镜片吧"
+    },
+    "screen-winning": {
+      "text": "屏幕领先了，眨眨眼扳回一分"
+    },
+    "blink-combo": {
+      "text": "眨眼连招：慢，慢，超级慢"
+    },
+    "morse": {
+      "text": "用眨眼发一条密语，不发给任何人"
+    },
+    "dragon-breath": {
+      "text": "慢慢呼气，像一条特别淡定的龙"
+    },
+    "low-hydration": {
+      "text": "水量过低，喝一口充充电"
+    },
+    "potion": {
+      "text": "喝瓶回血药水，白开水也行"
+    },
+    "cactus": {
+      "text": "你不是仙人掌，喝点水吧"
+    },
+    "croissant": {
+      "text": "背弯成牛角包了？挺直一点"
+    },
+    "gargoyle": {
+      "text": "蹲成石狮子了？起来伸展一下"
+    },
+    "giraffe": {
+      "text": "学长颈鹿：脖子又长又放松"
+    },
+    "jellyfish": {
+      "text": "手臂放松，像休假的水母"
+    },
+    "sloth": {
+      "text": "用树懒的速度做下一件事"
+    },
+    "royal-wave": {
+      "text": "像皇室一样挥挥手，松松手腕"
+    },
+    "rock-hands": {
+      "text": "摇滚一下，再让手指歇歇"
+    },
+    "eyebrows": {
+      "text": "抬起眉毛，再让它们降落"
+    },
+    "drum-roll": {
+      "text": "耸肩……鼓声响起……放下"
+    },
+    "lion": {
+      "text": "张大嘴，像一头静音的狮子"
+    },
     "nicely-rested": {
       "text": "歇得漂亮"
     },
@@ -552,6 +885,78 @@
     },
     "slow-clap": {
       "text": "为你轻轻鼓掌"
+    },
+    "nothing-broke": {
+      "text": "你看，天没塌"
+    },
+    "loafing": {
+      "text": "摸鱼大师"
+    },
+    "look-easy": {
+      "text": "你做起来真轻松"
+    },
+    "fresh-baked": {
+      "text": "新鲜出炉"
+    },
+    "proud-notch": {
+      "text": "刘海为你骄傲"
+    },
+    "level-up": {
+      "text": "休息完毕，升级"
+    },
+    "small-win": {
+      "text": "一场小胜利"
+    },
+    "feather": {
+      "text": "轻得像羽毛"
+    },
+    "ready": {
+      "text": "随时可以开始"
+    },
+    "rested-cat": {
+      "text": "休息得像只猫"
+    },
+    "future-you": {
+      "text": "未来的你点了赞"
+    },
+    "ribbon": {
+      "text": "休息大赛第一名"
+    },
+    "achievement": {
+      "text": "成就已解锁"
+    },
+    "legend": {
+      "text": "你就是传奇"
+    },
+    "xp": {
+      "text": "休息值 +10"
+    },
+    "rebooted": {
+      "text": "人类重启完毕"
+    },
+    "nailed-it": {
+      "text": "干得漂亮"
+    },
+    "smooth": {
+      "text": "如黄油般丝滑"
+    },
+    "main-character": {
+      "text": "主角回来了"
+    },
+    "hero": {
+      "text": "英雄归来"
+    },
+    "mission": {
+      "text": "任务完成"
+    },
+    "mic-drop": {
+      "text": "无需多言"
+    },
+    "chill": {
+      "text": "官方认证的淡定"
+    },
+    "encore": {
+      "text": "全场轻轻沸腾"
     }
   }
 }
