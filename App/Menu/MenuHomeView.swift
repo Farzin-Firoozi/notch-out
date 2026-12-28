@@ -5,6 +5,7 @@ struct MenuHomeView: View {
     let breaks: BreakCoordinator
     let updates: UpdateChecker
     let close: () -> Void
+    var hasNotch = NSScreen.screens.contains { Display($0).notchSize != nil }
     @Environment(\.strings) private var t
 
     var body: some View {
@@ -23,6 +24,7 @@ struct MenuHomeView: View {
                 minutes: Bindable(breaks.settings).values.timerMinutes, timer: breaks.status.timer,
                 start: { breaks.startTimer(minutes: breaks.settings.values.timerMinutes) }, cancel: breaks.cancelTimer, close: close
             )
+            if hasNotch, breaks.settings.values.opensFromNotch { notchRow }
             footer
             if let version = updates.available {
                 HStack(spacing: 6) {
@@ -69,6 +71,30 @@ struct MenuHomeView: View {
             }
         }
         .padding(14)
+        .background(.white.opacity(0.09), in: .rect(cornerRadius: 14, style: .continuous))
+    }
+
+    /// Keeps the notch out of the way for a while, as in a game with buttons at the top of the screen.
+    private var notchRow: some View {
+        HStack(spacing: 6) {
+            let returnsIn = breaks.status.notchReturnsIn
+            let title = returnsIn.map { t("Notch is off, back in {time}", ["time": $0]) } ?? t("Turn off the notch")
+            Label(title, systemImage: "cursorarrow.slash")
+                .appFont(12, .medium)
+                .monospacedDigit()
+                .foregroundStyle(.white.opacity(0.7))
+            Spacer()
+            if returnsIn != nil {
+                button(t("Turn On"), isProminent: true) { breaks.turnOnNotch() }
+            } else {
+                button(t("30 min")) { breaks.turnOffNotch(for: 30 * 60) }.accessibilityLabel("\(title): \(t("30 min"))")
+                button(t("1 hour")) { breaks.turnOffNotch(for: 60 * 60) }.accessibilityLabel("\(title): \(t("1 hour"))")
+                button(t("Tomorrow")) { breaks.turnOffNotchUntilTomorrow() }.accessibilityLabel("\(title): \(t("Tomorrow"))")
+            }
+        }
+        .frame(height: 22)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
         .background(.white.opacity(0.09), in: .rect(cornerRadius: 14, style: .continuous))
     }
 

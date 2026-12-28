@@ -58,6 +58,32 @@ import Testing
         #expect(coordinator.status.mode == .working)
     }
 
+    @Test func theNotchComesBackByItself() throws {
+        let coordinator = try makeCoordinator()
+        var changes: [Bool] = []
+        coordinator.onNotchOffChange = { changes.append($0) }
+        coordinator.turnOffNotch(for: 90)
+        #expect(coordinator.isNotchOff)
+        #expect(coordinator.status.notchReturnsIn == "01:30")
+        run(coordinator, 62)
+        // Only the notch is off, so the break is still offered.
+        #expect(coordinator.status.mode == .nudge)
+        run(coordinator, 27)
+        #expect(coordinator.isNotchOff)
+        run(coordinator, 1)
+        #expect(!coordinator.isNotchOff)
+        #expect(coordinator.status.notchReturnsIn == nil)
+        #expect(changes == [true, false])
+    }
+
+    @Test func theNotchCanBeTurnedOnEarly() throws {
+        let coordinator = try makeCoordinator()
+        coordinator.turnOffNotch(for: 3600)
+        coordinator.turnOnNotch()
+        #expect(!coordinator.isNotchOff)
+        #expect(coordinator.status.notchReturnsIn == nil)
+    }
+
     @Test func silentDuringACall() throws {
         let coordinator = try makeCoordinator()
         interruptions = [.microphone]

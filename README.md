@@ -27,7 +27,7 @@ A tiny native macOS menu bar app that nudges you to rest your eyes, right from t
 - 👁️ **Small breaks** for your eyes every 20 minutes and **long breaks** to move every hour, each with its own timer. Only active screen time counts.
 - 🤫 **Smart pause:** waits while you type, are in full screen, or are in a call. Up to 10 minutes by default, or for as long as it lasts if you choose.
 - ⏰ **A timer for anything:** set the minutes in the menu, and the notch tells you when they are up.
-- 🖤 **Notch menu:** click the notch, or the eye in the menu bar, and it opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again.
+- 🖤 **Notch menu:** click the notch, or the eye in the menu bar, and it opens with your timers, pause and settings. If a crowded menu bar hides the eye, open the app again. Playing a game? Turn the notch off for 30 minutes, an hour or until tomorrow.
 - 🎨 **Settings** for intervals, rules, displays, sounds and the glow around the notch, and a 7-day history that stays on your Mac.
 
 🌍 **10 languages:** English, Español, Português (Brasil), Türkçe, Русский, فارسی, العربية, हिन्दी, 简体中文 and 日本語. Pick yours the first time you open the app, or later under Settings → General.

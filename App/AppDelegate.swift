@@ -40,8 +40,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 wantsTap: { [settings = breaks.settings] in settings.values.hapticFeedback }
             )
         )
-        notchClicks.isEnabled = breaks.settings.values.opensFromNotch
-        breaks.settings.onChange { [weak notchClicks] in notchClicks?.isEnabled = $0.opensFromNotch }
+        let updateNotchClicks: @MainActor () -> Void = { [weak notchClicks, weak breaks] in
+            guard let breaks else { return }
+            notchClicks?.isEnabled = breaks.settings.values.opensFromNotch && !breaks.isNotchOff
+        }
+        updateNotchClicks()
+        settings.onChange { _ in updateNotchClicks() }
+        breaks.onNotchOffChange = { _ in updateNotchClicks() }
         var isPill = settings.values.showsAsPill
         settings.onChange { [weak statusItem] values in
             guard values.showsAsPill != isPill else { return }

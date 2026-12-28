@@ -46,13 +46,16 @@ import Testing
             adjust: { $0.eyeInterval = 4 }
         )
         let updates = UpdateChecker(settings: settings, defaults: defaults, current: "1.0.0", latestTag: { "v1.1.0" })
-        let menu = MenuHomeView(breaks: breaks, updates: updates, close: {})
+        let menu = MenuHomeView(breaks: breaks, updates: updates, close: {}, hasNotch: true)
         let limit = MenuPanel.contentWidth - 20
         breaks.tick()
         #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) home")
         breaks.startTimer(minutes: 720)
         #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) timer")
         breaks.cancelTimer()
+        breaks.turnOffNotch(for: 12 * 60 * 60)
+        #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) notch off")
+        breaks.turnOnNotch()
         breaks.pause(for: 12 * 60 * 60)
         #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) paused")
         breaks.resume()

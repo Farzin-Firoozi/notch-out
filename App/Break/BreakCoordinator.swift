@@ -14,6 +14,8 @@ final class BreakCoordinator {
         var long = Countdown()
         /// The timer the user started, if any.
         var timer: Countdown?
+        /// While the notch is turned off, the time left.
+        var notchReturnsIn: String?
 
         struct Countdown: Equatable {
             var text = ""
@@ -69,6 +71,11 @@ final class BreakCoordinator {
         didSet { onIconChange?(icon) }
     }
     @ObservationIgnored var onIconChange: (@MainActor (Icon) -> Void)?
+    /// The user turned the notch off for a while, so it takes no clicks and does not swell. Breaks go on.
+    @ObservationIgnored private(set) var isNotchOff = false {
+        didSet { if isNotchOff != oldValue { onNotchOffChange?(isNotchOff) } }
+    }
+    @ObservationIgnored var onNotchOffChange: (@MainActor (Bool) -> Void)?
     /// The menu covers the line, so the line waits until the menu closes.
     @ObservationIgnored var isMenuOpen = false {
         didSet { if isMenuOpen != oldValue { render() } }
@@ -85,6 +92,7 @@ final class BreakCoordinator {
     @ObservationIgnored private let system: System
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var oneOffTimer: OneOffTimer?
+    @ObservationIgnored private var notchOffTimer: OneOffTimer?
     /// It is done and was announced, but nobody seemed to be there.
     @ObservationIgnored private var hasTimerRung = false
     /// Keeps App Nap from stretching the timer, which would look like sleep. The Mac may still sleep.
@@ -206,6 +214,20 @@ final class BreakCoordinator {
         render()
     }
 
+    func turnOffNotch(for duration: TimeInterval) {
+        notchOffTimer = OneOffTimer(duration: duration, now: system.now())
+        render()
+    }
+
+    func turnOffNotchUntilTomorrow() {
+        turnOffNotch(for: Calendar.current.nextMorning(after: .now).timeIntervalSinceNow)
+    }
+
+    func turnOnNotch() {
+        notchOffTimer = nil
+        render()
+    }
+
     func openGitHub() {
         // Whoever has been there does not need to be asked.
         settings.hasAskedForStar = true
@@ -311,6 +333,9 @@ final class BreakCoordinator {
         newStatus.timer = oneOffTimer.map {
             .init(left: $0.remaining(now: system.now()), of: $0.duration, strings: strings)
         }
+        if let timer = notchOffTimer, timer.isDone(now: system.now()) { notchOffTimer = nil }
+        newStatus.notchReturnsIn = notchOffTimer.map { strings.digits(Status.clock($0.remaining(now: system.now()))) }
+        isNotchOff = notchOffTimer != nil
         if newStatus != status { status = newStatus }
         let showsTime = settings.values.showsTimeInMenuBar && newStatus.mode == .working
         let newIcon = Icon(
