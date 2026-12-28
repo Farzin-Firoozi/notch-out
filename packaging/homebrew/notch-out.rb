@@ -1,7 +1,7 @@
 cask "notch-out" do
-  version "1.4.0"
+  version "1.5.0"
   # Written by scripts/release.sh.
-  sha256 "3c6f9ce9b6fd056b73071b80cf8246fec11f78732f9b27ef3db11656695d7348"
+  sha256 "89818746fc723143ea6f601718c094f91849e3bcd35fec50cb5037761eb26265"
 
   url "https://github.com/Farzin-Firoozi/notch-out/releases/download/v#{version}/NotchOut-#{version}.zip"
   name "Notch Out"
