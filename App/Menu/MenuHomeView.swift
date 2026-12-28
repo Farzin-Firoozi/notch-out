@@ -5,7 +5,7 @@ struct MenuHomeView: View {
     let breaks: BreakCoordinator
     let updates: UpdateChecker
     let close: () -> Void
-    var hasNotch = NSScreen.screens.contains { Display($0).notchSize != nil }
+    var showsNotchRow = false
     @Environment(\.strings) private var t
 
     var body: some View {
@@ -24,7 +24,7 @@ struct MenuHomeView: View {
                 minutes: Bindable(breaks.settings).values.timerMinutes, timer: breaks.status.timer,
                 start: { breaks.startTimer(minutes: breaks.settings.values.timerMinutes) }, cancel: breaks.cancelTimer, close: close
             )
-            if hasNotch, breaks.settings.values.opensFromNotch { notchRow }
+            if showsNotchRow { notchRow.transition(.opacity) }
             footer
             if let version = updates.available {
                 HStack(spacing: 6) {

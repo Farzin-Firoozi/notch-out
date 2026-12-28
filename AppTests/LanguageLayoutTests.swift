@@ -46,7 +46,7 @@ import Testing
             adjust: { $0.eyeInterval = 4 }
         )
         let updates = UpdateChecker(settings: settings, defaults: defaults, current: "1.0.0", latestTag: { "v1.1.0" })
-        let menu = MenuHomeView(breaks: breaks, updates: updates, close: {}, hasNotch: true)
+        let menu = MenuHomeView(breaks: breaks, updates: updates, close: {}, showsNotchRow: true)
         let limit = MenuPanel.contentWidth - 20
         breaks.tick()
         #expect(width(menu, settings.strings) <= limit, "\(language.rawValue) home")

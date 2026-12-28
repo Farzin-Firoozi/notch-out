@@ -49,6 +49,18 @@ import Testing
         try await waitForClose(menu)
     }
 
+    @Test func theNotchRowIsHiddenEveryTimeTheMenuOpens() async throws {
+        let (_, _, menu) = try make()
+        menu.open(on: Self.laptop)
+        #expect(!menu.model.showsNotchRow)
+        menu.model.toggleNotchRow()
+        #expect(menu.model.showsNotchRow)
+        menu.open(on: Self.laptop)
+        #expect(!menu.model.showsNotchRow)
+        menu.close()
+        try await waitForClose(menu)
+    }
+
     @Test func onlyAClickOnTheMinutesTakesTheKeyboard() async throws {
         let (breaks, _, menu) = try make()
         menu.open(on: Self.laptop)

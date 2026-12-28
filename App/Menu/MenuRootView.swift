@@ -7,10 +7,16 @@ struct MenuRootView: View {
     let updates: UpdateChecker
     let layout: NotchLayout
     let actions: MenuActions
+    private let hasNotch = NSScreen.screens.contains { Display($0).notchSize != nil }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var isExpanded: Bool { model.isOpen || reduceMotion }
     private var t: Strings { breaks.settings.strings }
+    /// There is something to turn off.
+    private var canTurnOffNotch: Bool { hasNotch && breaks.settings.values.opensFromNotch }
+    private var notchTitle: String {
+        breaks.status.notchReturnsIn.map { t("Notch is off, back in {time}", ["time": $0]) } ?? t("Turn off the notch")
+    }
 
     var body: some View {
         Group {
@@ -46,7 +52,11 @@ struct MenuRootView: View {
             ZStack(alignment: .top) {
                 switch model.page {
                 case .home:
-                    MenuHomeView(breaks: breaks, updates: updates, close: actions.close).transition(.opacity)
+                    MenuHomeView(
+                        breaks: breaks, updates: updates, close: actions.close,
+                        showsNotchRow: model.showsNotchRow && canTurnOffNotch
+                    )
+                    .transition(.opacity)
                 case .settings:
                     MenuSettingsView(
                         settings: breaks.settings, stats: breaks.stats, updates: updates,
@@ -101,6 +111,12 @@ struct MenuRootView: View {
                 .padding(.leading, previousPage == nil ? 8 : 0)
             Spacer(minLength: gap)
             if model.page == .home {
+                if canTurnOffNotch {
+                    HeaderButton(
+                        title: notchTitle, symbol: "cursorarrow.slash",
+                        isOn: model.showsNotchRow || breaks.status.notchReturnsIn != nil
+                    ) { model.toggleNotchRow() }
+                }
                 HeaderButton(title: t("Settings"), symbol: "gearshape.fill") { model.go(to: .settings) }
                     .keyboardShortcut(",")
             }
@@ -115,6 +131,8 @@ struct MenuRootView: View {
 private struct HeaderButton: View {
     let title: String
     let symbol: String
+    /// Stays lit, also without the pointer over it.
+    var isOn = false
     let action: () -> Void
     @State private var isHovering = false
 
@@ -123,7 +141,7 @@ private struct HeaderButton: View {
             Image(systemName: symbol)
                 .font(.system(size: 12, weight: .semibold))
                 .frame(width: 26, height: 22)
-                .background(.white.opacity(isHovering ? 0.18 : 0), in: .rect(cornerRadius: 7))
+                .background(.white.opacity(isHovering || isOn ? 0.18 : 0), in: .rect(cornerRadius: 7))
                 .contentShape(.rect)
         }
         .buttonStyle(.plain)

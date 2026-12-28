@@ -14,10 +14,18 @@ enum MenuPage {
 final class MenuModel {
     fileprivate(set) var isOpen = false
     fileprivate(set) var page = MenuPage.home
+    /// The row that turns the notch off for a while, opened with its button in the header.
+    fileprivate(set) var showsNotchRow = false
 
     func go(to page: MenuPage) {
         withAnimation(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : .spring(duration: 0.35, bounce: 0.1)) {
             self.page = page
+        }
+    }
+
+    func toggleNotchRow() {
+        withAnimation(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion ? nil : .spring(duration: 0.35, bounce: 0.1)) {
+            showsNotchRow.toggle()
         }
     }
 }
@@ -63,6 +71,7 @@ final class MenuController {
         stopWatching()
         panel?.close()
         model.page = page
+        model.showsNotchRow = false
         displayID = display.id
         // The menu takes the place of the line.
         breaks.isMenuOpen = true
